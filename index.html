@@ -307,6 +307,142 @@ header{height:64px}
 @media(max-width:1060px){.moduleActions{gap:5px}.moduleActions #jump,.moduleActions .seeDiff,.seeDiff b{font-size:12px}.moduleActions button svg{width:14px}#routeKey{top:80px;font-size:11px}}
 @media(max-width:900px){.art{min-height:205px}#routeKey{top:74px}}
 @media(max-width:700px){#routeKey{display:none}.art{min-height:182px}.art svg{max-width:350px}.compare h2{font-size:19px;text-wrap:balance}.compare .processHeading{gap:6px}#walk{padding-inline:7px;gap:4px}#pair article p{margin-top:4px}#sourceTitle{font-size:12px}.modalHeader{gap:5px}}
+/* Record history. The selected row expands in place on narrow screens. */
+#app.ledger{grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr)}
+.ledger :is(#versions,main,aside,#process,#source,#help,.railSelect),#app:not(.ledger) #method{display:none}
+.ledger .record{letter-spacing:0}
+#historyPane{--rim:clamp(18px,2.2vw,42px);--warm:#ffb375;--border:#253142;grid-column:1/-1;display:grid;min-width:0;min-height:0;grid-template-columns:minmax(0,1fr) clamp(395px,35vw,655px);grid-template-rows:auto minmax(0,1fr);font-variant-numeric:tabular-nums}
+.histToolbar,.historyMeta,.histOrder,#tracks,.histAmount,.histCompare,.histActions,.histCross{display:flex;align-items:center}
+.histToolbar{grid-column:1/-1;gap:clamp(20px,3.2vw,65px);border-bottom:1px solid var(--border);padding:18px var(--rim);background:#0c121c}
+.histToolbar h2{font-size:clamp(20px,1.7vw,28px);font-weight:620;letter-spacing:-.03em}
+#tracks{gap:7px}
+#tracks button{font-size:13px;font-weight:550;color:#aabbd1;border:1px solid transparent;padding:9px 13px;border-radius:8px;white-space:nowrap}
+#tracks b{font:12px var(--mono);color:#8fa4be}
+#tracks button:hover{background:#182233}
+#tracks button[aria-pressed=true]{color:var(--mint);border-color:#2b5353;background:#102b2b}
+#tracks button[aria-pressed=true] b{color:#84d7c8}
+.histOrder{margin-left:auto;gap:10px;font-size:13px;color:#9dafc7}
+.histOrder select{padding:7px 10px;background:#131e2c;border:1px solid #303f53;border-radius:8px;color:#d3deeb;font:inherit;cursor:pointer}
+.histList{min-width:0;min-height:0;display:grid;grid-template-rows:auto auto minmax(0,1fr)}
+.historyMeta{justify-content:space-between;gap:10px;padding:20px var(--rim) 18px;color:#b7c6da;font-size:13px;line-height:1.6}
+#summaryCounts{white-space:nowrap;font-size:12px}
+.hFast,#stepInsight strong{color:var(--mint)}.hSlow{color:var(--warm)}
+.histCols{display:grid;grid-template-columns:minmax(0,1fr) minmax(150px,23%) minmax(107px,17%) minmax(90px,16%);gap:14px;padding:0 var(--rim);text-align:left;width:100%}
+.histHead{background:#111a27;color:#93a5bd;font-size:12px;padding-block:12px;border-block:1px solid var(--border)}
+.histHead span:nth-child(n+2){text-align:right}
+#historyRows,#historyDetail{overflow:auto;scrollbar-width:thin;scrollbar-color:#354457 transparent;overscroll-behavior:contain;outline-offset:-2px}
+#historyRows{padding-bottom:22px}
+.histRow{position:relative;padding-block:15px;align-items:center;border-bottom:1px solid #1c2837;color:#dce7f6;letter-spacing:.005em}
+.histRow:hover{background:#131e2c}.histRow[aria-current=true]{background:#102527;box-shadow:inset 3px 0 var(--mint)}
+.histRow:focus-visible,#tracks button:focus-visible{outline-offset:-2px}
+.histRow .hVersion{font:12px var(--mono);color:#8da8c8;display:flex;align-items:center;gap:7px;margin-bottom:5px}
+.histRow[aria-current=true] .hVersion{color:var(--mint)}
+.histRow strong{font-size:14px;font-weight:550;line-height:1.55;text-wrap:pretty}
+.histRow .past,.histRow .gap,.histRow .rate{text-align:right;font:13px var(--mono);white-space:nowrap}
+.histRow .past{color:#a8b8cc}.histRow .past b{font-weight:500;color:#e0e8f4}
+.histRow .past i{font:13px var(--sans);color:#7f94b0;padding:0 6px}
+.histRow .gap{font:550 13px var(--sans)}.histRow .rate{font-size:14px}
+.rate i{display:block;height:4px;background:#233044;border-radius:2px;margin-top:8px;overflow:hidden}
+.rate em{display:block;height:100%;background:currentColor;min-width:2px;border-radius:2px;opacity:.9}
+#historyDetail{background:linear-gradient(155deg,#142131,#0f1621 35%);border-left:1px solid var(--border);min-width:0;padding:clamp(21px,2vw,40px) var(--rim) 40px}
+.histCompare{gap:8px;font:13px var(--mono);color:#a2bbd7}
+.histCompare b{font-weight:500;color:var(--mint)}
+.histCompare small{margin-left:auto;color:#b6c6da;font:12px var(--sans)}
+#historyDetail h3{font-size:clamp(19px,1.43vw,25px);line-height:1.45;margin:11px 0 0;font-weight:620;text-wrap:balance}
+#historyDetail h4{font-size:14px;font-weight:580;color:#e5eefc;margin:0 0 9px}
+.histAmount{gap:12px;flex-wrap:wrap;margin:16px 0 18px;line-height:1.1}
+.histAmount strong{font-weight:620;letter-spacing:-.045em;font-size:clamp(27px,2.15vw,38px)}
+.histAmount span{font:600 16px var(--mono)}
+#historyDetail p,.proof,#stepInsight{color:#b8c9df;font-size:14px;line-height:1.78}
+#historyDetail .hNote{font-size:12px;color:#9fb2ca;line-height:1.7;margin:9px 0}
+.histBreak,.proof,.histFoot,.histCross{border-top:1px solid #2b3749;padding-top:17px;margin-top:18px}
+.histBreak h4{display:flex;align-items:center;justify-content:space-between}
+.histBreak h4 small{font-size:12px;color:#a5b7cf;font-weight:400}
+.hLine{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:12px;color:#afc0d6;font-size:13px}
+.hLine b{font-size:13px;font-weight:570;white-space:nowrap}
+.hLine code{font:13px var(--mono);color:#e1ecfc}
+.hAmountBar{display:block;height:6px;background:#263249;border-radius:4px;margin-top:7px}
+.hAmountBar i{display:block;border-radius:inherit;height:100%;background:currentColor;min-width:2px}
+.histActions,.histCross{flex-wrap:wrap;gap:8px}
+.histActions button{margin:16px 0 0;height:37px;color:var(--mint);border:1px solid #295551;background:#143332;border-radius:8px;font-size:13px;padding:0 15px}
+.histActions button:hover{background:#20504b}
+.histCross{color:#9fb3cd;font-size:12px;line-height:1.6}
+.histCross button,.inlineHis{font-size:12px;color:#9bddff;gap:4px}
+.histCross button{padding:5px 9px;border:1px solid #304558;border-radius:6px}
+.histCross button:hover,.inlineHis:hover{color:var(--mint);border-color:#448783}
+.histFoot,.proof{font-size:13px;color:#b3c5db}
+.histFoot summary{cursor:pointer;color:#b8cae3}
+.histFoot code{display:block;color:#a9bdd6;font-size:12px;overflow-wrap:anywhere;margin-top:9px}
+.histFoot button{margin-top:11px;color:var(--mint);font-size:12px}
+.proof table{font:12px/1.6 var(--mono);width:100%;border-collapse:collapse;margin-block:9px}
+.proof td,.proof th{font-weight:450;text-align:right;padding:4px 0;border-bottom:1px solid #273446}
+.proof :is(td,th):first-child{text-align:left;font-family:var(--sans)}
+#explanation #stepInsight{color:#bfcedf;padding:9px 13px;border-left:2px solid #3c9689;background:#10222a;font-size:13px;line-height:1.7}
+#stepInsight strong{font-weight:550;margin-right:10px}
+#stepEvidence{display:flex;flex-wrap:wrap;gap:7px 14px;align-items:center;font-size:12px;color:#a6b8cd}
+#stepEvidence button{color:#97d7ff;font-size:12px;gap:3px}
+#stepEvidence button:hover{color:var(--mint)}
+#stepEvidence:empty{display:none}
+#seeHistory{margin:10px 0 0}
+@media(min-width:1061px) and (max-width:1160px){.record{display:none}}
+@media(max-width:1140px){
+ #historyPane{--rim:18px;grid-template-columns:minmax(0,1fr) 378px}
+ .histCols{grid-template-columns:minmax(0,1fr) 142px 102px 75px;gap:9px}
+ .histRow .past,.histRow .gap,.histRow .rate{font-size:12px}
+ .histRow strong{font-size:13px}
+}
+@media(max-width:960px){
+ #app.ledger{height:auto;min-height:100dvh;grid-template-rows:auto auto}
+ #historyPane{display:block}
+ #historyRows{overflow:visible}
+ #historyDetail{border-left:0;border-bottom:1px solid #334459;overflow:visible;padding:20px var(--rim) 25px}
+ .histToolbar{gap:10px}
+ .histToolbar h2{display:none}
+ .histRow{scroll-margin-top:42px}
+ .histRow .hVersion::after{content:"⌄";font-size:14px;line-height:1;color:#b1bfcf}
+ .histRow[aria-expanded=true] .hVersion::after{transform:rotate(180deg)}
+ .histRow[aria-expanded=false]{box-shadow:none;background:none}
+ .histHead{position:sticky;top:0;z-index:1}
+ .histList{display:block}
+}
+@media(max-width:760px){
+ .tabs button{padding-inline:6px;gap:4px}.tabs svg{width:14px}
+ #historyPane{--rim:15px}
+ .histCols{grid-template-columns:minmax(0,1fr) 120px 81px;gap:5px}
+ .histHead span:nth-child(2){display:none}
+ .histRow .past{grid-area:2/1;text-align:left}
+ .histRow .gap{grid-area:1/2/3/3}
+ .histRow .rate{grid-area:1/3/3/4}
+ .histToolbar{flex-wrap:wrap;justify-content:space-between;padding:12px var(--rim)}
+ .histOrder{font-size:12px}
+ .histOrder select{padding:6px}
+ #tracks{gap:3px}#tracks button{padding:8px 10px;gap:7px}
+ .historyMeta{align-items:start;flex-wrap:wrap;padding-block:11px;gap:4px}
+ #metricHint{font-size:12px}
+ .histRow .hVersion{margin-bottom:2px}
+ .histRow[aria-current=true]{scroll-margin-top:42px}
+}
+@media(max-width:600px){
+ #tracks{width:100%;justify-content:space-between}
+ #tracks button{font-size:12px;padding:8px 6px;gap:4px}
+ #tracks b{font-size:11px}
+ .histOrder{position:absolute;right:var(--rim);top:calc(100% + 12px);z-index:1}
+ .histToolbar{position:relative}
+ .histOrder span{display:none}
+ .historyMeta{flex-direction:column;min-height:64px;padding-right:133px}
+ .histCols{grid-template-columns:minmax(0,1fr) 106px 60px;gap:7px}
+ .histRow .past{grid-column:1/3;font-size:11px;align-self:start;justify-self:start}
+ .histRow .gap{grid-area:1/2;align-self:end}.histRow .rate{font-size:12px}
+ .histRow .past:after{content:' 秒';font-family:var(--sans)}
+ .histRow strong{font-size:13px}.histRow .hVersion{font-size:11px}
+ .histRow .gap{font-size:11px;letter-spacing:-.025em}
+ .histRow{padding-block:12px}
+ #method{font-size:12px}
+ .tabs button{padding-inline:0}
+ #historyDetail .histAmount strong{font-size:25px}
+}
+@media(max-width:430px){.tabs svg{display:none}}
+@media(max-width:366px){#tracks button{padding-inline:4px}#tracks b{display:none}.histCols{grid-template-columns:minmax(0,1fr) 96px 54px}#historyPane{--rim:11px}.histRow .gap{font-size:11px}.histRow .rate{font-size:11px}.hLine,.hLine code,.hLine b{font-size:11px}}
 </style>
 </head>
 <body>
@@ -325,14 +461,35 @@ header{height:64px}
       <button id="overview" aria-pressed="true" data-icon="cube">整体架构</button>
       <button id="inside" aria-pressed="false" data-icon="layers">Block 内部</button>
       <button id="evolve" aria-pressed="false" data-icon="trend">优化过程</button>
+      <button id="historyTab" aria-pressed="false" data-icon="history">改动历史</button>
     </nav>
     <div class="actions">
       <button class="iconBtn" id="help" data-icon="help" aria-label="操作与说明" title="操作与说明"></button>
+      <button class="outline" id="method" data-icon="help">计时说明</button>
       <button class="outline" id="source" data-icon="code" aria-label="查看源码" title="查看模型源码"><span>查看源码</span></button>
     </div>
   </header>
     <nav id="versions" aria-label="版本选择"></nav>
   </div>
+  <section id="historyPane" aria-label="改动历史" hidden>
+    <div class="histToolbar">
+      <h2>改动历史</h2>
+      <nav id="tracks" aria-label="对照范围">
+        <button data-track="main">NPU 主线 <b>28</b></button>
+        <button data-track="opt">同号优化 <b>20</b></button>
+        <button data-track="gpu">H100 全记录 <b>49</b></button>
+      </nav>
+      <label class="histOrder"><span>排序</span><select id="historySort" aria-label="改动排序">
+        <option value="record">按版本</option><option value="time">节省时间最多</option><option value="rate">降幅最大</option><option value="slower">增加时间最多</option>
+      </select></label>
+    </div>
+    <div class="histList">
+      <div class="historyMeta"><span id="metricHint"></span><span id="summaryCounts"></span></div>
+      <div class="histCols histHead"><span>版本与改动</span><span>用时前后（秒）</span><span>时间变化</span><span>幅度</span></div>
+      <div id="historyRows" tabindex="-1" aria-label="各版本用时对比"></div>
+    </div>
+    <div id="historyDetail" aria-label="所选改动的耗时与原因" aria-live="polite"></div>
+  </section>
   <section id="process" hidden aria-label="优化过程">
     <div class="compare">
       <div class="flexrow processHeading">
@@ -344,15 +501,18 @@ header{height:64px}
       <section id="explanation" aria-live="polite">
         <div class="flexrow"><h3 id="chapterTitle"></h3><button id="where"></button></div>
         <p id="reason"></p>
+        <p id="stepInsight"></p>
+        <div id="stepEvidence"></div>
       </section>
     </div>
     <section class="compareSide">
-      <h3 data-icon="trend">实测效果</h3>
+      <h3 data-icon="trend">整组用时变化</h3>
       <div id="gain"></div>
       <div class="timing" id="timing"></div>
       <div class="dims" id="figures"></div>
       <p class="evidence" id="evidence"></p>
       <button id="seeModel"></button>
+      <button class="seeDiff" id="seeHistory" data-icon="history">查看耗时拆解与改动历史</button>
     </section>
   </section>
   <main aria-label="交互式模型视图">
@@ -381,6 +541,23 @@ header{height:64px}
     <section id="detail" aria-live="polite"></section>
   </aside>
 </div>
+<dialog id="methodBox" aria-labelledby="methodTitle">
+  <div class="modalHeader"><strong id="methodTitle">计时与分析方法</strong><button class="iconBtn" data-close data-icon="close" aria-label="关闭"></button></div>
+  <div class="modalBody help">
+    <h3>8 × Ascend 910C · NPU 主线</h3>
+    <p>每次运行取首个验证损失 ≤ 3.28 的验证点，读取该行累计训练用时，再按版本取均值。只比较有日志的相邻主线版本。缺号时，差额覆盖中间所有改动。验证间隔不一，首次记录达标的时刻可能晚于实际达标时刻。</p>
+    <p>R1 无累计计时，按各次运行末 19 步均时估算。R1、R2 只验证主进程，R4 起跨进程汇总。R10 的一份日志混有重复输出，同一步只保留最后一行。R39、R41 只在首尾验证。</p>
+    <h3>8 × Ascend 910C · 同号优化</h3>
+    <p>在相同编号、相同总步数下比较末次验证行的 train_time。20 个优化版中，R7 有两份不同摘要，其余各一份。时间仅覆盖日志计入的训练过程，编译、启动和验证等开销可能未计入。</p>
+    <p>两个 NPU 分组共用 161 份日志。按末次步数、损失、累计时间、步均时间、首次达标步数与用时及验证点数，在同版内去重后有 151 份摘要。数据位于 records/track_1_short_npu 的各版本 logs 目录。</p>
+    <h3>步数与每步用时如何拆解</h3>
+    <p>折算每步用时 = 平均累计时间 ÷ 平均步数。该值包含计时规则的影响，与日志扣除预热后的 step_avg 可能不同。步数差乘两版折算步时的均值，步时差乘两版步数的均值，两项相加等于总时间差。页面保留两位小数，可能有舍入差。</p>
+    <p>这是对时间差的算术拆解。批量、算子、学习率和验证方式可能同时改变。没有独立对照时，无法把秒数分给单个改动。少量样本的微小波动也可能来自运行环境。</p>
+    <h3>8 × H100 · R1–R50</h3>
+    <p>R1–R49 采用上游快照 2a69b9fa 的 README 短赛道成绩，按原榜分钟数换算，精度受原榜舍入限制。R21 的原值为 2.933 分钟，规则变化后两次重测为 2.997、3.014 分钟，R22 与后者比较。R50 取 records/track_1_short 中 12 份日志的末次训练用时均值。</p>
+    <p>各版本 README 的分项估算和逐步实验保留原始计时环境，可能与榜单差值不同。所有百分比均相对改动前计算，H100 成绩不能换算成 NPU 收益。</p>
+  </div>
+</dialog>
 <dialog id="sourceBox" aria-labelledby="sourceTitle">
   <div class="modalHeader"><strong id="sourceTitle">train_gpt2.py</strong><button class="outline" id="locate">定位到当前模块</button><button class="iconBtn" data-close data-icon="close" aria-label="关闭"></button></div>
   <div class="modalBody"><pre id="python"></pre></div>
@@ -497,6 +674,7 @@ const glyphs = {
   layers:'m12 2 10 5-10 5L2 7zM2 12l10 5 10-5M2 17l10 5 10-5',
   code:'m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16',
   help:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M9 9a3.1 3.1 0 1 1 4.8 2.6q-1.8 1-1.8 2.4M12 17h.01',
+  history:'M3 11a9 9 0 1 1 2.4 7M3 5v6h6m3-4v5l3 2',
   scan:'M3 8V4q0-1 1-1h4m8 0h4q1 0 1 1v4m0 8v4q0 1-1 1h-4m-8 0H4q-1 0-1-1v-4M7 12h10M7 8h10M7 16h6',
   plus:'M12 5v14M5 12h14',minus:'M5 12h14',reset:'M3 4v6h6M3.4 10a8.6 8.6 0 1 1 2 8',
   expand:'M3 9V4q0-1 1-1h5m6 0h5q1 0 1 1v5m0 6v5q0 1-1 1h-5m-6 0H4q-1 0-1-1v-5',
@@ -1181,142 +1359,109 @@ function frame(now){
 
 // Aggregates from records/track_1_short_npu/*/logs. hitMin is the mean
 // first observed val_loss <=3.28, min is the full logged training budget.
+const gpuRecords={
+  "001": {"min": 45.0, "path": "2024-10-13_llmc"},
+  "002": {"min": 31.4, "path": "2024-06-06_AdamW"},
+  "003": {"min": 24.9, "path": ""},
+  "004": {"min": 22.3, "path": "2024-10-10_Muon"},
+  "005": {"min": 15.2, "path": "2024-10-14_ModernArch"},
+  "006": {"min": 13.1, "path": "2024-10-17_DistributedMuon"},
+  "007": {"min": 12.0, "path": "2024-10-18_PyTorch25"},
+  "008": {"min": 10.8, "path": "2024-11-03_UntieEmbed"},
+  "009": {"min": 8.2, "path": "2024-11-06_ShortcutsTweaks"},
+  "010": {"min": 7.8, "path": "2024-11-08_CastBf16"},
+  "011": {"min": 7.2, "path": "2024-11-10_UNetDoubleLr"},
+  "012": {"min": 5.03, "path": "2024-11-19_FlexAttention"},
+  "013": {"min": 4.66, "path": "2024-11-24_WindowWarmup"},
+  "014": {"min": 4.41, "path": "2024-12-04_ValueEmbed"},
+  "015": {"min": 3.95, "path": "2024-12-08_UNetValueEmbedsTweaks"},
+  "016": {"min": 3.8, "path": "2024-12-10_MFUTweaks"},
+  "017": {"min": 3.57, "path": "2024-12-17_SparsifyEmbeds"},
+  "018": {"min": 3.4, "path": "2025-01-04_SoftCap"},
+  "019": {"min": 3.142, "path": "2025-01-13_Fp8LmHead"},
+  "020": {"min": 2.992, "path": "2025-01-16_Sub3Min"},
+  "021": {"min": 2.933, "path": "2025-01-26_BatchSize"},
+  "021r": {"min": 3.014, "path": "2025-05-24_StableTorch"},
+  "022": {"min": 2.99, "path": "2025-05-24_FasterReduce"},
+  "023": {"min": 2.979, "path": "2025-05-25_EvenFasterReduce"},
+  "024": {"min": 2.966, "path": "2025-05-30_noallreduce"},
+  "025": {"min": 2.896, "path": "2025-07-13_UpgradeTorch190"},
+  "026": {"min": 2.863, "path": "2025-07-12_BosAlign"},
+  "027": {"min": 2.817, "path": "2025-07-18_TritonMuon"},
+  "028": {"min": 2.812, "path": "2025-08-23_SparseAttnGate"},
+  "029": {"min": 2.731, "path": "2025-09-03_FA3"},
+  "030": {"min": 2.717, "path": "2025-09-05_SkipMLPBlocks"},
+  "031": {"min": 2.656, "path": "2025-09-10_Yarn"},
+  "032": {"min": 2.625, "path": "2025-09-11_VectSigmoidBFloat16"},
+  "033": {"min": 2.565, "path": "2025-09-15_AsyncDataLoadAttnFinalWindow"},
+  "034": {"min": 2.547, "path": "2025-09-18_Smear"},
+  "035": {"min": 2.527, "path": "2025-09-21_DropAttn"},
+  "036": {"min": 2.495, "path": "2025-09-23_MuonCustomSizing"},
+  "037": {"min": 2.483, "path": "2025-09-27_BF16CE"},
+  "038": {"min": 2.476, "path": "2025-09-29_PolarExpress"},
+  "039": {"min": 2.447, "path": "2025-09-30_CustomBatching"},
+  "040": {"min": 2.358, "path": "2025-10-04_Backout"},
+  "041": {"min": 2.345, "path": "2025-10-24_NorMuon"},
+  "042": {"min": 2.313, "path": "2025-10-27_FixMuonLR"},
+  "043": {"min": 2.284, "path": "2025-11-10_CautiousWD"},
+  "044": {"min": 2.269, "path": "2025-10-31_AdamSyncGradientHook"},
+  "045": {"min": 2.248, "path": "2025-11-18_RefineSkip"},
+  "046": {"min": 2.203, "path": "2025-11-29_BatchSizeSchedule"},
+  "047": {"min": 2.193, "path": "2025-12-10_SALambdaOnWeights"},
+  "048": {"min": 2.17, "path": "2025-12-11_NorMuonOptimsAndFixes"},
+  "049": {"min": 2.146, "path": "2025-12-14_PartialKeyOffset"},
+  "050": {"min": 2.116997222, "path": "2025-12-18_CautiousWDAdam"}
+};
 const results={
- "001": {
-  "n": 3,
-  "steps": 19560,
-  "loss": 3.2505,
-  "min": 104.722936,
-  "ms": 321.24,
-  "hitSteps": 15583,
-  "hitMin": 83.431886
- },
- "002": {
-  "n": 3,
-  "steps": 9536,
-  "loss": 3.2356,
-  "min": 61.595239,
-  "ms": 387.55,
-  "hitSteps": 8960,
-  "hitMin": 57.888633
- },
- "004": {
-  "n": 8,
-  "steps": 6200,
-  "loss": 3.2779,
-  "min": 40.428525,
-  "ms": 391.88,
-  "hitSteps": 6144,
-  "hitMin": 40.063275
- },
- "008": {
-  "n": 3,
-  "steps": 4578,
-  "loss": 3.2774,
-  "min": 36.596006,
-  "ms": 480.68,
-  "hitSteps": 4552,
-  "hitMin": 36.387061
- },
- "009": {
-  "n": 3,
-  "steps": 3200,
-  "loss": 3.2771,
-  "min": 31.832394,
-  "ms": 598.73,
-  "hitSteps": 3200,
-  "hitMin": 31.832394
- },
- "010": {
-  "n": 6,
-  "steps": 3242,
-  "loss": 3.2773,
-  "min": 33.959578,
-  "ms": 630.44,
-  "hitSteps": 3242,
-  "hitMin": 33.959578
- },
- "010o": {
-  "n": 1,
-  "steps": 3242,
-  "loss": 3.2793,
-  "min": 16.0275,
-  "ms": 297.54,
-  "hitSteps": 3242,
-  "hitMin": 16.0275
- },
- "017": {
-  "n": 6,
-  "steps": 1490,
-  "loss": 3.2773,
-  "min": 19.717469,
-  "ms": 799.36,
-  "hitSteps": 1490,
-  "hitMin": 19.717469
- },
- "017o": {
-  "n": 1,
-  "steps": 1490,
-  "loss": 3.2786,
-  "min": 7.628433,
-  "ms": 309.26,
-  "hitSteps": 1490,
-  "hitMin": 7.628433
- },
- "021": {
-  "n": 3,
-  "steps": 1770,
-  "loss": 3.179,
-  "min": 29.5537,
-  "ms": 1007.51,
-  "hitSteps": 1375,
-  "hitMin": 22.906467
- },
- "027": {
-  "n": 4,
-  "steps": 1750,
-  "loss": 3.2753,
-  "min": 12.580521,
-  "ms": 431.33,
-  "hitSteps": 1750,
-  "hitMin": 12.580521
- },
- "035": {
-  "n": 3,
-  "steps": 1680,
-  "loss": 3.2757,
-  "min": 10.769067,
-  "ms": 384.61,
-  "hitSteps": 1680,
-  "hitMin": 10.769067
- },
- "037": {
-  "n": 6,
-  "steps": 1680,
-  "loss": 3.2756,
-  "min": 9.342475,
-  "ms": 333.66,
-  "hitSteps": 1680,
-  "hitMin": 9.342475
- },
- "050": {
-  "n": 3,
-  "steps": 2090,
-  "loss": 3.2656,
-  "min": 9.380622,
-  "ms": 269.3,
-  "hitSteps": 2090,
-  "hitMin": 9.380622
- },
- "050o": {
-  "n": 1,
-  "steps": 2090,
-  "loss": 3.2727,
-  "min": 4.285,
-  "ms": 123.01,
-  "hitSteps": 2090,
-  "hitMin": 4.285
- }
+  "001": {"n": 3, "steps": 19560, "loss": 3.250465, "min": 104.722936, "ms": 321.236, "hitSteps": 15583.333333, "hitMin": 83.431886111, "path": "record_001_llmc_baseline", "checks": [80, 80]},
+  "002": {"n": 3, "steps": 9536, "loss": 3.2355667, "min": 61.595238889, "ms": 387.55333, "hitSteps": 8960, "hitMin": 57.888633333, "path": "record_002_adamw_rotary_lr", "checks": [76, 76]},
+  "002o": {"n": 1, "steps": 9536, "loss": 3.2457, "min": 38.94955, "ms": 245.07, "hitSteps": 9536, "hitMin": 38.94955, "path": "record_002_adamw_rotary_lr_optimized", "checks": [2, 2]},
+  "004": {"n": 8, "steps": 6200, "loss": 3.277875, "min": 40.428525, "ms": 391.875, "hitSteps": 6143.75, "hitMin": 40.063275, "path": "record_004_muon_improvements", "checks": [50, 50]},
+  "004o": {"n": 1, "steps": 6200, "loss": 3.276, "min": 31.657933333, "ms": 306.86, "hitSteps": 6125, "hitMin": 31.277966667, "path": "record_004_muon_improvements_optimized", "checks": [50, 50]},
+  "005": {"n": 6, "steps": 5100, "loss": 3.27685, "min": 42.177925, "ms": 497.185, "hitSteps": 5083.333333, "hitMin": 42.040558333, "path": "record_005_modern_arch", "checks": [41, 41]},
+  "005o": {"n": 1, "steps": 5100, "loss": 3.277, "min": 22.609183333, "ms": 266.51, "hitSteps": 5100, "hitMin": 22.609183333, "path": "record_005_modern_arch_optimized", "checks": [41, 41]},
+  "006": {"n": 3, "steps": 5100, "loss": 3.2770667, "min": 40.331438889, "ms": 475.42, "hitSteps": 5100, "hitMin": 40.331438889, "path": "record_006_distributed_muon", "checks": [41, 41]},
+  "006o": {"n": 1, "steps": 5100, "loss": 3.2765, "min": 21.5841, "ms": 254.43, "hitSteps": 5100, "hitMin": 21.5841, "path": "record_006_distributed_muon_optimized", "checks": [41, 41]},
+  "007": {"n": 5, "steps": 5100, "loss": 3.27726, "min": 40.119933333, "ms": 472.926, "hitSteps": 5060, "hitMin": 39.806536667, "path": "record_007_pytorch25", "checks": [41, 41]},
+  "007o": {"n": 2, "steps": 5100, "loss": 3.2778, "min": 21.905016667, "ms": 258.215, "hitSteps": 5100, "hitMin": 21.905016667, "path": "record_007_pytorch25_optimized", "checks": [41, 41]},
+  "008": {"n": 3, "steps": 4578, "loss": 3.2774333, "min": 36.596005556, "ms": 480.68, "hitSteps": 4552, "hitMin": 36.387061111, "path": "record_008_untie_embed", "checks": [37, 37]},
+  "008o": {"n": 1, "steps": 4578, "loss": 3.2749, "min": 20.503833333, "ms": 269.31, "hitSteps": 4500, "hitMin": 20.1499, "path": "record_008_untie_embed_optimized", "checks": [37, 37]},
+  "009": {"n": 3, "steps": 3200, "loss": 3.2770667, "min": 31.832394444, "ms": 598.72667, "hitSteps": 3200, "hitMin": 31.832394444, "path": "record_009_shortcuts_tweaks", "checks": [26, 26]},
+  "009o": {"n": 1, "steps": 3200, "loss": 3.2746, "min": 17.523916667, "ms": 329.6, "hitSteps": 3125, "hitMin": 17.111533333, "path": "record_009_shortcuts_tweaks_optimized", "checks": [26, 26]},
+  "010": {"n": 6, "steps": 3242, "loss": 3.2772833, "min": 33.959577778, "ms": 630.43833, "hitSteps": 3242, "hitMin": 33.959577778, "path": "record_010_cast_bf16", "checks": [26, 26]},
+  "010o": {"n": 1, "steps": 3242, "loss": 3.2793, "min": 16.0275, "ms": 297.54, "hitSteps": 3242, "hitMin": 16.0275, "path": "record_010_cast_bf16_optimized", "checks": [26, 26]},
+  "017": {"n": 6, "steps": 1490, "loss": 3.2772833, "min": 19.717469444, "ms": 799.35667, "hitSteps": 1490, "hitMin": 19.717469444, "path": "record_017_sparsify_embeds", "checks": [12, 12]},
+  "017o": {"n": 1, "steps": 1490, "loss": 3.2786, "min": 7.628433333, "ms": 309.26, "hitSteps": 1490, "hitMin": 7.628433333, "path": "record_017_sparsify_embeds_optimized", "checks": [12, 12]},
+  "021": {"n": 3, "steps": 1770, "loss": 3.1790333, "min": 29.5537, "ms": 1007.51, "hitSteps": 1375, "hitMin": 22.906466667, "path": "record_021_batch_size", "checks": [15, 15]},
+  "027": {"n": 4, "steps": 1750, "loss": 3.27535, "min": 12.580520833, "ms": 431.33, "hitSteps": 1750, "hitMin": 12.580520833, "path": "record_027_triton_muon", "checks": [15, 15]},
+  "027o": {"n": 1, "steps": 1750, "loss": 3.2773, "min": 6.122666667, "ms": 209.92, "hitSteps": 1750, "hitMin": 6.122666667, "path": "record_027_triton_muon_optimized", "checks": [15, 15]},
+  "030": {"n": 6, "steps": 1705, "loss": 3.2765, "min": 11.653130556, "ms": 410.08, "hitSteps": 1705, "hitMin": 11.653130556, "path": "record_030_skip_mlp_blocks", "checks": [15, 15]},
+  "032": {"n": 5, "steps": 1670, "loss": 3.2746, "min": 11.056703333, "ms": 397.246, "hitSteps": 1670, "hitMin": 11.056703333, "path": "record_032_vect_sigmoid_bfloat16", "checks": [15, 15]},
+  "032o": {"n": 1, "steps": 1670, "loss": 3.2751, "min": 5.692616667, "ms": 204.52, "hitSteps": 1670, "hitMin": 5.692616667, "path": "record_032_vect_sigmoid_bfloat16_optimized", "checks": [15, 15]},
+  "033": {"n": 3, "steps": 1660, "loss": 3.2740667, "min": 10.917261111, "ms": 394.6, "hitSteps": 1660, "hitMin": 10.917261111, "path": "record_033_async_data_attn_final_window", "checks": [15, 15]},
+  "034": {"n": 5, "steps": 1645, "loss": 3.2767768, "min": 11.047556667, "ms": 402.952, "hitSteps": 1645, "hitMin": 11.047556667, "path": "record_034_smear", "checks": [15, 15]},
+  "035": {"n": 3, "steps": 1680, "loss": 3.2756667, "min": 10.769066667, "ms": 384.61, "hitSteps": 1680, "hitMin": 10.769066667, "path": "record_035_drop_attn", "checks": [15, 15]},
+  "037": {"n": 6, "steps": 1680, "loss": 3.2755667, "min": 9.342475, "ms": 333.66, "hitSteps": 1680, "hitMin": 9.342475, "path": "record_037_bf16_ce", "checks": [15, 15]},
+  "037o": {"n": 1, "steps": 1680, "loss": 3.2771, "min": 5.211733333, "ms": 186.13, "hitSteps": 1680, "hitMin": 5.211733333, "path": "record_037_bf16_ce_optimized", "checks": [15, 15]},
+  "038": {"n": 5, "steps": 1670, "loss": 3.27652, "min": 10.76476, "ms": 386.756, "hitSteps": 1670, "hitMin": 10.76476, "path": "record_038_polar_express", "checks": [15, 15]},
+  "038o": {"n": 1, "steps": 1670, "loss": 3.276, "min": 5.197516667, "ms": 186.74, "hitSteps": 1670, "hitMin": 5.197516667, "path": "record_038_polar_express_optimized", "checks": [15, 15]},
+  "039": {"n": 6, "steps": 2420, "loss": 3.2754333, "min": 10.529836111, "ms": 261.07167, "hitSteps": 2420, "hitMin": 10.529836111, "path": "record_039_custom_batching", "checks": [2, 2]},
+  "039o": {"n": 1, "steps": 2420, "loss": 3.2762, "min": 5.411333333, "ms": 134.17, "hitSteps": 2420, "hitMin": 5.411333333, "path": "record_039_custom_batching_optimized", "checks": [11, 11]},
+  "040": {"n": 5, "steps": 2330, "loss": 3.2768, "min": 10.164206667, "ms": 261.74, "hitSteps": 2330, "hitMin": 10.164206667, "path": "record_040_backout", "checks": [11, 11]},
+  "040o": {"n": 1, "steps": 2330, "loss": 3.2746, "min": 4.941483333, "ms": 127.25, "hitSteps": 2330, "hitMin": 4.941483333, "path": "record_040_backout_optimized", "checks": [11, 11]},
+  "041": {"n": 6, "steps": 2315, "loss": 3.2762833, "min": 9.694180556, "ms": 251.25333, "hitSteps": 2315, "hitMin": 9.694180556, "path": "record_041_normuon", "checks": [2, 2]},
+  "041o": {"n": 1, "steps": 2315, "loss": 3.2744, "min": 5.223566667, "ms": 135.38, "hitSteps": 2315, "hitMin": 5.223566667, "path": "record_041_normuon_optimized", "checks": [11, 11]},
+  "042": {"n": 5, "steps": 2285, "loss": 3.27522, "min": 9.984133333, "ms": 262.166, "hitSteps": 2278, "hitMin": 9.95311, "path": "record_042_fix_muon_lr", "checks": [11, 11]},
+  "042o": {"n": 1, "steps": 2285, "loss": 3.2791, "min": 4.97445, "ms": 130.62, "hitSteps": 2285, "hitMin": 4.97445, "path": "record_042_fix_muon_lr_optimized", "checks": [11, 11]},
+  "045": {"n": 5, "steps": 2225, "loss": 3.27704, "min": 9.654646667, "ms": 260.35, "hitSteps": 2225, "hitMin": 9.654646667, "path": "record_045_refine_skip", "checks": [10, 10]},
+  "046": {"n": 3, "steps": 2160, "loss": 3.2728333, "min": 9.566283333, "ms": 265.73, "hitSteps": 2160, "hitMin": 9.566283333, "path": "record_046_batch_size_schedule", "checks": [10, 10]},
+  "047": {"n": 3, "steps": 2160, "loss": 3.273, "min": 9.036272222, "ms": 251.00667, "hitSteps": 2160, "hitMin": 9.036272222, "path": "record_047_sa_lambda_on_weights", "checks": [10, 10]},
+  "047o": {"n": 1, "steps": 2160, "loss": 3.2722, "min": 4.62625, "ms": 128.51, "hitSteps": 2160, "hitMin": 4.62625, "path": "record_047_sa_lambda_on_weights_optimized", "checks": [10, 10]},
+  "048": {"n": 4, "steps": 2160, "loss": 3.271825, "min": 9.5647875, "ms": 265.6875, "hitSteps": 2160, "hitMin": 9.5647875, "path": "record_048_normuon_optims_and_fixes", "checks": [10, 10]},
+  "049": {"n": 4, "steps": 2110, "loss": 3.274225, "min": 9.477416667, "ms": 269.5025, "hitSteps": 2110, "hitMin": 9.477416667, "path": "record_049_partial_key_offset", "checks": [10, 10]},
+  "049o": {"n": 1, "steps": 2110, "loss": 3.2748, "min": 4.628916667, "ms": 131.63, "hitSteps": 2110, "hitMin": 4.628916667, "path": "record_049_partial_key_offset_optimized", "checks": [10, 10]},
+  "050": {"n": 3, "steps": 2090, "loss": 3.2656, "min": 9.380622222, "ms": 269.3, "hitSteps": 2090, "hitMin": 9.380622222, "path": "record_050_cautious_wd_adam", "checks": [10, 10]},
+  "050o": {"n": 1, "steps": 2090, "loss": 3.2727, "min": 4.285, "ms": 123.01, "hitSteps": 2090, "hitMin": 4.285, "path": "record_050_cautious_wd_adam_optimized", "checks": [10, 10]}
 };
 // Each chapter names its drawing, two captions, interpretation, code lines
 // and the location in the 3D viewer. Baselines are explicit, never inferred
@@ -1366,6 +1511,371 @@ const changes={
     ['权重与缓存',['读取 token|分配设备张量|逐层提取文档边界|矩阵按需转换精度','读取 token|复用输入缓冲区|预计算文档边界|二维权重常驻 BF16'],'在计算过程中执行张量转换和文档边界解析。','复用输入缓冲区、提前准备文档边界，二维权重使用 BF16 存储。','这组改动同时涉及数据加载、参数存储和旋转位置编码，模型仍是 11 层，参数数量不变。','1149-1175 1254-1262','token']
   ]}
 };
+// Interpretations are tied to the platform and comparison, not inferred from a record's name.
+const explanations={
+  main:{
+    "002": ["RoPE 与学习率调度","RoPE 让注意力直接利用词元间的相对距离。峰值学习率从 0.0006 提到 0.0018，并延长高学习率阶段。两者可能使每步更新更有效，少跑的步数足以抵消单步变慢。"],
+    "004": ["Muon 与 AdamW 分组更新","隐藏矩阵交给 Muon，词表继续用 AdamW。近似正交化能调整各个方向的更新幅度，可能使模型用更少的更新达标。单步耗时变化很小。"],
+    "005": ["ReLU²、QK 归一化与零初始化","归一化和投影零初始化可能让训练更稳定，达标步数确实减少。不过 Q、K、V 分开投影并增加两次归一化，额外的算子与访存可能抵消了步数收益。"],
+    "006": ["分布式 Muon","各进程分摊矩阵正交化，最后合并更新结果。这能减少每张卡上的重复计算，抵消了略多的达标步数。"],
+    "007": ["训练框架与执行路径调整","每步稍快，平均还少跑 40 步。上游在这一版升级了 PyTorch，但 NPU 脚本默认关闭编译。验证间隔和运行波动也可能影响这点差距。"],
+    "008": ["解绑词嵌入与输出头","输入向量负责表示词义，输出头负责区分候选词。解绑权重并分别设学习率，让两种目标能独立调整。参数增加、单步略慢，达标却少了约 508 步。"],
+    "009": ["嵌入跳连、V 复用与输出限幅","深层能直接读取输入嵌入和首层 V。Muon 动量预热与 logits 限幅也可能稳定训练。额外混合增加每步成本，但模型提前 1,352 步达标。"],
+    "010": ["BF16 激活与注意力实现","BF16 能减小激活体积，但此处从融合注意力改为显式构造分数矩阵、掩码和 softmax，中间读写可能增加。达标还多了 42 步。"],
+    "017": ["长窗注意力、跳连与值嵌入","U 形跳连把浅层信息送给深层，值嵌入给注意力补充词元信息。滑窗逐步扩大，后期能看到更远的上下文。每步仍有 524,288 个词元，少跑 1,752 步，抵消了每步变慢。"],
+    "021": ["批量、长短窗与 QKV 投影","NPU 每步从 524,288 增到 786,432 个词元。首次达标早了 115 步，但每步工作量提高 50%。继续训练到 1,770 步时，末次验证损失已降到约 3.179。"],
+    "027": ["批量减半与通信重叠","全局每步从 786,432 降到 393,216 个词元。异步梯度分片和权重收集能缩短等待，矩阵批处理也能减少调度。虽然多跑 375 步，总耗时仍明显缩短。"],
+    "030": ["移除首层 MLP 与注意力门控","少执行一次前馈网络，省去升维、激活和降维计算。门控与窗口调度也改变了上下文利用方式。每步更短，达标也少了 45 步。"],
+    "032": ["向量化、BF16 与跳连门控","将零散更新整理成批量张量运算，并用 BF16 减少读写。跳连门控和位置编码调整可能改善长窗下的学习效果，步数与单步开销都下降。"],
+    "033": ["异步取数与验证扩窗","提前加载、索引下一批数据，能让处理器准备数据时设备继续训练。验证时扩大末层窗口也可能降低验证损失，使记录提前 10 步达标。"],
+    "034": ["Smear 相邻词元混合","混入前一个词元的嵌入，能提供局部上下文。达标少了 15 步，但门控和移位操作也要读取、混合向量，每步增加的时间更大。"],
+    "035": ["移除首层注意力","省去首层的投影与注意力计算后，后续层仍可利用相邻词元信息。验证时长窗扩大，训练调度也有变化。虽然多跑 35 步，单步节省足以覆盖这部分开销。"],
+    "037": ["整批输出投影与 BF16 交叉熵","每进程从 6 次分块投影改为一次整批投影。训练交叉熵保留 BF16，减少大词表张量的转换和读写。两版步数相同，还包括通信分组变化。"],
+    "038": ["Polar Express 与损失精度","换用新的矩阵迭代系数后少了 10 步，但训练交叉熵前又把 logits 转回 FP32。大词表张量的额外读写可能是单步变慢的原因之一。"],
+    "039": ["小批量与 Adam 隔步更新","缩小每步的训练批量，Muon 每步更新，Adam 累积两步再更新，摊薄了后者的开销。单步明显加快，足以抵消多出的 750 步。"],
+    "040": ["Backout 与超参数调整","输出前可减去一部分早期残差信息，让中间层能保留有助后续计算、却不适合直接预测的特征。学习率冷却与动量同时调整，少跑 90 步是主要收益。"],
+    "041": ["NorMuon 与 BF16 交叉熵","NorMuon 按更新的二阶统计调整幅度。训练损失也切回 BF16，可能减少输出端读写。少跑 15 步只解释了一部分，单步下降贡献更大。"],
+    "042": ["修正 NorMuon 学习率","调整学习率和矩阵更新后，平均更早达标。但交叉熵前重新转为 FP32，大词表写入量增加，可能盖过少跑约 37 步的收益。"],
+    "045": ["精简跳连与调整初值","集中保留从长窗层到无注意力层的关键跳连，减少跨层保存和混合。调整残差系数初值也可能改善信息传递。这段还跨过权重衰减和通信改动。"],
+    "046": ["分阶段调整训练批量","早期小批量提供更频繁的更新，后期放大批量使梯度更稳定。平均每步略贵，但整体少了 65 步。"],
+    "047": ["预乘注意力权重与预热修正","让混合系数先作用于权重，减少大激活张量的逐元素缩放。修正预热、将训练交叉熵切为 BF16 也可能减少开销。两版都跑 2,160 步。"],
+    "048": ["掩码边界与损失精度调整","NPU 实现调整了掩码边界，训练交叉熵前恢复 FP32。两版步数相同，额外的转换和访存可能增加每步用时。上游预乘输出矩阵的改动在 NPU R49 才出现。"],
+    "049": ["长窗中的部分 Key 偏移","将部分键向量移到后一个位置，让一次匹配同时利用相邻词元线索。每步略慢，但配合初值和批量调度调整，少跑了 50 步。"],
+    "050": ["把谨慎权重衰减扩展到 Adam","根据更新方向选择是否衰减权重，减少衰减与梯度更新相互抵消的情况。平均每步近似不变，少了 20 个训练步骤。"]
+  },
+  opt:{
+    "002": ["词表对齐与原生算子","把输出维度从 50,257 补齐到 50,432 并遮蔽补齐行，使矩阵形状更规整。融合注意力和原生归一化、交叉熵也能减少中间读写。"],
+    "004": ["融合注意力与位置旋转","用融合因果注意力、原生 RoPE、归一化和交叉熵代替多段张量计算，减少临时张量与内核启动。"],
+    "005": ["批量正交化与残差归一化","批量执行 Newton–Schulz 并分摊 Muon 更新，减少重复矩阵运算。编译残差与归一化路径还能减少逐层调度。"],
+    "006": ["梯度分桶与融合注意力","把梯度分块成桶以便批量通信，减少零散同步。融合注意力和原生交叉熵可以降低大张量读写。"],
+    "007": ["融合残差与编译旋转","残差加法和 RMSNorm 一次完成，编译 Q/K 旋转和 ReLU²，减少重复读写。Muon 批处理也能减少小算子调度。"],
+    "008": ["Adam 分片与批量 Muon","把嵌入和输出头的 Adam 更新分摊给不同进程，避免所有卡重复计算同一份大词表权重。Muon 批处理进一步减少调度。"],
+    "009": ["融合跳连与激活、预取数据","融合跳连混合和 ReLU²，分块处理输出限幅，减小临时张量。预取样本能把数据准备藏在计算期间。"],
+    "010": ["残差归一化与原生损失","残差相加与归一化共用一次读取，旋转、注意力和交叉熵改用原生实现。编译激活和限幅还可能减少许多小算子调用。"],
+    "017": ["跨层掩码复用与原生算子","同一批文档的边界只解析一次，11 个注意力层复用掩码。原生旋转、归一化、交叉熵和梯度桶复用也能减少调度、复制和等待。"],
+    "027": ["原生线性层与编译激活","QKV 和前馈投影改为 NPU 原生线性层，编译激活和软限幅。规整的矩阵运算和连续张量操作有机会用更少的内核完成。"],
+    "032": ["BF16 限幅与分片更新","训练中融合限幅直接输出 BF16，交给原生交叉熵，减少大词表上的转换和读写。编译 Adam 分片更新也能减少调度。"],
+    "037": ["编译输出限幅与激活反传","编译限幅、ReLU² 反向和 Adam 更新，并采用原生交叉熵，减少前后向中反复创建中间张量和启动小算子的成本。"],
+    "038": ["梯度同步与数据预取","梯度一旦就绪就启动同步，同时预取后续样本。通信、准备数据和反向传播有机会重叠，减少设备空等。"],
+    "039": ["提前通信与缓冲区复用","按梯度就绪次序提前发起通信，复用已有缓冲区，再编译输出限幅。这样能减少临时分配和收尾阶段的同步等待。"],
+    "040": ["融合限幅与交叉熵","训练时把软限幅和交叉熵合并，减少对整个词表张量的往返读写。编译跳连混合和 ReLU² 反传进一步减少中间计算。"],
+    "041": ["独立数据流与原生 Adam","用独立 NPU 流预取下一批数据，让数据搬运和当前计算重叠。原生 Adam、交叉熵和编译后的前馈网络也减少调度。"],
+    "042": ["缓存 BF16 权重","前向读取已缓存的 BF16 副本，减少每步反复将矩阵转换精度的开销。编译训练损失还有助于减少临时张量。"],
+    "047": ["原生投影与定制反向","QKV 和前馈投影使用原生线性层，编译输出变换，并定制 ReLU² 反传。可减少投影、激活和损失路径上的调度与访存。"],
+    "049": ["参数打包与整段编译","打包优化器参数组，编译完整 MLP 及 Q/K 旋转，再融合限幅和交叉熵。设备可以处理更连续的数据，减少重复启动。"],
+    "050": ["融合损失、残差与分片通信","联合执行 softcap 和交叉熵、残差加法和归一化，减少大张量写回。预先启动梯度分片通信并复用缓冲区，也能减少等待和分配。"]
+  },
+  gpu:{
+    "002": ["旋转位置编码与学习率","让注意力依靠相对位置匹配上下文，配合更高的学习率与不同的衰减节奏，有机会用更少的更新达到目标损失。"],
+    "003": ["首次引入 Muon","对隐藏层矩阵的更新方向做近似正交化，可能提高每步的学习效率，抵消额外矩阵运算。上游榜单仅给出成绩，未附该版日志。"],
+    "004": ["改进 Muon","进一步调整矩阵更新和缩放，让不同方向的步幅更均衡。在已引入 Muon 的基础上继续缩短训练。"],
+    "005": ["词表对齐与现代化架构","补齐词表可使矩阵形状更适合 GPU，ReLU²、QK 归一化和投影零初始化可能稳定较大的学习率。计算效率和收敛速度都有改善空间。"],
+    "006": ["分摊 Muon 开销","按卡拆分矩阵正交化，再同步结果。每张卡不再重复处理所有矩阵，节省的计算能覆盖通信开销。"],
+    "007": ["升级至 PyTorch 2.5","框架升级可能改善编译、算子选择和调度。记录没有把收益拆到具体内核，因此只比较整版运行时间。"],
+    "008": ["解除输入输出权重共享","输入嵌入和输出分类器可以用不同学习率，减少两个目标对同一权重的拉扯。达到相同损失可能需要更少步骤。"],
+    "009": ["V 复用、嵌入跳连与限幅","先压缩训练步数，再通过多项改动恢复精度。逐项日志显示，单独加入这些机制往往会提高每步成本，它们的价值主要在于让短训练也能达标。"],
+    "010": ["BF16 激活","半精度激活占用更少的存储和传输带宽，也能减少矩阵运算前的精度转换，因而有机会缩短每一步。"],
+    "011": ["U 形跳连与学习率翻倍","浅层表示直接送往配对的深层，减少重复学习低层特征的需要。更高的学习率也可能使模型更早收敛。"],
+    "012": ["64K 上下文与 FlexAttention","在更长的序列中按文档边界限制可见位置，减少人为截断。块稀疏计算能跳过无效区域，使更长的上下文更经济。"],
+    "013": ["逐步扩大注意力窗口","训练初期用小窗口学习局部规律，减少需要计算的注意力块。后期再扩窗，保留学习长距离依赖的机会。"],
+    "014": ["值嵌入","从词表直接取出与词元关联的值向量，给注意力增加一条保留词元身份的路径，可能减少从隐藏状态重新恢复词义所需的训练。"],
+    "015": ["U 形布局复用值嵌入","让浅层和深层共用值嵌入，集中给需要原始词元信息的层提供信号。配套代码优化也可能减少重复查表和数据搬运。"],
+    "016": ["拆分值嵌入与块滑窗","分开组织查表和窗口掩码，让不同窗口只处理需要的注意力块，减少无效计算和掩码构造。"],
+    "017": ["稀疏值嵌入与精简注意力","只向部分层提供值嵌入并移除一层注意力，减少查表、投影和注意力计算。RoPE 同时调整，可能改善长距离匹配。"],
+    "018": ["软限幅上限降到 15","更强的限幅抑制极端预测分数，可能让训练更稳定，缩短达到目标损失所需的训练周期。"],
+    "019": ["FP8 输出头与学习率衰减","大词表投影可受益于 FP8 矩阵运算。调整 logits 偏移、末段保留一成学习率，也可能使最后几步继续有效更新。"],
+    "020": ["合并 QKV、长短窗与批量 Muon","一次投影产生 Q、K、V，多数层用短窗减少注意力开销。批量矩阵更新能减少内核启动，注意力缩放和 Adam 参数也有变化。"],
+    "021": ["减小训练批量与调整验证上下文","每卡训练序列从 64K 减至 48K，减少每步运算。更长的验证序列和 FP8 缩放调整也可能让较短训练满足验证目标。"],
+    "022": ["加速梯度全归约","优化梯度归约可以减少卡间通信带来的等待。此处按 R21 在新规则和新框架下的重测时间比较，避免把计时变化误当成退步。"],
+    "023": ["计算与梯度通信重叠","在其他计算仍在进行时发送就绪的梯度，让通信的一部分和计算同时发生，缩短必须等待的时间。"],
+    "024": ["梯度改为 ReduceScatter","每张卡只接收自己要更新的梯度分片，减少先把完整归约结果送到所有卡再切分的开销。"],
+    "025": ["升级 PyTorch 开发版","框架版本变化可能影响生成的内核和分布式执行效率。榜单记录整次升级的效果，没有逐个内核的耗时。"],
+    "026": ["对齐文档边界与延长冷却","让训练片段从完整文档开头开始，减少缺少上文的词元。把学习率冷却期延长到 45%，也可能提高末段学习效果。"],
+    "027": ["转置 MLP 矩阵与对称乘法","调整矩阵布局，并让 Triton 内核利用对称性，减少重复计算，降低 Muon 更新的成本。"],
+    "028": ["稀疏注意力门控","门控允许模型按上下文抑制无用的注意力输出，尤其适合窗口里看不到文档开头的情形。这里降幅很小，可能受运行波动影响。"],
+    "029": ["FlashAttention-3 与窗口调度","新的注意力内核可以更充分利用 H100。限制文档长度并调整窗口也会改变有效注意力区域，减少部分运算。"],
+    "030": ["移除第一层 MLP","省掉一次升维、非线性和降维。若后续层能补足这部分表达能力，就能降低每步成本而保持目标损失。"],
+    "031": ["动态 YaRN","随窗口增长调整旋转频率和注意力尺度，减少扩窗时的分布突变，有机会用较少的长窗口训练获得相近的验证效果。"],
+    "032": ["通信、门控和 BF16","向量化分布式操作并让更多权重和缓冲区保留 BF16，减少调度和带宽需求。门控改动也会影响收敛。"],
+    "033": ["异步取数与验证末层扩窗","CPU 在训练期间准备下一片数据，减少 GPU 等待。扩大验证末层窗口还改善了验证损失，允许训练少跑约 10 步。"],
+    "034": ["混合前一词元的嵌入","低成本加入局部线索，让注意力更容易学习相邻关系。计划少了 15 步，作者估计控制损失差异后收益接近 5 步。"],
+    "035": ["移除第一层注意力","第一层 MLP 已被移除，再省掉第一层注意力可以减少重复投影。验证长窗扩大后，虽然训练增加 35 步，总时间仍下降。"],
+    "036": ["重组 Muon 通信","将 MLP 和注意力参数的梯度分片归约合并到一次调用，减少通信启动次数和小消息等待。"],
+    "037": ["训练交叉熵改用 BF16","对词表维度很大的 logits 避免 FP32 扩展，减少传输和临时存储。交叉熵前后的内存读写有机会减少。"],
+    "038": ["Polar Express","用分轮系数改善矩阵正交化。记录作者报告单步时间基本不变，训练减少 10 步，主要收益来自更短的训练计划。"],
+    "039": ["分组批量与隔步 Adam","每步批量缩小三分之一，Muon 保持每步更新，Adam 累积两步再更新。单步工作量缩小，抵消了更多更新次数。"],
+    "040": ["Backout、超参数与填充","允许模型在输出前减去部分浅层表示，配合冷却和动量调整缩短训练。减少多余的混合系数也能缓解执行停顿。"],
+    "041": ["NorMuon","用二阶统计量均衡不同方向的更新幅度，可能让每一步更有效。相邻成绩只差不到一秒，不能据此推断稳定优势。"],
+    "042": ["修正学习率与 Muon 更新","修正更新幅度并优化执行路径。该版说明同时报告少跑 30 步和每步用时约降 1%，两者均可能贡献收益。"],
+    "043": ["谨慎权重衰减","仅在方向合适时对参数施加衰减，减少与梯度更新的冲突，可能以更少训练步骤达到目标。"],
+    "044": ["反向钩子触发 Adam 通信","一个参数的梯度一旦就绪就开始分片归约，与其余反向计算重叠，减少优化器开始时的等待。"],
+    "045": ["精简跨层跳连与调整初值","集中保留关键的长窗到前馈层跳连，减少多路激活混合。调整残差系数初值后，作者还减少了 20 个训练步骤。"],
+    "046": ["分阶段调整批量","小批量有利于早期频繁更新，大批量降低后期梯度噪声。该版本平均每步略贵，少跑 65 步后仍有净收益。"],
+    "047": ["在权重上预乘注意力系数","把逐词元缩放移到 QKV 权重上，避免反复扫描长序列。修复编译预热也减少了一次性开销。"],
+    "048": ["优化 NorMuon 与预乘输出矩阵","重排矩阵、融合优化器运算并修正方差归一化，再把输出缩放提前到权重上，减少激活遍历和小算子调用。"],
+    "049": ["对部分 Key 维度做偏移","长窗中一部分键携带前一位置的信息，使单次注意力更容易识别相邻关系。作者少跑 50 步，同时调整批量调度和初值。"],
+    "050": ["在 Adam 中引入谨慎权重衰减","对非标量参数按方向施加衰减，作者减少了 20 步，并将额外计算与跨卡通信重叠，尽量不增加每步开销。"]
+  }
+};
+const gpuEvidence={
+  '021':'作者估算，延长验证序列约省 1 秒，修改 FP8 缩放约省 1 秒。其他变动包括批量缩小和框架升级。',
+  '033':'作者估算，预取下一片数据约省 1.5 秒，启动时只索引首片的一部分约省 0.3 秒，验证扩窗允许少跑 10 步，约省 1 秒。',
+  '035':'扩大验证时的长窗口约降低 0.001 损失，作者估计相当于 10 步、约 1 秒。该版实际总步数增加，两个数字不能相加。',
+  '036':'把小参数的通信安排在前面，作者另测到约 0.2 秒的改善。',
+  '040':'作者把混合系数的填充长度从 72 减到 64，报告执行停顿减少，约省 1.8 秒。',
+  '048':'同机对照中，优化器与矩阵改写使平均用时从 132.7217 降至 131.4852 秒，省 1.2365 秒。再预乘输出权重后降到 131.2106 秒，又省 0.2746 秒。三组各有 4、13、10 次运行。'
+};
+// Each entry corresponds to an existing diagram. Cross-platform timings stay explicitly labeled.
+const chapterEffects={
+  '002':[
+    '相对位置能让相同距离的词元共享位置规律，可能改善学习效率。旋转 Q、K 本身也需要计算。',
+    '更高的峰值与更长的恒定学习率阶段，让有效更新集中在前期。达标少了约 6,623 步，足以抵消每步变慢。'],
+  '004':[
+    '词表与隐藏矩阵使用不同的更新规则，能分别适应两类参数的梯度分布。R3 与 R4 的 H100 记录可分开查看。',
+    '近似正交化有助于均衡矩阵各方向上的更新。迭代增加计算，但可能使模型更早收敛。'],
+  '009':[
+    '深层更容易取回词元身份。H100 逐项实验中，同跑 3,200 步，多用 19.087 秒，损失从 3.3065 降至 3.2972。',
+    '复用浅层内容可以减少深层重新学习。H100 逐项实验中，加入 V 残差和可学习系数分别多用 9.655 秒和 3.107 秒，损失降至 3.3065。',
+    '降低极端分数对更新的影响。H100 逐项实验中多用 8.945 秒，损失从 3.2844 降到 3.2791，短训练终于达标。'],
+  '010o':[
+    '同一份残差和可以直接参与归一化，少一次算子启动，也可能少一次大张量回读。',
+    '原生旋转和融合注意力减少切片、拼接及分数矩阵的中间读写，尤其有利于长序列。',
+    '大词表上的限幅与交叉熵会扫描大量元素。编译限幅并使用原生损失算子，可能减少临时张量。'],
+  '017':[
+    '浅层信息与梯度能经过更短的路径传递，深层无需反复恢复局部特征。H100 R11 还同时调整了学习率。',
+    '查表直接提供词元内容，深层可以把更多容量留给上下文。H100 的 R14–R17 分别记录了引入和精简值嵌入的过程。',
+    '早期短窗减小有效可见区域，后期长窗补充上下文。实际节省多少计算取决于内核能否跳过被遮蔽的区域。',
+    '直接省去整层投影与注意力运算，降低这部分单步成本。其余路径同时引入长序列，整版平均每步仍更慢。'],
+  '017o':[
+    '原先相同边界会被 11 层反复解析。一次计算后复用，可以减少重复扫描、缓存查询和主机与设备之间的等待。',
+    '原生实现减少张量切分、拼接和中间存储，并能利用窗口掩码的稀疏模式，降低注意力与输出端的计算成本。',
+    '复用梯度桶能少做梯度复制，静态计算图也可减少每轮重复的图分析和管理工作。'],
+  '027':[
+    '每步工作量减半后，前向和反向通常都更短。尽管多跑 375 步，单步节省仍有结余。',
+    '梯度就绪时即开始分片归约，能把一部分网络传输藏在反向计算中。H100 R22–R24 分别记录了通信改动。',
+    '减少训练片段开头缺失上文的词元，可能提高有效样本比例。查找边界也有成本，不能直接当成节省的时间。'],
+  '037':[
+    '一次大矩阵投影能减少重复调度和多个小分块造成的空闲，尤其适合词表较大的输出层。',
+    '训练时避免将整个词表的输出转为 FP32，能减少类型转换和显存带宽消耗。'],
+  '050o':[
+    '在生成限幅结果的同时计算损失，可避免反复写回和读取词表大小的临时张量，反向也能复用中间信息。',
+    '对每个位置只需读取一次残差输入，降低重复访存，并减少串行发起的算子数量。',
+    '常驻 BF16 权重减少反复转型，提前准备文档边界并复用缓冲区可以减少分配与等待。']
+};
+
+// Source arrays contain minutes. All displayed deltas and breakdowns use unrounded seconds.
+const historyData={};
+for(const track of ['main','opt','gpu']){
+  const data=track==='gpu'?gpuRecords:results;
+  const metric=track==='main'?'hitMin':'min';
+  let previous='001';
+  historyData[track]=Object.keys(explanations[track]).sort().map(key=>{
+    const from=track==='opt'?key:track==='gpu'&&key==='022'?'021r':previous;
+    const to=track==='opt'?key+'o':key;
+    const x=data[from],y=data[to],a=x[metric]*60,b=y[metric]*60;
+    const [title,reason]=explanations[track][key];
+    previous=key;
+    return {track,key,from,to,title,reason,x,y,a,b,delta:a-b,rate:100*(a-b)/a};
+  });
+}
+const narrowHistory=matchMedia('(max-width:960px)');
+const shortTime=t=>Math.abs(t).toFixed(2);
+function duration(value){
+  const cs=Math.round(Math.abs(value)*100);
+  return (cs>=6000?Math.floor(cs/6000)+' 分 ':'')+((cs%6000)/100).toFixed(2)+' 秒';
+}
+const changeText=v=>Math.abs(v)<.005?'持平':(v>0?'省 ':'多 ')+duration(v);
+const tone=v=>v>0?'hFast':v<0?'hSlow':'muted';
+const pctText=v=>(v>0?'↓ ':v<0?'↑ ':'')+shortTime(v)+'%';
+const logLabel=k=>k==='021r'?'R21 重测':version(k);
+const comparisonLabel=d=>d.track==='opt'?'R'+Number(d.key)+' 原版 → 优化版':logLabel(d.from)+' → '+version(d.to);
+const approximate=d=>d.track==='main'&&d.from==='001'?'≈ ':'';
+const historyName={main:'NPU 主线',opt:'NPU 同号优化',gpu:'H100 短赛道'};
+const historyMetric={main:'首次观测验证损失 ≤ 3.28',opt:'同编号、相同步数的完整训练',gpu:'上游短赛道成绩 · R1–R50'};
+const hButton=(track,key,label)=>'<button data-jump="'+track+'" data-key="'+key+'">'+label+icon('right',13)+'</button>';
+let activeHistory=null;
+function currentHistoryRows(track){
+  const by=$('historySort').value;
+  const rows=[...historyData[track]];
+  if(by==='rate')rows.sort((a,b)=>b.rate-a.rate);
+  if(by==='time')rows.sort((a,b)=>b.delta-a.delta);
+  if(by==='slower')rows.sort((a,b)=>a.delta-b.delta);
+  return rows;
+}
+function historyRow(d,scale){
+  return '<button class="histCols histRow" data-hrow="'+d.key+'" aria-controls="historyDetail">'+
+    '<span><span class="hVersion">'+comparisonLabel(d)+'</span><strong>'+d.title+'</strong></span>'+
+    '<span class="past">'+approximate(d)+shortTime(d.a)+'<i>→</i><b>'+shortTime(d.b)+'</b></span>'+
+    '<span class="gap '+tone(d.delta)+'">'+approximate(d)+changeText(d.delta).replaceAll(' ','')+'</span>'+
+    '<span class="rate '+tone(d.delta)+'">'+pctText(d.rate)+'<i><em style="width:'+Math.abs(d.rate)/scale*100+'%"></em></i></span></button>';
+}
+function breakdown(d){
+  const {x,y,a,b,track,from,to}=d;
+  const group=track==='main'?'hitSteps':'steps';
+  const s=x[group],t=y[group],p=a/s,q=b/t;
+  // Symmetric decomposition of s*p - t*q. Neither factor gets the entire interaction.
+  const steps=(s-t)*(p+q)/2,pace=(p-q)*(s+t)/2;
+  const fmtStep=v=>v.toLocaleString('en-US',{maximumFractionDigits:2});
+  const line=(label,value,part)=>'<div class="hLine"><span>'+label+'</span><code>'+value+'</code><b class="'+tone(part)+'">'+changeText(part)+'</b></div>';
+  const bar=v=>'<span class="hAmountBar"><i class="'+tone(v)+'" style="width:'+Math.abs(v)/Math.max(Math.abs(steps),Math.abs(pace))*100+'%"></i></span>';
+  const notes=[];
+  if(from==='001')notes.push('R1 用末 19 步的均时估算。两版只统计主进程验证损失。');
+  if(track==='main'&&to==='004')notes.push('R2 只统计主进程，R4 开始跨进程平均。');
+  if([x,y].some(r=>r.checks[1]===2)&&track==='main')notes.push('有版本只在首尾验证，实际达标时间可能更早。');
+  if(track==='opt')notes.push('相同步数下的整组实现差异。优化版仅有 '+y.n+' 份去重样本，无法单独分配各算子的收益。');
+  else notes.push('步时按累计用时 ÷ 步数折算。两项解释总差额，不代表某个算子的独立耗时。');
+  return '<div class="histBreak"><h4>时间差拆解<small>平均值 · '+x.n+' → '+y.n+' 份日志</small></h4>'+
+    line(track==='main'?'达标步数':'总步数',fmtStep(s)+' → '+fmtStep(t),steps)+(s===t?'':bar(steps))+
+    line('折算每步',shortTime(p*1000)+' → '+shortTime(q*1000)+' ms',pace)+bar(pace)+
+    '<p class="hNote">'+notes.join('')+'</p></div>';
+}
+function proofTable(){
+  const runs=[['原计划',648.063,'3.2762'],['仅缩短步数',452.918,'3.3274'],['加入 V 残差',462.573,'3.3151'],['可学习 λ',465.680,'3.3065'],['嵌入跳连',484.767,'3.2972'],['动量预热',484.797,'3.2844'],['输出限幅',493.742,'3.2791']];
+  return '<div class="proof"><h4>R9 逐项实验 · H100</h4>第一行跑 4,578 步，此后均跑 3,200 步，每次在上一行基础上改一项。'+
+    '<table><thead><tr><th>改动</th><th>用时 (s)</th><th>差值 (s)</th><th>损失</th></tr></thead><tbody>'+
+    runs.map(([name,time,loss],i)=>{
+      const delta=i?time-runs[i-1][1]:0;
+      return '<tr><td>'+name+'</td><td>'+time.toFixed(3)+'</td><td class="'+tone(-delta)+'">'+(i?(delta>0?'+':'')+delta.toFixed(3):'—')+'</td><td class="'+(loss<=3.28?'hFast':'')+'">'+loss+'</td></tr>';
+    }).join('')+'</tbody></table>仅缩短步数时损失超标。后五项共增加 40.824 秒，最终达标，比原计划少用 154.321 秒。上方榜单采用舍入后的分钟数。</div>';
+}
+function historyProof(d){
+  if(d.track!=='gpu')return '';
+  if(d.key==='009')return proofTable();
+  const note=gpuEvidence[d.key];
+  const extra={'021':'本行是旧计时规则的成绩。下一行 R22 改用新规则下的 R21 重测值。','022':'R21 原值 175.98 秒，规则变化后重测为 179.82 秒，框架升级后重测为 180.84 秒。此处采用最后一次重测。','050':'R50 采用 12 份日志的平均末次训练时间，包含所有运行。'}[d.key];
+  return (note?'<div class="proof"><h4>该版 README 中的分项证据</h4>'+note+'<p class="hNote">作者的实验设置和榜单可能不同，分项数据仅用于解释机制。</p></div>':'')+(extra?'<p class="hNote">'+extra+'</p>':'');
+}
+function historyLinks(d){
+  const {key,from,track,to}=d;
+  const model=track==='gpu'?'':to;
+  let html='';
+  if(changes[model])html='<div class="histActions"><button data-demo="'+model+'">'+icon('trend',16)+'查看优化过程</button><button data-model="'+model+'">'+icon('cube',16)+'打开 3D 模型</button></div>';
+  const cross=[];
+  if(track==='main'&&Number(key)>Number(from)+1){
+    for(let n=Number(from)+1;n<=Number(key);n++)cross.push(hButton('gpu',String(n).padStart(3,'0'),'R'+n));
+    html+='<div class="histCross">这段跨过缺少 NPU 日志的版本。查看 H100 逐版成绩<br>'+cross.join('')+'</div>';
+    cross.length=0;
+  }else if(track!=='gpu')cross.push(hButton('gpu',key,'H100 R'+Number(key)));
+  if(track!=='main'&&results[key])cross.push(hButton('main',key,'NPU 主线'));
+  if(track!=='opt'&&results[key+'o'])cross.push(hButton('opt',key,'NPU 同号优化'));
+  if(track==='gpu'&&!results[key]) {
+    const span=historyData.main.find(row=>row.key>key);
+    if(span)cross.push(hButton('main',span.key,'NPU 整段 '+comparisonLabel(span)));
+  }
+  if(cross.length)html+='<div class="histCross">关联记录 '+cross.join('')+'</div>';
+  return html;
+}
+function historySources(d){
+  const isGPU=d.track==='gpu';
+  const path=v=>v.path?'<code>records/track_1_short'+(isGPU?'/':'_npu/')+v.path+(isGPU?'/':'/logs/')+'</code>':'';
+  const stats=isGPU?'R1–R49 来自上游 README 短赛道表，R50 取 12 次训练均值。原榜单的分钟数有舍入。':
+    '完整训练 '+shortTime(d.x.min*60)+' → '+shortTime(d.y.min*60)+' 秒，末次验证损失 '+d.x.loss.toFixed(4)+' → '+d.y.loss.toFixed(4)+'。每次运行的验证点数为 '+[d.x,d.y].map(v=>[...new Set(v.checks)].join('–')).join(' → ')+'。';
+  return '<details class="histFoot"><summary>查看数据来源与计时口径</summary><p class="hNote">'+stats+'</p>'+path(d.x)+path(d.y)+'<button data-method>查看完整计算方法 '+icon('right',14)+'</button></details>';
+}
+function detailHTML(d){
+  const {delta,rate,a,b,track}=d;
+  const metric=track==='gpu'?'8 × H100':track==='main'?'8 × 910C · 首次达标':'8 × 910C · 全程';
+  return '<div class="histCompare">'+comparisonLabel(d)+'<small>'+metric+'</small></div>'+
+    '<h3>'+d.title+'</h3><div class="histAmount '+tone(delta)+'"><strong>'+approximate(d)+(delta>0?'节省 ':'增加 ')+duration(delta)+'</strong><span>'+pctText(rate)+'</span></div>'+
+    '<div class="timing">'+[a,b].map((t,i)=>'<div><div class="flexrow"><span>'+logLabel(i?d.to:d.from)+'</span><b>'+(i?'':approximate(d))+duration(t)+'</b></div><div class="trackBar"><i style="width:'+t/Math.max(a,b)*100+'%;'+(i&&delta<0?'background:var(--warm)':'')+'"></i></div></div>').join('')+'</div>'+
+    '<div class="histBreak"><h4>为什么可能'+(delta>0?'更快':'更慢')+'</h4><p>'+d.reason+'</p></div>'+
+    (track==='gpu'?historyProof(d):breakdown(d))+historyLinks(d)+historySources(d);
+}
+function positionDetail(align){
+  const detail=$('historyDetail'), selected=$('historyRows').querySelector('[aria-current="true"]');
+  if(!selected)return;
+  detail.hidden=false;
+  for(const row of $('historyRows').querySelectorAll('[data-hrow]')){
+    if(narrowHistory.matches)row.setAttribute('aria-expanded',row===selected);
+    else row.removeAttribute('aria-expanded');
+  }
+  if(narrowHistory.matches){
+    selected.after(detail);
+    if(align)selected.scrollIntoView({block:'start',behavior:'instant'});
+  }else{
+    if(detail.parentElement!==$('historyPane'))$('historyPane').append(detail);
+    if(align)selected.scrollIntoView({block:'center',behavior:'instant'});
+  }
+}
+function pickHistory(row,align=true){
+  const list=$('historyRows');
+  activeHistory=row;
+  list.querySelector('[aria-current]')?.removeAttribute('aria-current');
+  list.querySelector('[data-hrow="'+row.key+'"]').setAttribute('aria-current','true');
+  $('historyDetail').innerHTML=detailHTML(row);
+  $('historyDetail').scrollTop=0;
+  $('record').textContent='R1–R50';
+  document.title='NanoGPT · '+historyName[row.track]+' · '+comparisonLabel(row)+' | 改动历史';
+  const hash='#'+row.key+'-history-'+row.track;
+  if(location.hash!==hash)try{history.replaceState(null,'',hash)}catch{}
+  positionDetail(align);
+}
+function openHistory(track,key,align=true){
+  if(!Object.hasOwn(historyData,track))track='main';
+  stopPlay(false);stopWalk();setOrbit(false);
+  if($('app').classList.contains('focus'))$('focus').click();
+  $('app').classList.remove('changes');
+  $('app').classList.add('ledger');
+  $('historyPane').hidden=false;
+  for(const tab of document.querySelectorAll('.tabs button'))tab.setAttribute('aria-pressed',tab.id==='historyTab');
+  for(const btn of $('tracks').children)btn.setAttribute('aria-pressed',btn.dataset.track===track);
+  const rows=currentHistoryRows(track),faster=rows.filter(d=>d.delta>0).length;
+  $('metricHint').textContent=historyMetric[track];
+  $('summaryCounts').innerHTML='<span class="hFast">'+faster+' 组更快</span>'+(rows.length===faster?'':'　<span class="hSlow">'+(rows.length-faster)+' 组更慢</span>');
+  const scale=Math.max(...rows.map(r=>Math.abs(r.rate)));
+  // Detach the mobile detail before replacing its parent list.
+  $('historyPane').append($('historyDetail'));
+  $('historyRows').innerHTML=rows.map(d=>historyRow(d,scale)).join('');
+  $('historyRows').scrollTop=0;
+  const row=rows.find(r=>r.key===key)||rows[0];
+  pickHistory(row,align&&row!==rows[0]);
+  if(narrowHistory.matches&&(!align||row===rows[0]))window.scrollTo({top:0,behavior:'instant'});
+}
+function returnToModel(mode){
+  const target=activeHistory?.to;
+  const key=records.some(r=>r[0]===target)?target:id;
+  switchView(mode,key);
+}
+$('historyRows').addEventListener('click',e=>{
+  const row=e.target.closest('[data-hrow]');
+  if(!row)return;
+  if(narrowHistory.matches&&row.getAttribute('aria-expanded')==='true'){
+    $('historyDetail').hidden=true;
+    row.setAttribute('aria-expanded','false');
+    return;
+  }
+  pickHistory(historyData[activeHistory.track].find(d=>d.key===row.dataset.hrow));
+});
+$('historyDetail').addEventListener('click',e=>{
+  const b=e.target.closest('button');
+  if(!b)return;
+  const {demo,model,jump,key}=b.dataset;
+  if(demo)switchView('change',demo,undefined,0);
+  else if(model)switchView('overview',model);
+  else if(jump)openHistory(jump,key);
+  else if(b.hasAttribute('data-method'))$('methodBox').showModal();
+});
+$('tracks').onclick=e=>{
+  const btn=e.target.closest('[data-track]');
+  if(btn&&btn.dataset.track!==activeHistory.track)openHistory(btn.dataset.track);
+};
+$('historySort').onchange=()=>openHistory(activeHistory.track);
+$('method').onclick=()=>$('methodBox').showModal();
+$('historyTab').onclick=()=>{if(!activeHistory)openHistory(fast?'opt':'main',id.slice(0,3))};
+$('seeHistory').onclick=()=>openHistory(fast?'opt':'main',id.slice(0,3));
+$('stepEvidence').onclick=e=>{
+  const btn=e.target.closest('[data-jump]');
+  if(btn)openHistory(btn.dataset.jump,btn.dataset.key);
+};
+narrowHistory.addEventListener('change',()=>{if(activeHistory)positionDetail(true)});
+function stepHistory(amount){
+  const rows=currentHistoryRows(activeHistory.track);
+  const i=rows.indexOf(activeHistory)+amount;
+  if(rows[i]){
+    pickHistory(rows[i]);
+    $('historyRows').querySelector('[aria-current]').focus({preventScroll:true});
+  }
+}
 function saving(key){
   const metric=key.endsWith('o')?'min':'hitMin';
   return (100*(1-results[key][metric]/results[changes[key].from][metric])).toFixed(2);
@@ -1511,11 +2021,25 @@ function renderChange(){
   $('gain').innerHTML='<div class="flexrow"><strong>−'+saving(id)+'%</strong><span>加速 '+(a/b).toFixed(2)+'×</span></div><p>'+(fast?'完整训练用时':'首次观测损失 ≤ 3.28 的用时')+' · 节省 '+(a-b).toFixed(2)+' 分钟</p>';
   $('timing').innerHTML=[a,b].map((t,i)=>'<div><div class="flexrow"><span>'+(i?labelAfter:labelBefore)+'</span><b>'+(!i&&c.from==='001'?'≈ ':'')+t.toFixed(fast?3:2)+' 分钟</b></div><div class="trackBar"><i style="width:'+t/a*100+'%"></i></div></div>').join('');
   const steps=fast?'steps':'hitSteps';
-  const figures=[[fast?'计划步数':'达标步数',num(x[steps]),num(y[steps])],['步均耗时 ms',x.ms.toFixed(2),y.ms.toFixed(2)],['末次验证损失',x.loss.toFixed(4),y.loss.toFixed(4)],['日志样本',x.n,y.n]];
+  const figures=[[fast?'全程步数':'平均达标步数',num(+x[steps].toFixed(2)),num(+y[steps].toFixed(2))],['日志步均 ms',x.ms.toFixed(2),y.ms.toFixed(2)],['末次验证损失',x.loss.toFixed(4),y.loss.toFixed(4)],['日志样本',x.n,y.n]];
   $('figures').innerHTML=figures.map(([k,u,v])=>'<div class="dim"><span>'+k+'</span><code>'+u+' → '+v+'</code></div>').join('');
-  $('evidence').textContent='8 × Ascend 910C 上游记录。'+c.note+' 降幅为整组改动的结果。';
+  $('evidence').textContent='8 × Ascend 910C 上游记录。'+c.note+' NPU 日志没有逐项计时，以上时间为整组差额。';
   $('seeModel').innerHTML='在 '+labelAfter+' 的 3D 模型中定位'+icon('forward',16);
   showChapter(chapter);
+}
+function stepEvidence(){
+  if(fast)return hButton('opt',id.slice(0,3),'本项无独立计时，查看同号优化整组数据');
+  if(id==='009')return hButton('gpu','009','查看 H100 的 7 次逐项实验和验证损失');
+  const links={
+    '002':[[2],[2]],'004':[[3,4],[3,4]],
+    '017':[[11],[14,15,16,17],[12,13],[17]],
+    '027':[[21],[22,23,24],[26]],'037':[[37],[37]]
+  }[id][chapter];
+  if(id==='027'&&chapter===0)return hButton('main',id,'查看 NPU 批量变化与步时拆解');
+  return '<span>相关 H100 整版节省时间（含同期改动）</span>'+links.map(n=>{
+    const row=historyData.gpu.find(r=>Number(r.key)===n);
+    return hButton('gpu',row.key,'R'+n+' · '+duration(row.delta));
+  }).join('');
 }
 function showChapter(i){
   const steps=changes[id].steps;
@@ -1527,6 +2051,8 @@ function showChapter(i){
   ).join('<div class="divider">'+icon('forward',20)+'</div>');
   $('chapterTitle').textContent=pad(chapter+1)+'  '+title;
   $('reason').textContent=why;
+  $('stepInsight').innerHTML='<strong>可能影响</strong>'+chapterEffects[id][chapter];
+  $('stepEvidence').innerHTML=stepEvidence();
   $('where').innerHTML=icon('code',16)+' 源码 L'+ref.split(' ')[0].replace('-','–');
   if(!reduced){
     $('pair').animate([{opacity:.55,transform:'translateY(5px)'},{opacity:1,transform:'translateY(0)'}],{duration:230});
@@ -1577,6 +2103,7 @@ function setMode(value,index){
   switchView(value?'inside':'overview',id,index);
 }
 function remember(){
+  if(activeHistory)return;
   const hash='#'+id+'-'+(stage?'change-'+(chapter+1):inside?'inside-'+block+'-'+current().slot:'model-'+selected);
   if(location.hash!==hash){
     try{history.replaceState(null,'',hash)}catch{}
@@ -1584,6 +2111,11 @@ function remember(){
 }
 function switchView(mode,key=id,index=undefined,part=undefined){
   stopPlay(false);stopWalk();setOrbit(false);
+  const fromHistory=!!activeHistory;
+  activeHistory=null;
+  $('app').classList.remove('ledger');
+  $('historyPane').hidden=true;
+  $('historyTab').setAttribute('aria-pressed','false');
   if(mode==='change'&&key==='001')key='002';
   const changed=key!==id||!overview;
   if(changed){
@@ -1620,7 +2152,7 @@ function switchView(mode,key=id,index=undefined,part=undefined){
   }else{
     stats();stepButtons();detail();resetView();remember();
   }
-  if(window.innerWidth<=900)window.scrollTo({top:0,behavior:reduced?'instant':'smooth'});
+  if(window.innerWidth<=900||fromHistory)window.scrollTo({top:0,behavior:fromHistory||reduced?'instant':'smooth'});
 }
 function goRecord(key){
   if(key===id)return;
@@ -1628,6 +2160,11 @@ function goRecord(key){
 }
 function openHash(){
   const [key,mode,step,slot]=location.hash.slice(1).split('-');
+  if(mode==='history'){
+    if(!overview)switchView('overview','001');
+    openHistory(step,key);
+    return;
+  }
   if(!records.some(([k])=>k===key)){switchView('overview','001');return}
   if(mode==='inside'){
     switchView('overview',key);
@@ -1644,9 +2181,9 @@ $('versions').innerHTML=records.map(([key,name])=>'<button data-record="'+key+'"
 $('mobileVersions').innerHTML=records.map(([key,name])=>'<option value="'+key+'">R'+pad(parseInt(key))+' · '+name+'</option>').join('');
 $('versions').onclick=e=>{const btn=e.target.closest('[data-record]');if(btn)goRecord(btn.dataset.record)};
 $('mobileVersions').onchange=e=>goRecord(e.target.value);
-$('evolve').onclick=()=>{if(!stage)switchView('change')};
-$('overview').onclick=()=>{if(inside||stage)setMode(false)};
-$('inside').onclick=()=>{if(!inside)setMode(true)};
+$('evolve').onclick=()=>{if(activeHistory)returnToModel('change');else if(!stage)switchView('change')};
+$('overview').onclick=()=>{if(activeHistory)returnToModel('overview');else if(inside||stage)setMode(false)};
+$('inside').onclick=()=>{if(activeHistory)returnToModel('inside');else if(!inside)setMode(true)};
 window.addEventListener('hashchange',openHash);
 
 $('steps').onclick=e=>{const el=e.target.closest('[data-select]');if(el)pick(+el.dataset.select)};
@@ -1758,6 +2295,13 @@ window.addEventListener('keydown',e=>{
   const key=e.key.toLowerCase();
   if(key===' ' && e.target.closest('button'))return;
   if(e.target.closest('select'))return;
+  if(activeHistory){
+    if(key==='escape')returnToModel('overview');
+    if(['arrowdown','arrowup','arrowright','arrowleft'].includes(key)){
+      e.preventDefault();stepHistory(key==='arrowdown'||key==='arrowright'?1:-1);
+    }
+    return;
+  }
   if(stage){
     if(key==='arrowright'||key==='arrowleft'){e.preventDefault();stopWalk();showChapter(chapter+(key==='arrowright'?1:-1))}
     if(key==='escape')setMode(false);

@@ -4,7 +4,7 @@
 
 ## 打开网页
 
-**[在线打开三维可视化](https://atwooddeng.github.io/AI-NanoGPT-Visualizer/)** · [直接查看 R17 的优化过程](https://atwooddeng.github.io/AI-NanoGPT-Visualizer/#017-change-1)
+**[在线打开三维可视化](https://atwooddeng.github.io/AI-NanoGPT-Visualizer/)** · [改动历史与用时分析](https://atwooddeng.github.io/AI-NanoGPT-Visualizer/#002-history-main) · [R17 的优化过程](https://atwooddeng.github.io/AI-NanoGPT-Visualizer/#017-change-1)
 
 [下载项目压缩包](https://github.com/AtwoodDeng/AI-NanoGPT-Visualizer/archive/refs/heads/main.zip) 并解压，用浏览器打开 `index.html`。页面可以离线运行，无需安装 Python、下载模型权重或启动服务器。
 
@@ -14,11 +14,23 @@
 2. 双击一个 Transformer Block 进入 **Block 内部**。用左右方向键遍历计算步骤，点击 **查看源码** 对照对应的 Python 代码。
 3. 切换到 R17 的 **优化过程**，逐项观察注意力窗口、跨层跳连和值嵌入的变化。再选择带闪电标记的 R17 优化版，查看同一版本在 NPU 上的实现变化。
 
-## 如何理解耗时
+## 改动历史
 
-数据来自 8 张 Ascend 910C 的历史训练日志。跨版本比较采用首次观测到验证损失 ≤ 3.28 的用时，同编号原版与优化版比较完整训练用时。一个版本可能包含多项调整，显示的收益属于整组改动。
+点击一行查看改动前后的用时、差额、可能原因和日志来源。可以按版本、节省时间或降幅排序。方向键切换记录，手机上再次点击当前行可收起详情。
 
-R1 的用时按末尾 19 步的平均耗时估算。R1 和 R2 的验证结果仅统计主进程。
+| 对照 | 范围 | 计时方式 |
+|---|---|---|
+| [NPU 主线](https://atwooddeng.github.io/AI-NanoGPT-Visualizer/#017-history-main) | 29 个版本，28 组对照 | 相邻有记录版本首次观测到验证损失 ≤ 3.28 的平均训练用时 |
+| [NPU 同号优化](https://atwooddeng.github.io/AI-NanoGPT-Visualizer/#017-history-opt) | 20 组对照 | 同一编号、相同总步数的完整训练用时 |
+| [H100 全记录](https://atwooddeng.github.io/AI-NanoGPT-Visualizer/#009-history-gpu) | R1–R50，49 组对照 | 上游短赛道榜单，R22 使用 R21 重测基准，R50 使用 12 份训练日志的均值 |
+
+NPU 记录来自 8 张 Ascend 910C 上的 161 份日志，按运行摘要去重后保留 151 份。R1 用时按末尾 19 步的平均耗时估算。R1 和 R2 的验证结果仅统计主进程。
+
+用时变化可以拆成两项。步数差乘两版平均步时，表示步数变化对应的时间。步时差乘两版平均步数，表示每步开销变化对应的时间。两者相加得到整组时间差。步时按平均累计用时除以平均步数折算，可能与日志排除预热后的 `step_avg` 不同。
+
+当一个版本同时改变多处实现时，差额只能归到整组。页面把可能原因和单独记录的实验结果分开列出。例如 [R9 的逐项实验](https://atwooddeng.github.io/AI-NanoGPT-Visualizer/#009-history-gpu) 说明了单步开销提高时，短训练如何仍能达标。
+
+如需从本地上游仓库重新提取两组 NPU 汇总及 H100 榜单，运行 `python tools/refresh_records.py ../Project`。脚本读取 `records/` 以及导入提交 `2a69b9fa` 的 README，只更新网页内嵌的计时数据。运行网页本身不需要此脚本。
 
 ## 来源
 
