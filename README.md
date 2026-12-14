@@ -1,10 +1,14 @@
 # NanoGPT 三维网络与优化过程
 
+**简体中文** · [English](README.en.md)
+
 从 Record 1 到 Record 50 中选取 10 个代表版本，用可旋转的三维模型展示 NanoGPT 的网络结构。通过 9 组前后对照，可以逐项查看哪些结构或算子发生了变化，以及对应训练日志中的耗时差异。
 
 ## 打开网页
 
-**[在线打开三维可视化](https://atwooddeng.github.io/AI-NanoGPT-Visualizer/)** · [改动历史与用时分析](https://atwooddeng.github.io/AI-NanoGPT-Visualizer/#002-history-main) · [R17 的优化过程](https://atwooddeng.github.io/AI-NanoGPT-Visualizer/#017-change-1)
+**[打开中文版](https://atwooddeng.github.io/AI-NanoGPT-Visualizer/?lang=cn)** · [Open in English](https://atwooddeng.github.io/AI-NanoGPT-Visualizer/?lang=en) · [改动历史与用时分析](https://atwooddeng.github.io/AI-NanoGPT-Visualizer/#002-history-main) · [R17 的优化过程](https://atwooddeng.github.io/AI-NanoGPT-Visualizer/#017-change-1)
+
+点击右上角的 **EN / CN** 切换英文或简体中文，模型视角和当前选择会保留。浏览器会记住手动选择的语言。分享时可以直接复制地址栏链接，例如 [R17 值嵌入英文版](https://atwooddeng.github.io/AI-NanoGPT-Visualizer/?lang=en#017-change-2)。没有语言参数和已保存偏好时，页面默认显示中文。源码节选保留原文。
 
 [下载项目压缩包](https://github.com/AtwoodDeng/AI-NanoGPT-Visualizer/archive/refs/heads/main.zip) 并解压，用浏览器打开 `index.html`。页面可以离线运行，无需安装 Python、下载模型权重或启动服务器。
 

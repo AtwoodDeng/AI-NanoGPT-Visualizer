@@ -443,6 +443,104 @@ header{height:64px}
 }
 @media(max-width:430px){.tabs svg{display:none}}
 @media(max-width:366px){#tracks button{padding-inline:4px}#tracks b{display:none}.histCols{grid-template-columns:minmax(0,1fr) 96px 54px}#historyPane{--rim:11px}.histRow .gap{font-size:11px}.histRow .rate{font-size:11px}.hLine,.hLine code,.hLine b{font-size:11px}}
+/* Bilingual controls stay available inside modal dialogs and on phones. */
+.language{display:inline-flex;gap:2px;align-items:center;flex:none;background:#080e17;border:1px solid #2b394c;border-radius:8px;padding:3px}
+.language button{font:600 12px/1 var(--mono);color:#9db0c6;height:25px;min-width:31px;border-radius:5px}
+.language button:hover{color:white;background:#182838}
+.language button[aria-pressed=true]{color:var(--mint);background:#17403d;box-shadow:inset 0 0 0 1px #2a5655}
+.language button:focus-visible{outline-offset:0}
+:lang(en) .histRow .gap{letter-spacing:0}
+html[lang=en] .histRow .past:after{content:none}
+html[lang=en] #historyDetail p,html[lang=en] #explanation p,html[lang=en] .help{line-height:1.65}
+html[lang=en] .histRow strong{line-height:1.42}
+html[lang=en] #pair article p{line-height:1.52;min-height:3.04em}
+html[lang=en] .hLine code{font-size:12px}
+html[lang=en] #gain p{line-height:1.5}
+html[lang=en] #chapters{gap:7px}
+html[lang=en] .compareSide{overflow-wrap:anywhere}
+html[lang=en] .histAmount{gap:10px}
+html[lang=en] .histActions button{padding:0 11px}
+html[lang=en] .moduleActions button{font-size:12px}
+html[lang=en] #routeKey span{white-space:nowrap}
+@media(max-width:1300px){header .actions{gap:8px}html[lang=en] .record{display:none}}
+@media(min-width:701px) and (max-width:1100px){
+ header .actions{gap:4px}header #source{padding:0;border:0;background:transparent}#source span{display:none}
+ .tabs button{padding-inline:10px}
+}
+@media(min-width:701px) and (max-width:940px){
+ header .tabs button{padding-inline:8px;font-size:12px}
+ header .tabs svg{display:none}
+}
+@media(max-width:1120px){
+ html[lang=en] #chapters button{font-size:12px;padding:8px 10px;gap:6px}
+ html[lang=en] #detail .flowNode span{font-size:12px}
+ html[lang=en] .hint span{gap:4px}
+}
+@media(max-width:960px){
+ html[lang=en] .histOrder span{display:none}
+ html[lang=en] #tracks button{padding-inline:10px;font-size:12px}
+}
+@media(max-width:760px){
+ html[lang=en] .histRow .past:after{content:' s'}
+ .tabs button{padding-inline:5px}
+}
+@media(max-width:700px){
+ .language{padding:2px;gap:1px}
+ .language button{min-width:27px;height:25px;font-size:11px}
+ header .actions{gap:2px}
+ .brand,.railSelect{min-width:0}
+ #mobileVersions{max-width:30vw;width:100%;text-overflow:ellipsis}
+ .railSelect{flex:0 1 auto}
+ .brandMark,.brand h1{flex:none}
+ .modalHeader{gap:7px}
+ html[lang=en] .tabs button{padding-inline:0}
+ html[lang=en] .compare .processHeading h2{font-size:18px}
+ html[lang=en] .histOrder select{max-width:125px}
+ html[lang=en] .histRow .gap{font-size:12px}
+ html[lang=en] .histRow strong{overflow-wrap:anywhere}
+ html[lang=en] #tracks button{padding-inline:6px}
+ html[lang=en] #pair article p{min-height:0}
+ html[lang=en] #walk{font-size:12px;gap:4px}
+ html[lang=en] .compare .processHeading{gap:8px}
+ html[lang=en] .proof table{font-size:11px}
+}
+@media(max-width:480px){
+ header{padding-inline:10px}
+ .brand{gap:6px}.brand h1{font-size:18px}.brandMark{width:27px}
+ .railSelect{margin-left:3px}#mobileVersions{padding-inline:4px;font-size:11px}
+ html[lang=en] .histCols{grid-template-columns:minmax(0,1fr) 83px 57px;gap:6px}
+ html[lang=en] .tabs svg{display:none}
+ html[lang=en] .histCompare{font-size:12px;flex-wrap:wrap}
+ html[lang=en] #method{padding-inline:6px}
+ html[lang=en] .hLine{display:grid;grid-template-columns:auto 1fr;gap:3px}
+ html[lang=en] .hLine b{text-align:right;grid-column:2;grid-row:1}
+ html[lang=en] .hLine code{grid-column:1/-1}
+ html[lang=en] .metric{padding:0 6px}
+ html[lang=en] .metric span{font-size:10px}
+ html[lang=en] .touchHint{font-size:10px}
+ html[lang=en] #sourceBox #locate{max-width:84px;white-space:normal;line-height:1.15}
+}
+@media(max-width:385px){
+ .brand h1{font-size:16px}.brandMark{width:24px}
+ .actions .iconBtn,.actions .outline{min-width:27px}
+ header .actions{gap:0}
+ .language button{min-width:25px}
+ html[lang=en] #tracks button{font-size:11px;padding-inline:3px}
+ html[lang=en] .histRow .gap{font-size:11px}
+ html[lang=en] #historyPane .histCols{grid-template-columns:minmax(0,1fr) 73px 55px}
+ html[lang=en] .histAmount strong{font-size:22px}
+ html[lang=en] .histActions button{font-size:12px;padding:0 8px}
+}
+@media(max-width:420px){
+ .railSelect{position:relative;margin-left:auto;flex:none}
+ .railSelect::before{content:attr(data-record-label) '  ⌄';font:12px var(--mono);background:#1a2937;color:#87f1d9;border:1px solid #2e4e57;padding:7px 8px;border-radius:7px;white-space:pre}
+ .railSelect:focus-within::before{outline:2px solid var(--mint);outline-offset:2px}
+ #mobileVersions{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+}
+@media(max-width:350px){
+ .railSelect::before{padding-inline:5px}
+ html[lang=en] .touchHint{max-width:116px;line-height:1.4}
+}
 </style>
 </head>
 <body>
@@ -455,48 +553,49 @@ header{height:64px}
         <path d="m2 15 16 8.5L34 15v5L18 28.5 2 20Z" fill="#46d9bf"/>
         <path d="m2 23 16 8.5L34 23v3.2L18 35 2 26.2Z" fill="#2e9f92"/>
       </svg>
-      <h1>NanoGPT</h1><span class="record" id="record">Record 001</span><label class="railSelect"><select id="mobileVersions" aria-label="模型版本"></select></label>
+      <h1>NanoGPT</h1><span class="record" id="record">Record 001</span><label class="railSelect"><select id="mobileVersions" aria-label="模型版本" data-en-aria-label="Model version"></select></label>
     </div>
-    <nav class="tabs" aria-label="网络视图">
-      <button id="overview" aria-pressed="true" data-icon="cube">整体架构</button>
-      <button id="inside" aria-pressed="false" data-icon="layers">Block 内部</button>
-      <button id="evolve" aria-pressed="false" data-icon="trend">优化过程</button>
-      <button id="historyTab" aria-pressed="false" data-icon="history">改动历史</button>
+    <nav class="tabs" aria-label="网络视图" data-en-aria-label="Network views">
+      <button id="overview" aria-pressed="true" data-icon="cube" data-en="Overview">整体架构</button>
+      <button id="inside" aria-pressed="false" data-icon="layers" data-en="Block">Block 内部</button>
+      <button id="evolve" aria-pressed="false" data-icon="trend" data-en="Changes">优化过程</button>
+      <button id="historyTab" aria-pressed="false" data-icon="history" data-en="History">改动历史</button>
     </nav>
     <div class="actions">
-      <button class="iconBtn" id="help" data-icon="help" aria-label="操作与说明" title="操作与说明"></button>
-      <button class="outline" id="method" data-icon="help">计时说明</button>
-      <button class="outline" id="source" data-icon="code" aria-label="查看源码" title="查看模型源码"><span>查看源码</span></button>
+      <div class="language" role="group" aria-label="界面语言" data-en-aria-label="Language"><button type="button" data-lang="en" lang="en" aria-label="English" title="English">EN</button><button type="button" data-lang="cn" lang="zh-CN" aria-label="中文" title="中文">CN</button></div>
+      <button class="iconBtn" id="help" data-icon="help" aria-label="操作与说明" data-en-aria-label="Controls and guide" title="操作与说明" data-en-title="Controls and guide"></button>
+      <button class="outline" id="method" data-icon="help" data-en="Method">计时说明</button>
+      <button class="outline" id="source" data-icon="code" aria-label="查看源码" data-en-aria-label="View source" title="查看模型源码" data-en-title="View model source"><span data-en="Source">查看源码</span></button>
     </div>
   </header>
-    <nav id="versions" aria-label="版本选择"></nav>
+    <nav id="versions" aria-label="版本选择" data-en-aria-label="Choose a record"></nav>
   </div>
-  <section id="historyPane" aria-label="改动历史" hidden>
+  <section id="historyPane" aria-label="改动历史" data-en-aria-label="Change history" hidden>
     <div class="histToolbar">
-      <h2>改动历史</h2>
-      <nav id="tracks" aria-label="对照范围">
-        <button data-track="main">NPU 主线 <b>28</b></button>
-        <button data-track="opt">同号优化 <b>20</b></button>
-        <button data-track="gpu">H100 全记录 <b>49</b></button>
+      <h2 data-en="History">改动历史</h2>
+      <nav id="tracks" aria-label="对照范围" data-en-aria-label="Comparison series">
+        <button data-track="main" data-en="NPU series">NPU 主线 <b>28</b></button>
+        <button data-track="opt" data-en="NPU tuning">同号优化 <b>20</b></button>
+        <button data-track="gpu" data-en="H100 series">H100 全记录 <b>49</b></button>
       </nav>
-      <label class="histOrder"><span>排序</span><select id="historySort" aria-label="改动排序">
-        <option value="record">按版本</option><option value="time">节省时间最多</option><option value="rate">降幅最大</option><option value="slower">增加时间最多</option>
+      <label class="histOrder"><span data-en="Sort">排序</span><select id="historySort" aria-label="改动排序" data-en-aria-label="Sort changes">
+        <option value="record" data-en="Record order">按版本</option><option value="time" data-en="Most time saved">节省时间最多</option><option value="rate" data-en="Largest % drop">降幅最大</option><option value="slower" data-en="Most time added">增加时间最多</option>
       </select></label>
     </div>
     <div class="histList">
       <div class="historyMeta"><span id="metricHint"></span><span id="summaryCounts"></span></div>
-      <div class="histCols histHead"><span>版本与改动</span><span>用时前后（秒）</span><span>时间变化</span><span>幅度</span></div>
-      <div id="historyRows" tabindex="-1" aria-label="各版本用时对比"></div>
+      <div class="histCols histHead"><span data-en="Record and change">版本与改动</span><span data-en="Before → after (s)">用时前后（秒）</span><span data-en="Time change">时间变化</span><span data-en="Change %">幅度</span></div>
+      <div id="historyRows" tabindex="-1" aria-label="各版本用时对比" data-en-aria-label="Training times by record"></div>
     </div>
-    <div id="historyDetail" aria-label="所选改动的耗时与原因" aria-live="polite"></div>
+    <div id="historyDetail" aria-label="所选改动的耗时与原因" data-en-aria-label="Time and analysis for the selected change" aria-live="polite"></div>
   </section>
-  <section id="process" hidden aria-label="优化过程">
+  <section id="process" hidden aria-label="优化过程" data-en-aria-label="Optimization walkthrough">
     <div class="compare">
       <div class="flexrow processHeading">
         <div><div class="eyebrow" id="changeId"></div><h2 id="changeTitle"></h2></div>
         <button class="outline" id="walk"></button>
       </div>
-      <nav id="chapters" aria-label="改动步骤"></nav>
+      <nav id="chapters" aria-label="改动步骤" data-en-aria-label="Changes in this record"></nav>
       <div id="pair"></div>
       <section id="explanation" aria-live="polite">
         <div class="flexrow"><h3 id="chapterTitle"></h3><button id="where"></button></div>
@@ -506,71 +605,71 @@ header{height:64px}
       </section>
     </div>
     <section class="compareSide">
-      <h3 data-icon="trend">整组用时变化</h3>
+      <h3 data-icon="trend" data-en="Overall training time">整组用时变化</h3>
       <div id="gain"></div>
       <div class="timing" id="timing"></div>
       <div class="dims" id="figures"></div>
       <p class="evidence" id="evidence"></p>
       <button id="seeModel"></button>
-      <button class="seeDiff" id="seeHistory" data-icon="history">查看耗时拆解与改动历史</button>
+      <button class="seeDiff" id="seeHistory" data-icon="history" data-en="Time breakdown and history">查看耗时拆解与改动历史</button>
     </section>
   </section>
-  <main aria-label="交互式模型视图">
-    <canvas id="scene" tabindex="0" aria-label="NanoGPT 三维模型。拖动旋转，滚轮缩放，点击模块选中。也可以用下方模块按钮或左右方向键浏览。"></canvas>
+  <main aria-label="交互式模型视图" data-en-aria-label="Interactive model">
+    <canvas id="scene" tabindex="0" aria-label="NanoGPT 三维模型。拖动旋转，滚轮缩放，点击模块选中。也可以用下方模块按钮或左右方向键浏览。" data-en-aria-label="3D NanoGPT model. Drag to rotate, scroll to zoom, and click a module to select it. Use the module buttons or the left and right arrow keys to navigate."></canvas>
     <div id="stats"></div><div id="routeKey"></div>
-    <button id="orbit" aria-pressed="false" title="自动旋转模型">自动旋转<span class="switch"></span></button>
-    <div class="toolset" role="group" aria-label="视图工具">
-      <button class="iconBtn" id="zoomIn" data-icon="plus" title="放大 (+)" aria-label="放大"></button>
-      <button class="iconBtn" id="zoomOut" data-icon="minus" title="缩小 (-)" aria-label="缩小"></button>
+    <button id="orbit" aria-pressed="false" title="自动旋转模型" data-en-title="Auto-rotate the model" data-en="Auto-rotate">自动旋转<span class="switch"></span></button>
+    <div class="toolset" role="group" aria-label="视图工具" data-en-aria-label="View controls">
+      <button class="iconBtn" id="zoomIn" data-icon="plus" title="放大 (+)" data-en-title="Zoom in (+)" aria-label="放大" data-en-aria-label="Zoom in"></button>
+      <button class="iconBtn" id="zoomOut" data-icon="minus" title="缩小 (-)" data-en-title="Zoom out (-)" aria-label="缩小" data-en-aria-label="Zoom out"></button>
       <hr>
-      <button class="iconBtn" id="home" data-icon="reset" title="重置视角 (R)" aria-label="重置视角"></button>
-      <button class="iconBtn" id="labels" data-icon="label" aria-pressed="true" title="显示或隐藏标注 (L)" aria-label="标注"></button>
-      <button class="iconBtn" id="focus" data-icon="expand" aria-pressed="false" title="专注模式 (F)" aria-label="专注模式"></button>
+      <button class="iconBtn" id="home" data-icon="reset" title="重置视角 (R)" data-en-title="Reset view (R)" aria-label="重置视角" data-en-aria-label="Reset view"></button>
+      <button class="iconBtn" id="labels" data-icon="label" aria-pressed="true" title="显示或隐藏标注 (L)" data-en-title="Show or hide labels (L)" aria-label="标注" data-en-aria-label="Labels"></button>
+      <button class="iconBtn" id="focus" data-icon="expand" aria-pressed="false" title="专注模式 (F)" data-en-title="Focus mode (F)" aria-label="专注模式" data-en-aria-label="Focus mode"></button>
     </div>
-    <div class="hint"><span data-icon="drag">拖动旋转</span><span data-icon="pan">右键平移</span><span data-icon="mouse">滚轮缩放</span><span data-icon="pointer">点击选择</span></div>
-    <div class="touchHint">拖动旋转 · 双指缩放</div>
-    <div class="track" role="group" aria-label="前向传播顺序">
+    <div class="hint"><span data-icon="drag" data-en="Drag to rotate">拖动旋转</span><span data-icon="pan" data-en="Right-drag to pan">右键平移</span><span data-icon="mouse" data-en="Scroll to zoom">滚轮缩放</span><span data-icon="pointer" data-en="Click to select">点击选择</span></div>
+    <div class="touchHint" data-en="Drag to rotate · Pinch to zoom">拖动旋转 · 双指缩放</div>
+    <div class="track" role="group" aria-label="前向传播顺序" data-en-aria-label="Forward pass">
       <button id="play" aria-pressed="false" aria-label="播放前向演示" title="播放前向演示 (空格)"></button><span id="playLabel">前向演示</span>
-      <button class="iconBtn" id="prev" data-icon="prev" title="上一个模块 (←)" aria-label="上一个模块"></button>
-      <button class="iconBtn" id="next" data-icon="next" title="下一个模块 (→)" aria-label="下一个模块"></button>
+      <button class="iconBtn" id="prev" data-icon="prev" title="上一个模块 (←)" data-en-title="Previous module (←)" aria-label="上一个模块" data-en-aria-label="Previous module"></button>
+      <button class="iconBtn" id="next" data-icon="next" title="下一个模块 (→)" data-en-title="Next module (→)" aria-label="下一个模块" data-en-aria-label="Next module"></button>
       <div class="trackDivider"></div><div id="steps"></div>
     </div>
   </main>
   <aside>
-    <div class="infoHead"><span data-icon="scan"></span><h2>模块详情</h2><button id="sourceLine" title="查看对应源码"></button></div>
+    <div class="infoHead"><span data-icon="scan"></span><h2 data-en="Module details">模块详情</h2><button id="sourceLine" title="查看对应源码" data-en-title="View corresponding source"></button></div>
     <section id="detail" aria-live="polite"></section>
   </aside>
 </div>
 <dialog id="methodBox" aria-labelledby="methodTitle">
-  <div class="modalHeader"><strong id="methodTitle">计时与分析方法</strong><button class="iconBtn" data-close data-icon="close" aria-label="关闭"></button></div>
+  <div class="modalHeader"><strong id="methodTitle" data-en="How times are compared">计时与分析方法</strong><button class="iconBtn" data-close data-icon="close" aria-label="关闭" data-en-aria-label="Close"></button></div>
   <div class="modalBody help">
-    <h3>8 × Ascend 910C · NPU 主线</h3>
-    <p>每次运行取首个验证损失 ≤ 3.28 的验证点，读取该行累计训练用时，再按版本取均值。只比较有日志的相邻主线版本。缺号时，差额覆盖中间所有改动。验证间隔不一，首次记录达标的时刻可能晚于实际达标时刻。</p>
-    <p>R1 无累计计时，按各次运行末 19 步均时估算。R1、R2 只验证主进程，R4 起跨进程汇总。R10 的一份日志混有重复输出，同一步只保留最后一行。R39、R41 只在首尾验证。</p>
-    <h3>8 × Ascend 910C · 同号优化</h3>
-    <p>在相同编号、相同总步数下比较末次验证行的 train_time。20 个优化版中，R7 有两份不同摘要，其余各一份。时间仅覆盖日志计入的训练过程，编译、启动和验证等开销可能未计入。</p>
-    <p>两个 NPU 分组共用 161 份日志。按末次步数、损失、累计时间、步均时间、首次达标步数与用时及验证点数，在同版内去重后有 151 份摘要。数据位于 records/track_1_short_npu 的各版本 logs 目录。</p>
-    <h3>步数与每步用时如何拆解</h3>
-    <p>折算每步用时 = 平均累计时间 ÷ 平均步数。该值包含计时规则的影响，与日志扣除预热后的 step_avg 可能不同。步数差乘两版折算步时的均值，步时差乘两版步数的均值，两项相加等于总时间差。页面保留两位小数，可能有舍入差。</p>
-    <p>这是对时间差的算术拆解。批量、算子、学习率和验证方式可能同时改变。没有独立对照时，无法把秒数分给单个改动。少量样本的微小波动也可能来自运行环境。</p>
+    <h3 data-en="8 × Ascend 910C · NPU series">8 × Ascend 910C · NPU 主线</h3>
+    <p data-en="For each run we take cumulative training time at the first logged validation loss of 3.28 or lower, then average across runs for that record. We compare consecutive records with NPU logs. If a record is missing, the difference includes every intervening change. Validation intervals vary, so a run may have reached the target earlier.">每次运行取首个验证损失 ≤ 3.28 的验证点，读取该行累计训练用时，再按版本取均值。只比较有日志的相邻主线版本。缺号时，差额覆盖中间所有改动。验证间隔不一，首次记录达标的时刻可能晚于实际达标时刻。</p>
+    <p data-en="R1 has no cumulative timer. We estimate time from the mean duration of the last 19 steps in each run. R1 and R2 report validation loss for the main process alone. R4 and later average across processes. One R10 log contains duplicate entries, so we keep the last validation at each step. R39 and R41 validate only at the start and end.">R1 无累计计时，按各次运行末 19 步均时估算。R1、R2 只验证主进程，R4 起跨进程汇总。R10 的一份日志混有重复输出，同一步只保留最后一行。R39、R41 只在首尾验证。</p>
+    <h3 data-en="8 × Ascend 910C · NPU tuning">8 × Ascend 910C · 同号优化</h3>
+    <p data-en="For each record we compare the original and optimized runs over the same number of steps, using train_time from the final validation entry. R7 has two distinct optimized run summaries. Each of the other 19 records has one. Start-up, compilation and validation may fall outside the logged training time.">在相同编号、相同总步数下比较末次验证行的 train_time。20 个优化版中，R7 有两份不同摘要，其余各一份。时间仅覆盖日志计入的训练过程，编译、启动和验证等开销可能未计入。</p>
+    <p data-en="The two NPU views share 161 logs. We deduplicate within each record using final step, loss, elapsed time, average step time, first qualifying step and time, and validation count. This leaves 151 distinct summaries. The logs are in each record’s logs folder under records/track_1_short_npu.">两个 NPU 分组共用 161 份日志。按末次步数、损失、累计时间、步均时间、首次达标步数与用时及验证点数，在同版内去重后有 151 份摘要。数据位于 records/track_1_short_npu 的各版本 logs 目录。</p>
+    <h3 data-en="Separating step count from time per step">步数与每步用时如何拆解</h3>
+    <p data-en="Effective step time is mean elapsed time divided by mean step count. It may differ from the logged step_avg, which can exclude warm-up. Multiply the change in steps by the average of the two effective step times. Then multiply the change in step time by the average of the two step counts. These contributions sum to the time difference, subject to rounding.">折算每步用时 = 平均累计时间 ÷ 平均步数。该值包含计时规则的影响，与日志扣除预热后的 step_avg 可能不同。步数差乘两版折算步时的均值，步时差乘两版步数的均值，两项相加等于总时间差。页面保留两位小数，可能有舍入差。</p>
+    <p data-en="This calculation separates two factors in elapsed time. Batch size, kernels, learning rates and validation can all change together. Isolating the effect of one change requires a separate experiment. Small differences can also reflect run-to-run variation.">这是对时间差的算术拆解。批量、算子、学习率和验证方式可能同时改变。没有独立对照时，无法把秒数分给单个改动。少量样本的微小波动也可能来自运行环境。</p>
     <h3>8 × H100 · R1–R50</h3>
-    <p>R1–R49 采用上游快照 2a69b9fa 的 README 短赛道成绩，按原榜分钟数换算，精度受原榜舍入限制。R21 的原值为 2.933 分钟，规则变化后两次重测为 2.997、3.014 分钟，R22 与后者比较。R50 取 records/track_1_short 中 12 份日志的末次训练用时均值。</p>
-    <p>各版本 README 的分项估算和逐步实验保留原始计时环境，可能与榜单差值不同。所有百分比均相对改动前计算，H100 成绩不能换算成 NPU 收益。</p>
+    <p data-en="R1–R49 use the H100 short-track results in the upstream README at 2a69b9fa. Times inherit the rounding of the published minutes. R21 originally took 2.933 min. After timing rules changed, remeasurements gave 2.997 and 3.014 min. R22 uses the latter baseline. R50 averages the final training times of 12 logs in records/track_1_short.">R1–R49 采用上游快照 2a69b9fa 的 README 短赛道成绩，按原榜分钟数换算，精度受原榜舍入限制。R21 的原值为 2.933 分钟，规则变化后两次重测为 2.997、3.014 分钟，R22 与后者比较。R50 取 records/track_1_short 中 12 份日志的末次训练用时均值。</p>
+    <p data-en="Individual experiments in the record READMEs used their own timing conditions, so their results can differ from leaderboard deltas. Percentages use the earlier time as the baseline. H100 savings do not predict NPU savings.">各版本 README 的分项估算和逐步实验保留原始计时环境，可能与榜单差值不同。所有百分比均相对改动前计算，H100 成绩不能换算成 NPU 收益。</p>
   </div>
 </dialog>
 <dialog id="sourceBox" aria-labelledby="sourceTitle">
-  <div class="modalHeader"><strong id="sourceTitle">train_gpt2.py</strong><button class="outline" id="locate">定位到当前模块</button><button class="iconBtn" data-close data-icon="close" aria-label="关闭"></button></div>
+  <div class="modalHeader"><strong id="sourceTitle">train_gpt2.py</strong><button class="outline" id="locate" data-en="Jump to selection">定位到当前模块</button><button class="iconBtn" data-close data-icon="close" aria-label="关闭" data-en-aria-label="Close"></button></div>
   <div class="modalBody"><pre id="python"></pre></div>
 </dialog>
 <dialog id="helpBox" aria-labelledby="helpTitle">
-  <div class="modalHeader"><strong id="helpTitle">操作与说明</strong><button class="iconBtn" data-close data-icon="close" aria-label="关闭"></button></div>
+  <div class="modalHeader"><strong id="helpTitle" data-en="Controls and guide">操作与说明</strong><button class="iconBtn" data-close data-icon="close" aria-label="关闭" data-en-aria-label="Close"></button></div>
   <div class="modalBody help">
-    <h3>浏览 3D 网络</h3>
-    <p>拖动模型旋转，右键拖动平移，滚轮或双指缩放。点选模块查看详情，双击 Transformer Block 进入内部。手机上可向下滚动查看详情。</p>
-    <p>用 <code>← →</code> 逐个选择，空格播放或暂停前向演示。<code>R</code> 重置视角，<code>L</code> 切换标注，<code>F</code> 切换专注模式，<code>Esc</code> 返回。</p>
-    <h3>图形与符号</h3>
-    <p>双板对应注意力和前馈网络，单板表示只保留前馈网络。蓝色连线表示跨层信息传递。带闪电标记的是同编号 NPU 优化版。青绿色高亮表示当前选择。网格仅示意张量结构，几何尺寸经过压缩。嵌入层的两个分支相加后进入第一个 Block。</p>
-    <p><code>B</code> 是批大小，<code>T</code> 是序列长度。变长版本把多篇文档打包到一条序列中，注意力窗口在文档内生效。</p><p id="modelInfo"></p><h3>如何读优化效果</h3><p>主线按首次观测到验证损失 ≤ 3.28 计时。同编号的优化版对照完整训练时间。数据来自 8 张 Ascend 910C 的历史日志。跨版本可能同时修改多项，图中收益属于整组改动。R1 用尾部 19 步均时估算，R1、R2 验证只统计主进程。</p><h3>模型源码节选</h3><p><code id="sourcePath"></code></p></div>
+    <h3 data-en="Explore the 3D network">浏览 3D 网络</h3>
+    <p data-en="Drag to rotate, right-drag to pan, and scroll or pinch to zoom. Select a module to inspect it. Double-click a Transformer block to look inside. On phones, scroll down for details.">拖动模型旋转，右键拖动平移，滚轮或双指缩放。点选模块查看详情，双击 Transformer Block 进入内部。手机上可向下滚动查看详情。</p>
+    <p><span data-en="Use ">用 </span><code>← →</code><span data-en=" to step through modules. Press Space to play or pause the forward pass. "> 逐个选择，空格播放或暂停前向演示。</span><code>R</code><span data-en=" resets the view, "> 重置视角，</span><code>L</code><span data-en=" toggles labels, "> 切换标注，</span><code>F</code><span data-en=" toggles focus mode and "> 切换专注模式，</span><code>Esc</code><span data-en=" goes back."> 返回。</span></p>
+    <h3 data-en="Reading the model">图形与符号</h3>
+    <p data-en="Two plates represent attention and the feed-forward network. A single plate indicates a feed-forward-only block. Blue links carry information across layers. A lightning bolt marks an NPU-optimized variant. Teal highlights the selection. The grids are schematic and the geometry is compressed. In the baseline, the two embedding branches are added before the first block.">双板对应注意力和前馈网络，单板表示只保留前馈网络。蓝色连线表示跨层信息传递。带闪电标记的是同编号 NPU 优化版。青绿色高亮表示当前选择。网格仅示意张量结构，几何尺寸经过压缩。嵌入层的两个分支相加后进入第一个 Block。</p>
+    <p><code>B</code><span data-en=" is batch size and "> 是批大小，</span><code>T</code><span data-en=" is sequence length. Variable-length versions pack multiple documents into one sequence and restrict attention windows to individual documents."> 是序列长度。变长版本把多篇文档打包到一条序列中，注意力窗口在文档内生效。</span></p><p id="modelInfo"></p><h3 data-en="Reading the timing results">如何读优化效果</h3><p data-en="The NPU series measures time to the first logged validation loss of 3.28 or lower. NPU tuning compares full runs of the same record. The data comes from historical runs on eight Ascend 910C devices. Each difference covers all changes in that comparison. R1 uses the mean time of the last 19 steps. R1 and R2 report validation on the main process only.">主线按首次观测到验证损失 ≤ 3.28 计时。同编号的优化版对照完整训练时间。数据来自 8 张 Ascend 910C 的历史日志。跨版本可能同时修改多项，图中收益属于整组改动。R1 用尾部 19 步均时估算，R1、R2 验证只统计主进程。</p><h3 data-en="Model source excerpts">模型源码节选</h3><p><code id="sourcePath"></code></p></div>
 </dialog>
 <script id="sources" type="application/json">
 {
@@ -668,6 +767,41 @@ header{height:64px}
 <script>
 'use strict';
 const $ = id => document.getElementById(id);
+// The URL can pin the language of a shared view. An explicit choice also
+// becomes the default for links without a language, including offline use.
+const langPreference='nanogpt-visualizer-language';
+function initialLanguage(){
+  const query=new URLSearchParams(location.search).get('lang')?.toLowerCase();
+  if(query==='en')return 'en';
+  if(['cn','zh','zh-cn'].includes(query))return 'cn';
+  try{return localStorage.getItem(langPreference)==='en'?'en':'cn'}catch{return 'cn'}
+}
+let language=initialLanguage();
+const tr=(cn,en)=>language==='en'?en:cn;
+for(const header of document.querySelectorAll('dialog .modalHeader')){
+  header.insertBefore(document.querySelector('header .language').cloneNode(true),header.querySelector('[data-close]'));
+}
+// Bind only the static UI. The diagrams, log data and source code have their own renderers.
+const staticLabels=[];
+for(const el of document.querySelectorAll('[data-en]')){
+  const node=[...el.childNodes].find(n=>n.nodeType===Node.TEXT_NODE&&n.data.trim());
+  const cn=node.data,en=el.dataset.en;
+  staticLabels.push(()=>node.data=tr(cn,en));
+}
+for(const attr of ['title','aria-label']){
+  for(const el of document.querySelectorAll('[data-en-'+attr+']')){
+    const cn=el.getAttribute(attr),en=el.getAttribute('data-en-'+attr);
+    staticLabels.push(()=>el.setAttribute(attr,tr(cn,en)));
+  }
+}
+function renderLanguage(){
+  document.documentElement.lang=tr('zh-CN','en');
+  for(const apply of staticLabels)apply();
+  for(const button of document.querySelectorAll('[data-lang]')){
+    button.setAttribute('aria-pressed',button.dataset.lang===language);
+  }
+}
+renderLanguage();
 const glyphs = {
   trend:"M3 18 10 11 14 15 22 5M15 5h7v7",bolt:"M13 2 4 14h7l-1 8 10-12h-8z",
   cube:'M12 2 3 7v10l9 5 9-5V7z M3 7l9 5 9-5M12 12v10',
@@ -703,7 +837,8 @@ const records=[
   ['037','BF16 CE',5],['050o','优化版',7]
 ];
 const num=n=>n.toLocaleString('en-US'),pad=n=>String(n).padStart(2,'0');
-const version=k=>'R'+Number.parseInt(k,10)+(k.endsWith('o')?' 优化版':'');
+const modelText=(...parts)=>parts.filter(Boolean).join(tr('',' '));
+const version=k=>'R'+Number.parseInt(k,10)+(k.endsWith('o')?tr(' 优化版',' optimized'):'');
 const color={token:'#39caff',pos:'#428dff',attn:'#9082ff',mlp:'#b08bff',norm:'#f591b0',out:'#ffad58',active:'#54f6d3',skip:'#a0afc8',ve:'#629aff'};
 const C=768, M=4*C, Q=C*C;
 // Per model: embedding, optional auxiliary table, block, final norm, output,
@@ -733,22 +868,22 @@ function makeItem(short,title,path,tone,params,input,output,ref,description='',f
 }
 function describeBlock(b){
   const details=[];
-  if(r===4)details.push('Muon 更新本层矩阵，前向结构与 R2 一致。');
-  if(r===9||r===10)details.push('残差流混入初始嵌入，V 与首层 V₁ 混合。');
+  if(r===4)details.push(tr('Muon 更新本层矩阵，前向结构与 R2 一致。','Muon updates the matrices. The forward pass matches R2.'));
+  if(r===9||r===10)details.push(tr('残差流混入初始嵌入，V 与首层 V₁ 混合。','The block mixes the input embedding into the residual stream and blends V with the first layer’s V₁.'));
   if(packed){
-    if(noAttention(b))details.push('本层省去注意力分支，只执行前馈残差。');
-    else if(r>=27)details.push(windowLayers.includes(b)?(r===50?'长窗，部分 Key 偏移。':'长窗注意力。'):'短窗注意力。');
-    else details.push('注意力窗口逐步扩大。');
-    if(veMap[b]!=null)details.push('注入 VE'+veMap[b]+'。');
+    if(noAttention(b))details.push(tr('本层省去注意力分支，只执行前馈残差。','This block skips attention and runs only the feedforward residual branch.'));
+    else if(r>=27)details.push(windowLayers.includes(b)?(r===50?tr('长窗，部分 Key 偏移。','Long window with a partial key shift.'):tr('长窗注意力。','Long-window attention.')):tr('短窗注意力。','Short-window attention.'));
+    else details.push(tr('注意力窗口逐步扩大。','The attention window grows during training.'));
+    if(veMap[b]!=null)details.push(tr('注入 VE'+veMap[b]+'。','Adds VE'+veMap[b]+'.'));
     for(const [a,z] of skips){
-      if(b===z)details.push('接收第 '+a+' 层跳连。');
-      if(b===a)details.push('输出接到第 '+z+' 层。');
+      if(b===z)details.push(tr('接收第 '+a+' 层跳连。','Receives a skip from block '+a+'.'));
+      if(b===a)details.push(tr('输出接到第 '+z+' 层。','Sends a skip to block '+z+'.'));
     }
-    if(r===50&&b===8)details.push('本层输出用于末端 Backout。');
-    if(r===37)details.push('第 1 个槽位跳过，沿用源码编号。');
+    if(r===50&&b===8)details.push(tr('本层输出用于末端 Backout。','Backout uses this block’s output before the final normalization.'));
+    if(r===37)details.push(tr('第 1 个槽位跳过，沿用源码编号。','Numbering follows the code, which skips slot 1.'));
   }
-  if(fast&&!noAttention(b))details.push(r===17?'复用文档边界和掩码。':'残差加法与归一化联合计算。');
-  return details.join('');
+  if(fast&&!noAttention(b))details.push(r===17?tr('复用文档边界和掩码。','Layers reuse document boundaries and masks.'):tr('残差加法与归一化联合计算。','Residual addition and normalization are fused.'));
+  return modelText(...details);
 }
 function buildNetwork(){
   r=parseInt(id,10);fast=id.endsWith('o');modern=r>=9;packed=r>=17;tied=r<=4;
@@ -760,62 +895,65 @@ function buildNetwork(){
   veMap=r===50?{1:1,2:2,9:0,10:1,11:2}:r===37?{2:1,3:2,10:0,11:1,12:2}:packed?{1:0,2:1,3:2,10:0,11:1,12:2}:{};
   const V=tied||r===17?50257:50304, out=tied?50257:50304, B=packed?'1':'B';
   xShape='['+B+', T, 768]';headShape=packed?'[T, 6, 128]':'[B, '+H+', T, '+D+']';ffShape='['+B+', T, 3072]';
-  const wordNote=tied?'词元表与输出投影共享权重，参数只计一次。':'输入和输出使用独立的权重。';
-  const prep=r>=37?'Smear 用门控把前一个词元的部分信息混入当前位置，再执行归一化。':modern?'输入先归一化，保留为初始残差 x₀。':r===1?'词元向量与绝对位置向量相加。':'位置通过 Q、K 的旋转引入，无需额外的位置表。';
-  overview=[makeItem('Tok',r>=37?'Embedding + Smear':'Token Embedding',packed?'embed':'transformer.wte',color.token,V*C+(r>=37?12:0),packed?'[T]':'[B, T]',xShape,0,wordNote+prep,'Wte  ['+num(V)+', 768]'+(r>=37?'\nSmear gate  [1, 12]':'')+(r===1?'\nx = Wte[idx] + Wpe[pos]':''))];
-  if(r===1)overview.push(makeItem('Pos','Position Embedding','transformer.wpe',color.pos,1024*C,'[T]','[T, 768]',1,'从可学习的绝对位置表中取前 T 行，广播到所有样本后与词元向量相加。','Wpe  [1,024, 768]\nx = Wte[idx] + Wpe[pos]'));
-  if(packed)overview.push(makeItem('VE','Value Embedding','value_embeds',color.ve,3*V*C,'[T]','3 × [T, 768]',1,'三张独立嵌入表根据输入词元生成额外的值向量。下列层号从 1 开始，VE 编号与代码一致。',[0,1,2].map(i=>'VE'+i+' → Block '+ids.filter(b=>veMap[b]===i).map(pad).join('、')).join('\n')));
+  const wordNote=tied?tr('词元表与输出投影共享权重，参数只计一次。','The token embedding and output projection share weights, counted once.'):tr('输入和输出使用独立的权重。','Input and output weights are separate.');
+  const prep=r>=37?tr('Smear 用门控把前一个词元的部分信息混入当前位置，再执行归一化。','Smear gates in information from the previous token before normalization.'):modern?tr('输入先归一化，保留为初始残差 x₀。','The normalized input is saved as the initial residual x₀.'):r===1?tr('词元向量与绝对位置向量相加。','Token vectors are added to absolute position vectors.'):tr('位置通过 Q、K 的旋转引入，无需额外的位置表。','Rotating Q and K encodes position without a separate lookup table.');
+  overview=[makeItem(tr('词元','Tok'),r>=37?tr('嵌入 + Smear','Embedding + Smear'):tr('词元嵌入','Token Embedding'),packed?'embed':'transformer.wte',color.token,V*C+(r>=37?12:0),packed?'[T]':'[B, T]',xShape,0,modelText(wordNote,prep),'Wte  ['+num(V)+', 768]'+(r>=37?'\nSmear gate  [1, 12]':'')+(r===1?'\nx = Wte[idx] + Wpe[pos]':''))];
+  if(r===1)overview.push(makeItem(tr('位置','Pos'),tr('位置嵌入','Position Embedding'),'transformer.wpe',color.pos,1024*C,'[T]','[T, 768]',1,tr('从可学习的绝对位置表中取前 T 行，广播到所有样本后与词元向量相加。','Take the first T rows of the learned position table, broadcast them across the batch and add them to the token vectors.'),'Wpe  [1,024, 768]\nx = Wte[idx] + Wpe[pos]'));
+  if(packed)overview.push(makeItem('VE',tr('值嵌入','Value Embedding'),'value_embeds',color.ve,3*V*C,'[T]','3 × [T, 768]',1,tr('三张独立嵌入表根据输入词元生成额外的值向量。下列层号从 1 开始，VE 编号与代码一致。','Three independent tables map tokens to extra value vectors. Blocks are numbered from 1. VE indices match the code.'),[0,1,2].map(i=>'VE'+i+' → Block '+ids.filter(b=>veMap[b]===i).map(pad).join(tr('、',', '))).join('\n')));
   for(const b of ids){
     const params=(noAttention(b)?0:4*Q+(r>=37?72:0))+8*Q+(r===17?(noAttention(b)?2:4):(r===9||r===10)?3:0);
-    const layer=makeItem(pad(b),noAttention(b)?'MLP Block':'Transformer Block',(packed?'blocks[':'transformer.h[')+(b-1)+']',noAttention(b)?color.mlp:color.attn,params,xShape,xShape,2,describeBlock(b));
+    const layer=makeItem(pad(b),noAttention(b)?tr('仅 MLP 的 Block','MLP Block'):'Transformer Block',(packed?'blocks[':'transformer.h[')+(b-1)+']',noAttention(b)?color.mlp:color.attn,params,xShape,xShape,2,describeBlock(b));
     layer.block=b;overview.push(layer);
   }
-  const normDesc=r===50?'先减去第 8 层输出乘以可学习的系数，再做最后一次均方根归一化。':'沿隐藏维度做均方根归一化，保持张量形状不变。这里没有可训练的归一化参数。';
-  overview.push(makeItem('RMS',r===50?'Backout + RMSNorm':'Final RMSNorm',r===50?'x − λ·x₈ → norm':modern?'RMSNorm':'rmsnorm(x)',color.norm,0,xShape,xShape,3,normDesc,'x / √(mean(x²) + ε)'));
-  const note=r===50?'训练用 Ascend C 融合 softcap 与交叉熵。验证仍分块计算并转为 FP32。':r===37?'整批投影后以 BF16 计算训练交叉熵，验证使用 FP32。':r===27?'训练时以 FP32 处理 logits，按通道宽度的平方根调整缩放，再计算交叉熵。':modern?'使用 tanh 将 logits 软限制在 ±30，再计算交叉熵。'+(fast?'使用 NPU 原生交叉熵。':''):'有 targets 时对所有位置计算交叉熵。无 targets 时只投影最后一个位置。';
-  const formula=r>=37?'30 · σ(z / 7.5) → CE':r===27?'30 · σ(z / (7.5√768)) → CE':modern?'30 · tanh(z / 30) → CE':'logits = x · Wteᵀ\n推理  [B, 1, 50,257]';
-  overview.push(makeItem('Head',modern?'LM Head + Loss':'LM Head','lm_head',color.out,tied?0:out*C,xShape,'['+B+', T, '+num(out)+']',4,wordNote+note,formula));
+  const normDesc=r===50?tr('先减去第 8 层输出乘以可学习的系数，再做最后一次均方根归一化。','Subtract the output of block 8 scaled by a learned coefficient, then apply the final RMSNorm.'):tr('沿隐藏维度做均方根归一化，保持张量形状不变。这里没有可训练的归一化参数。','RMSNorm normalizes the hidden dimension without changing the tensor shape. This layer has no trainable parameters.');
+  overview.push(makeItem('RMS',r===50?'Backout + RMSNorm':tr('最终 RMSNorm','Final RMSNorm'),r===50?'x − λ·x₈ → norm':modern?'RMSNorm':'rmsnorm(x)',color.norm,0,xShape,xShape,3,normDesc,'x / √(mean(x²) + ε)'));
+  const note=r===50?tr('训练用 Ascend C 融合 softcap 与交叉熵。验证仍分块计算并转为 FP32。','An Ascend C kernel fuses softcapping and cross-entropy during training. Validation still uses chunks and FP32.'):r===37?tr('整批投影后以 BF16 计算训练交叉熵，验证使用 FP32。','Project the full batch and compute cross-entropy in BF16 during training. Validation uses FP32.'):r===27?tr('训练时以 FP32 处理 logits，按通道宽度的平方根调整缩放，再计算交叉熵。','Training rescales FP32 logits using the square root of the hidden width before computing cross-entropy.'):modern?tr('使用 tanh 将 logits 软限制在 ±30，再计算交叉熵。','Apply tanh to softly cap logits at ±30 before cross-entropy.')+(fast?tr('使用 NPU 原生交叉熵。',' This version uses native NPU cross-entropy.'):''):tr('有 targets 时对所有位置计算交叉熵。无 targets 时只投影最后一个位置。','With targets, compute cross-entropy at every position. Otherwise, project only the last position.');
+  const formula=r>=37?'30 · σ(z / 7.5) → CE':r===27?'30 · σ(z / (7.5√768)) → CE':modern?'30 · tanh(z / 30) → CE':'logits = x · Wteᵀ\n'+tr('推理','Inference')+'  [B, 1, 50,257]';
+  overview.push(makeItem(tr('输出','Head'),modern?tr('输出头与损失','LM Head + Loss'):tr('语言模型头','LM Head'),'lm_head',color.out,tied?0:out*C,xShape,'['+B+', T, '+num(out)+']',4,modelText(wordNote,note),formula));
   globalCount=({17:6,27:64,37:80,50:48})[r]||0;
   total=overview.reduce((sum,d)=>sum+d.params,globalCount);
-  $('modelInfo').textContent=version(id)+' 共 '+num(total)+' 个独立参数。'+(globalCount?'包含 '+globalCount+' 个单独存放的全局系数槽位（含预留位）。':'')+wordNote+'网格示意张量结构，未加载网络权重。';
+  $('modelInfo').textContent=modelText(
+    version(id)+tr(' 共 '+num(total)+' 个独立参数。',' has '+num(total)+' unique parameters.'),
+    globalCount?tr('包含 '+globalCount+' 个单独存放的全局系数槽位（含预留位）。','This includes '+globalCount+' global coefficient slots, including reserved slots.'):'',
+    wordNote,tr('网格示意张量结构，未加载网络权重。','The grid illustrates tensor structure. No model weights are loaded.'));
   $('sourcePath').textContent='records/track_1_short_npu/'+sources[id].path;
 }
 function buildInner(){
   const skip=noAttention(block),gated=r>=37,rotary=r!==1;
-  const head=D+' 维，'+H+' 个头';
-  const mix=packed?(veMap[block]!=null?'另注入 VE'+veMap[block]+' 的值向量。':'本层不注入额外的值嵌入。'):modern?'将当前 V 与首层的 V₁ 按可学习系数混合。':'';
-  const pos=rotary?(modern?'Q、K 先各自归一化，再应用旋转位置编码。':'将旋转位置编码应用于 Q 和 K。'):'位置信息已由输入位置表提供。';
-  const norm='沿最后一个维度归一化，保留原始特征的残差通路。';
-  const pre=modern?'进入本层时，残差流先与初始嵌入 x₀ 做加权混合。':'';
-  const scope=r===17?'各文档独立计算因果注意力，窗口从 128 逐步扩展至 1,792。':packed?'在同一文档内做'+(windowLayers.includes(block)?'长':'短')+'窗口因果注意力。':'每个位置只能访问自身与前面的词元。';
-  const keyShift=r===50&&windowLayers.includes(block)?'长窗层将一部分 K 通道向后错开一位。':'';
-  const after=modern?'合并各头并投影回隐藏维度。':'合并各头并线性投影，注意力分支额外除以 √24，再加入残差流。';
-  const norm2=fast&&r!==17&&!skip?'残差相加与归一化联合执行，同时得到残差和与归一化输出。':skip?pre+'此层跳过注意力，直接对前馈网络输入做归一化。':'对注意力残差相加的结果做归一化，然后进入前馈网络。';
+  const head=tr('每头 '+D+' 维，'+H+' 个头。',H+' heads with '+D+' dimensions each.');
+  const mix=packed?(veMap[block]!=null?tr('另注入 VE'+veMap[block]+' 的值向量。','This block adds value vectors from VE'+veMap[block]+'.'):tr('本层不注入额外的值嵌入。','This block adds no value embedding.')):modern?tr('将当前 V 与首层的 V₁ 按可学习系数混合。','A learned weight blends V with V₁ from the first layer.'):'';
+  const pos=rotary?(modern?tr('Q、K 先各自归一化，再应用旋转位置编码。','Normalize Q and K separately, then apply rotary position embeddings.'):tr('将旋转位置编码应用于 Q 和 K。','Apply rotary position embeddings to Q and K.')):tr('位置信息已由输入位置表提供。','The input position table already encodes position.');
+  const norm=tr('沿最后一个维度归一化，保留原始特征的残差通路。','Normalize the last dimension while preserving the original features on the residual path.');
+  const pre=modern?tr('进入本层时，残差流先与初始嵌入 x₀ 做加权混合。','The block first blends the residual stream with the initial embedding x₀.'):'';
+  const scope=r===17?tr('各文档独立计算因果注意力，窗口从 128 逐步扩展至 1,792。','Each document uses its own causal attention window, growing from 128 to 1,792 tokens.'):packed?tr('在同一文档内做'+(windowLayers.includes(block)?'长':'短')+'窗口因果注意力。','Causal attention uses a '+(windowLayers.includes(block)?'long':'short')+' window within each document.'):tr('每个位置只能访问自身与前面的词元。','Each token can attend only to itself and earlier tokens.');
+  const keyShift=r===50&&windowLayers.includes(block)?tr('长窗层将一部分 K 通道向后错开一位。','Long-window layers shift some K channels one position forward.'):'';
+  const after=modern?tr('合并各头并投影回隐藏维度。','Concatenate the heads and project back to the hidden width.'):tr('合并各头并线性投影，注意力分支额外除以 √24，再加入残差流。','Concatenate and project the heads, then divide the result by √24 before adding it to the residual stream.');
+  const norm2=fast&&r!==17&&!skip?tr('残差相加与归一化联合执行，同时得到残差和与归一化输出。','A fused operation returns both the residual sum and its normalized value.'):skip?modelText(pre,tr('此层跳过注意力，直接对前馈网络输入做归一化。','This block skips attention and normalizes the input to the MLP directly.')):tr('对注意力残差相加的结果做归一化，然后进入前馈网络。','Normalize the sum of the residual stream and attention output before the MLP.');
   const dotted=r>=27?'attn.qkvo_w':modern?'attn.c_q / c_k / c_v':'attn.c_attn';
   const normFormula='x / √(mean(x²) + ε)';
   const steps=[
-    ['Norm 1','RMSNorm 1','Pre-Norm',color.norm,[0,xShape,xShape],pre+norm,normFormula],
-    ['QKV',rotary?'QKV + RoPE':'QKV 投影',dotted,color.attn,[3*Q,xShape,'3 × '+headShape],'每头 '+head+'。'+pos+mix+keyShift,'768 → 3 × '+H+' × '+D+(rotary?'\nQ, K ← RoPE(Q, K)':'')],
-    ['Attn',packed?'滑窗因果注意力':'因果自注意力',r<9?'scaled_dot_product_attention':'npu_fusion_attention',color.attn,[0,'3 × '+headShape,headShape],scope+'共 '+H+' 个注意力头，每头 '+D+' 维。','softmax(s · QKᵀ + mask) · V\ns = '+(r>=37?'YaRN 调整的缩放系数':r===27?'0.12':'1 / √'+D)],
-    ['Proj',gated?'门控与输出投影':'输出投影'+(modern?'':'与缩放'),r>=27?'attn.qkvo_w':'attn.c_proj',color.attn,[Q+(gated?72:0),headShape,xShape],(gated?'从输入前 12 个通道计算 6 个 sigmoid 门，分别调节各头。':'')+after,H+' × '+D+' → 768'+(modern?'':'\nattn = c_proj(y) / √24')],
-    ['Add 1','注意力残差','Block.forward',color.skip,[0,'2 × '+xShape,xShape],'把注意力更新加入本层当前残差流，保留送入注意力分支前的特征。','h = x + attn(norm(x))'],
-    ['Norm 2',skip?'前馈 RMSNorm':'RMSNorm 2','Pre-Norm',color.norm,[0,xShape,xShape],norm2,normFormula],
-    ['FC','MLP 升维','mlp.c_fc',color.mlp,[4*Q,xShape,ffShape],'逐位置把通道数扩展为原来的四倍，序列长度不变。','768 → 3,072'],
-    [modern?'ReLU²':'GELU',modern?'ReLU² 激活':'GELU 激活',modern?'relu(x).square()':'F.gelu(x)',color.mlp,[0,ffShape,ffShape],modern?'负数归零，正数取平方。激活之后仍需降维才能做残差相加。':'对扩展后的元素应用 GELU。Φ 是标准正态分布的累积分布函数。',modern?'max(0, x)²':'x · Φ(x)'],
-    ['Down','MLP 降维','mlp.c_proj',color.mlp,[4*Q,ffShape,xShape],'将通道数投影回 768，以便与残差分支逐元素相加。','3,072 → 768'],
-    ['Add 2','前馈残差','Block.forward',color.skip,[0,'2 × '+xShape,xShape],'将前馈网络输出与保留的输入逐元素相加，维度不变。','out = h + mlp(norm(h))']
+    [tr('归一化 1','Norm 1'),'RMSNorm 1','Pre-Norm',color.norm,[0,xShape,xShape],modelText(pre,norm),normFormula],
+    ['QKV',rotary?'QKV + RoPE':tr('QKV 投影','QKV projection'),dotted,color.attn,[3*Q,xShape,'3 × '+headShape],modelText(head,pos,mix,keyShift),'768 → 3 × '+H+' × '+D+(rotary?'\nQ, K ← RoPE(Q, K)':'')],
+    [tr('注意力','Attn'),packed?tr('滑窗因果注意力','Windowed causal attention'):tr('因果自注意力','Causal self-attention'),r<9?'scaled_dot_product_attention':'npu_fusion_attention',color.attn,[0,'3 × '+headShape,headShape],modelText(scope,tr('共 '+H+' 个注意力头，每头 '+D+' 维。',H+' heads with '+D+' dimensions each.')),'softmax(s · QKᵀ + mask) · V\ns = '+(r>=37?tr('YaRN 调整的缩放系数','YaRN-adjusted scale'):r===27?'0.12':'1 / √'+D)],
+    [tr('投影','Proj'),gated?tr('门控与输出投影','Gated output projection'):tr('输出投影','Output projection')+(modern?'':tr('与缩放',' and scaling')),r>=27?'attn.qkvo_w':'attn.c_proj',color.attn,[Q+(gated?72:0),headShape,xShape],modelText(gated?tr('从输入前 12 个通道计算 6 个 sigmoid 门，分别调节各头。','The first 12 input channels produce six sigmoid gates, one per head.'):'',after),H+' × '+D+' → 768'+(modern?'':'\nattn = c_proj(y) / √24')],
+    [tr('相加 1','Add 1'),tr('注意力残差','Attention residual'),'Block.forward',color.skip,[0,'2 × '+xShape,xShape],tr('把注意力更新加入本层当前残差流，保留送入注意力分支前的特征。','Add the attention update to the residual stream so the original features still pass through.'),'h = x + attn(norm(x))'],
+    [tr('归一化 2','Norm 2'),skip?tr('前馈 RMSNorm','Pre-MLP RMSNorm'):'RMSNorm 2','Pre-Norm',color.norm,[0,xShape,xShape],norm2,normFormula],
+    [tr('升维','FC'),tr('MLP 升维','MLP up-projection'),'mlp.c_fc',color.mlp,[4*Q,xShape,ffShape],tr('逐位置把通道数扩展为原来的四倍，序列长度不变。','Quadruple the channels at each position without changing the sequence length.'),'768 → 3,072'],
+    [modern?'ReLU²':'GELU',modern?tr('ReLU² 激活','ReLU² activation'):tr('GELU 激活','GELU activation'),modern?'relu(x).square()':'F.gelu(x)',color.mlp,[0,ffShape,ffShape],modern?tr('负数归零，正数取平方。激活之后仍需降维才能做残差相加。','Set negative values to zero and square positive values. The output must project back down before residual addition.'):tr('对扩展后的元素应用 GELU。Φ 是标准正态分布的累积分布函数。','Apply GELU to each expanded feature. Φ denotes the cumulative distribution function of the standard normal.'),modern?'max(0, x)²':'x · Φ(x)'],
+    [tr('降维','Down'),tr('MLP 降维','MLP down-projection'),'mlp.c_proj',color.mlp,[4*Q,ffShape,xShape],tr('将通道数投影回 768，以便与残差分支逐元素相加。','Project back to 768 channels for elementwise addition to the residual stream.'),'3,072 → 768'],
+    [tr('相加 2','Add 2'),tr('前馈残差','MLP residual'),'Block.forward',color.skip,[0,'2 × '+xShape,xShape],tr('将前馈网络输出与保留的输入逐元素相加，维度不变。','Add the MLP output to the saved input element by element. The shape stays the same.'),'out = h + mlp(norm(h))']
   ];
   inner=steps.map(([short,title,path,tone,shape,desc,formula],slot)=>({...makeItem(short,title,path,tone,...shape,slot+5,desc,formula),slot})).slice(skip?5:0);
-  if(skip)inner[0].short='Norm';
+  if(skip)inner[0].short=tr('归一化','Norm');
 }
 function stats(){
   const metrics=inside?
-    [['当前层',pad(block)],['单层参数',(overview[blockIndex(block)].params/1e6).toFixed(2)+'<small>M</small>'],['注意力头',noAttention(block)?0:H],['单头维度',noAttention(block)?'—':D],['MLP 维度','3,072']]:
-    [['总参数量',(total/1e6).toFixed(2)+'<small>M</small>'],['执行层数',N],['注意力头',H],['隐藏维度',C],packed?['注意力层',N-1]:['上下文长度','1,024']];
+    [[tr('当前层','Block'),pad(block)],[tr('单层参数','Params'),(overview[blockIndex(block)].params/1e6).toFixed(2)+'<small>M</small>'],[tr('注意力头','Heads'),noAttention(block)?0:H],[tr('单头维度','Head dim'),noAttention(block)?'—':D],[tr('MLP 维度','MLP dim'),'3,072']]:
+    [[tr('总参数量','Params'),(total/1e6).toFixed(2)+'<small>M</small>'],[tr('执行层数','Blocks'),N],[tr('注意力头','Heads'),H],[tr('隐藏维度','Width'),C],packed?[tr('注意力层','Attn layers'),N-1]:[tr('上下文长度','Context'),'1,024']];
   $('stats').innerHTML=metrics.map(([k,v])=>'<div class="metric"><span>'+k+'</span><strong>'+v+'</strong></div>').join('');
-  const legend=inside?(r!==1&&!noAttention(block)?[['#39caff','Q / K 旋转编码']]:[]):r===50?[[color.token,'门控跳连'],[color.norm,'Backout']]:packed?[[color.token,'跨层跳连'],['#a3dfff','VE 注入点']]:modern?[[color.token,'初始嵌入 x₀'],['#a998ff','首层 V₁']]:[];
+  const legend=inside?(r!==1&&!noAttention(block)?[['#39caff',tr('Q / K 旋转编码','Q / K rotation')]]:[]):r===50?[[color.token,tr('门控跳连','Gated skip')],[color.norm,'Backout']]:packed?[[color.token,tr('跨层跳连','Skip connections')],['#a3dfff',tr('VE 注入点','VE inputs')]]:modern?[[color.token,tr('初始嵌入 x₀','Input x₀')],['#a998ff',tr('首层 V₁','First-layer V₁')]]:[];
   $('routeKey').innerHTML=legend.map(([c,l])=>'<span><i style="color:'+c+'"></i>'+l+'</span>').join('');
-  $('stats').setAttribute('aria-label','独立参数 '+num(total));
+  $('stats').setAttribute('aria-label',tr('独立参数 ','Unique parameters ')+num(total));
 }
 
 function stepButtons() {
@@ -826,42 +964,42 @@ function stepButtons() {
   }).join('');
 }
 function flow() {
-  return `<div class="diagramTitle">内部结构<span>${modern?"ReLU²":"GELU"} · Pre-Norm</span></div>
+  return `<div class="diagramTitle">${tr('内部结构','Block layout')}<span>${modern?"ReLU²":"GELU"} · Pre-Norm</span></div>
     <div class="flow">
-    ${[[packed?'滑窗注意力':'因果自注意力',H+' × '+D,color.attn,0,2],['前馈网络','768 → 3072 → 768',color.mlp,5,6]].slice(noAttention(block)?1:0).map(([title,dims,tone,n,i])=>`
+    ${[[packed?tr('滑窗注意力','Windowed attention'):tr('因果自注意力','Causal self-attention'),H+' × '+D,color.attn,0,2],[tr('前馈网络','Feedforward'),'768 → 3072 → 768',color.mlp,5,6]].slice(noAttention(block)?1:0).map(([title,dims,tone,n,i])=>`
       <div class="branch">
-        <button class="flowNode norm" data-inside="${n}" title="查看归一化">RMSNorm</button><div class="link"></div>
+        <button class="flowNode norm" data-inside="${n}" title="${tr('查看归一化','Inspect normalization')}">RMSNorm</button><div class="link"></div>
         <button class="flowNode" style="--c:${tone}" data-inside="${i}"><span>${title}</span><code>${dims}</code></button>
-        <div class="link"></div><button class="add" data-inside="${n+4}" title="查看残差连接" aria-label="查看${title}残差">${icon('plus',15)}</button>
+        <div class="link"></div><button class="add" data-inside="${n+4}" title="${tr('查看残差连接','Inspect residual connection')}" aria-label="${tr('查看'+title+'残差','Inspect the residual for '+title)}">${icon('plus',15)}</button>
       </div>`).join('')}
     </div>`;
 }
 function explain(d) {
-  const mask=inside && d.slot===2 ? `<div class="mask" aria-label="长度为 8 的因果掩码示例">${Array.from({length:64},(_,i)=>`<i class="${i%8<=i/8 && (!packed||Math.floor(i/8)-i%8<3)?'visible':''}"></i>`).join('')}</div><p class="caption">${packed?"滑窗示意（窗口为 3）":"因果掩码示例"} · 亮色为可见位置</p>`:'';
-  return `<div class="diagramTitle">计算过程</div><p class="explain">${d.description}</p><div class="formula">${d.formula}</div>${mask}`;
+  const mask=inside && d.slot===2 ? `<div class="mask" aria-label="${tr('长度为 8 的因果掩码示例','Example causal mask for 8 tokens')}">${Array.from({length:64},(_,i)=>`<i class="${i%8<=i/8 && (!packed||Math.floor(i/8)-i%8<3)?'visible':''}"></i>`).join('')}</div><p class="caption">${packed?tr('滑窗示意（窗口为 3）','Window size 3'):tr('因果掩码示例','Causal mask')} · ${tr('亮色为可见位置','Bright cells are visible')}</p>`:'';
+  return `<div class="diagramTitle">${tr('计算过程','Computation')}</div><p class="explain">${d.description}</p><div class="formula">${d.formula}</div>${mask}`;
 }
 function detail() {
   const d=current(), [lo,end]=d.lines[0], isHead=!inside && selected===overview.length-1, shared=tied&&isHead;
   const badge=d.block?`BLOCK ${pad(block)} / ${ids.at(-1)}`:inside?`BLOCK ${pad(block)} · ${pad(selected+1)} / ${inner.length}`:selected<start?'EMBEDDING':'OUTPUT';
-  const caption=inside?'返回整体架构':d.block?'展开 Block':'查看对应源码';
+  const caption=inside?tr('返回整体架构','Back to model'):d.block?tr('展开 Block','Open block'):tr('查看对应源码','View source');
   $('sourceLine').innerHTML=icon('code',16)+' L'+lo+(end?'–'+end:'');
   $('detail').innerHTML=`
     <div>
       <div class="titleRow"><span class="badge">${badge}</span><div>
-       <button id="prior" class="iconBtn" aria-label="上一个模块" title="上一个模块">${icon('left',16)}</button>
-       <button id="after" class="iconBtn" aria-label="下一个模块" title="下一个模块">${icon('right',16)}</button>
+       <button id="prior" class="iconBtn" aria-label="${tr('上一个模块','Previous module')}" title="${tr('上一个模块','Previous module')}">${icon('left',16)}</button>
+       <button id="after" class="iconBtn" aria-label="${tr('下一个模块','Next module')}" title="${tr('下一个模块','Next module')}">${icon('right',16)}</button>
       </div></div>
       <h3>${d.title}</h3><div class="layerPath">${d.path}</div>
       <div class="dims">
-        <div class="dim"><span>输入形状</span><code>${d.input}</code></div>
-        <div class="dim"><span>${isHead?'训练 logits':'输出形状'}</span><code>${d.output}</code></div>
-        <div class="dim"><span>${shared?'新增参数':'参数量'}</span><code class="highlight">${shared?'0 · 与 wte 共享':num(d.params)}</code></div>
+        <div class="dim"><span>${tr('输入形状','Input shape')}</span><code>${d.input}</code></div>
+        <div class="dim"><span>${isHead?tr('训练 logits','Train logits'):tr('输出形状','Output shape')}</span><code>${d.output}</code></div>
+        <div class="dim"><span>${shared?tr('新增参数','New params'):tr('参数量','Parameters')}</span><code class="highlight">${shared?tr('0 · 与 wte 共享','0 · tied to wte'):num(d.params)}</code></div>
       </div>
     </div>
     <div>${d.block?flow():explain(d)}
       ${d.block&&d.description?'<p class="miniNote">'+d.description+'</p>':''}
       <div class="moduleActions"><button id="jump">${inside?icon('back',17):''}${caption}${!inside?icon(d.block?'forward':'code',17):''}</button>
-      ${!inside?'<button class="seeDiff" id="seeDiff" title="对比改动前后及用时降幅">'+(r===1?icon('trend',16)+' 优化过程':'看改动 <b>−'+saving(id)+'%</b>')+'</button>':''}</div>
+      ${!inside?'<button class="seeDiff" id="seeDiff" title="'+tr('对比改动前后及用时降幅','Compare changes and training time')+'">'+(r===1?icon('trend',16)+tr(' 优化过程',' Changes'):tr('看改动 <b>−','Changes <b>−')+saving(id)+'%</b>')+'</button>':''}</div>
     </div>`;
   $('detail').scrollTop=0;
   $('prior').disabled=$('prev').disabled=selected===0;
@@ -1245,15 +1383,15 @@ function annotations(boxes){
   const blockId=overview[hover]?.block?hover:blockIndex(block);
   const blockLabel=overview[blockId].short;
   const vertical=Math.abs(ca)<.55;
-  const name=noAttention(overview[blockId].block)?'MLP only':r===4?'Muon · Block':fast?'NPU · Block':'Transformer Block';
+  const name=noAttention(overview[blockId].block)?tr('仅 MLP','MLP only'):r===4?'Muon · Block':fast?'NPU · Block':'Transformer Block';
   const specs=inside?inner.flatMap((d,i)=>{
-    const title=['RMSNorm 1',r===1?'Q · K · V':'QKV + RoPE',(packed?'Window':'Causal')+' Attention × '+H,r>=37?'Gate + Proj':'Projection','',noAttention(block)?'RMSNorm':'RMSNorm 2','MLP ↑',modern?'ReLU²':'GELU','MLP ↓',''][d.slot];
+    const title=['RMSNorm 1',r===1?'Q · K · V':'QKV + RoPE',(packed?tr('滑窗注意力','Windowed attention'):tr('因果注意力','Causal attention'))+' × '+H,r>=37?tr('门控 + 投影','Gate + Proj'):tr('投影','Projection'),'',noAttention(block)?'RMSNorm':'RMSNorm 2','MLP ↑',modern?'ReLU²':'GELU','MLP ↓',''][d.slot];
     return title?[[i,title,[0,2,5,7].includes(d.slot)?-1:1,d.short]]:[];
   }):[
-    [0,r>=37?'Embed + Smear':'Token Embedding',-1,'Token'],
-    ...(start===2?[[1,packed?'Value Embedding × 3':'Position Embedding',1,packed?'VE × 3':'Position']]:[]),
+    [0,r>=37?tr('嵌入 + Smear','Embed + Smear'):tr('词元嵌入','Token Embedding'),-1,tr('词元','Token')],
+    ...(start===2?[[1,packed?tr('值嵌入 × 3','Value Embedding × 3'):tr('位置嵌入','Position Embedding'),1,packed?'VE × 3':tr('位置','Position')]]:[]),
     [blockId,name+' '+blockLabel,-1,(noAttention(overview[blockId].block)?'MLP ':'Block ')+blockLabel],
-    [start+N,r===50?'Backout + Norm':'RMSNorm',1,'Norm'],[start+N+1,r===50?'Head + Fused CE':modern?'Head + Loss':'LM Head',-1,'Head']
+    [start+N,r===50?tr('Backout + 归一化','Backout + Norm'):'RMSNorm',1,tr('归一化','Norm')],[start+N+1,r===50?tr('输出头 + 融合交叉熵','Head + Fused CE'):modern?tr('输出头 + 损失','Head + Loss'):tr('语言模型头','LM Head'),-1,tr('输出','Head')]
   ];
   const labels=[];
   for(let [i,name,side,short] of specs){
@@ -1268,7 +1406,7 @@ function annotations(boxes){
       }
     }
     if(!anchor || anchor[0]<0 || anchor[0]>W || anchor[1]<0 || anchor[1]>height)continue;
-    ctx.font=(active?'600 ':'500 ')+fs+'px "Segoe UI", sans-serif';
+    ctx.font=(active?'600 ':'500 ')+fs+'px "Segoe UI", "Microsoft YaHei", sans-serif';
     const width=Math.ceil(ctx.measureText(name).width)+(compact?12:23);
     const gap=clamp(scale*.98,compact?24:36,68);
     const upper=compact?101:height<730?93:112, lower=height-(compact?154:height<730?124:156);
@@ -1300,7 +1438,7 @@ function annotations(boxes){
       ctx.fillStyle=active?'#123332f5':'#101724eb';ctx.fill();
       ctx.lineWidth=1;ctx.strokeStyle=rgba(col,active ? .53 : .25);ctx.stroke();
       ctx.textAlign='center';ctx.textBaseline='middle';
-      ctx.font=(active?'600 ':'500 ')+fs+'px "Segoe UI", sans-serif';
+      ctx.font=(active?'600 ':'500 ')+fs+'px "Segoe UI", "Microsoft YaHei", sans-serif';
       ctx.fillStyle=active?col:mix(col,'#ffffff',.54);ctx.fillText(name,x,y+.5);
       hits.push({i,rect:[x-width/2,y-h/2,width,h]});
     }
@@ -1466,202 +1604,206 @@ const results={
 // Each chapter names its drawing, two captions, interpretation, code lines
 // and the location in the 3D viewer. Baselines are explicit, never inferred
 // from adjacency in the UI.
-const changes={
-  '002':{from:'001',title:'把位置信息移入注意力',note:'R1 用末 19 步均时估算时间。两版只统计主进程验证损失。',steps:[
-    ['位置编码','rope','词嵌入与可学习的绝对位置向量相加，作为第一个 Block 的输入。','删除位置表。在每层注意力内按位置旋转 Q 和 K，V 保持原样。','删除 1,024 × 768 的位置表，减少 786,432 个参数。每个注意力头仍为 64 维，位置差异现在由查询与键的点积体现。','65-74 19-45','qkv'],
-    ['学习率','lr','峰值为 0.0006，预热后采用余弦衰减，末端保留 10%。','峰值提高到 0.0018，经过预热、恒定阶段和线性衰减。','单步从 321 ms 增至 388 ms。更少的达标步数抵消了单步开销。这个对比同时改变了位置编码和学习率。','277-285','block']
-  ]},
-  '004':{from:'002',title:'按参数类型分配优化器',note:'包含 R3 引入 Muon 和 R4 的后续改进。R2 只统计主进程，R4 已跨进程平均。',steps:[
-    ['参数分组','optim','所有参数交给同一个 AdamW 优化器，输入和输出共享权重。','隐藏层矩阵由 Muon 更新，共享的词表权重继续使用 AdamW。','两版前向结构相同。变化发生在反向传播后，84,934,656 个隐藏矩阵参数改用 Muon 更新，38,597,376 个共享参数仍由 AdamW 处理。','315-318','block'],
-    ['矩阵更新',['梯度 G|一阶和二阶矩|逐元素调整步长|更新权重 W','梯度 G + 动量|拆分 Q、K、V 矩阵|5 次 Newton–Schulz|缩放并更新 W'],'AdamW 用梯度的一阶、二阶矩估计逐元素步长。','Muon 将合并的 QKV 梯度分成三块，分别近似正交化。','单步开销只增加约 1%，首次达标平均少了约 2,816 步。此处展示的是训练更新，不会在推理时新增网络层。','46-73 30-42','qkv']
-  ]},
-  '009':{from:'008',title:'让后续层复用早期信息',note:'R8 和 R9 的权重已解绑。R9 增加 36 个可训练混合系数，并对 Muon 动量预热。',steps:[
-    ['嵌入跳连','x0','每层接收前一层的输出，初始嵌入沿主路径逐层传递。','每层额外读取初始嵌入 x₀，用两个标量与当前隐藏状态加权混合。','每个 Block 计算 a·x + b·x₀ 后再执行注意力。这个跨层连接与 Block 内原有的两条残差连接同时存在。','181-193 217-223','block'],
-    ['Value 复用','v1','每层用自身投影得到的 V 参与注意力。','各层都能读取第一次投影的 V₁，按比例与本层 V 混合。','每层的值向量变为 (1−λ)V + λV₁。λ 是单独学习的标量。这里复用的是首层 V，后续 R17 才使用额外的词表。','126-138','qkv'],
-    ['输出限幅','logits','线性输出直接进入交叉熵。','先计算 30 · tanh(z / 30)，再计算交叉熵。','在零点附近几乎保持线性，在两端逐渐趋近 ±30，限制极端 logits。实测降幅包含跳连和动量预热的共同作用。','225-233 449-451','head']
-  ]},
-  '010o':{from:'010',title:'合并残差与归一化计算',note:'同一 R10 的两种实现。保持 12 层、6 头和 3,242 步，优化版有一份独立日志。',steps:[
-    ['残差相加',['残差流 x · 注意力输出|逐元素相加|单独 RMSNorm|MLP','残差流 x · 注意力输出|NpuResidualAddNorm|同时返回和与归一化值|MLP'],'残差相加后，前馈网络再读取结果进行归一化。','联合执行相加与归一化，一次返回两条路径所需的结果。','前馈层仍然需要归一化后的输入，第二次残差相加仍然需要原始的和。优化改变了执行方式，保留了两条数据路径。','307-326 373-378','norm'],
-    ['QK 与旋转',['投影 Q、K|分别归一化|分块旋转和拼接|因果注意力','投影 Q、K|npu_rms_norm|npu_rotary_mul|npu_fusion_attention'],'通用张量操作计算旋转位置编码。','使用 NPU 的 RMSNorm、旋转和注意力算子。','位置编码的含义不变。通过原生算子执行常见的张量计算，减少中间操作。','215-238','qkv'],
-    ['输出损失',['线性输出|tanh 软限幅|转 FP32|通用交叉熵','线性输出|编译 softcap|转 FP32|NPU 原生交叉熵'],'以通用算子执行限幅和交叉熵。','编译限幅操作，使用原生交叉熵。','R10 优化版仍分开执行限幅与损失。R50 优化版进一步将二者放入一个自定义算子。','390-391 414-419','head']
-  ]},
-  '017':{from:'010',title:'跨层跳连与长序列注意力',note:'R11–16 缺少独立 NPU 记录。每步 524,288 个 token，达标训练量约从 17.00 亿降至 7.81 亿。',steps:[
-    ['跨层跳连','unet','相邻层依次传递隐藏状态，各层能读取初始嵌入。','前六层保存输出，后六层按相反顺序取出，与当前残差流相加。','从第 1 层到第 12 层、从第 2 层到第 11 层，依此配对。每条跳连有独立的可学习权重，保留原有的层内残差。','286-292','skip'],
-    ['值嵌入','ve','后续注意力层复用首层计算的 V₁。','三张独立的 Value Embedding 表只注入前三层和最后三层。','VE0 对应第 1、10 层，VE1 对应第 2、11 层，VE2 对应第 3、12 层。模型参数增加，但达到相同目标所需的训练量下降。','233-249 173-181','ve'],
-    ['滑动窗口','mask','1,024 个位置内，每个词元可以访问此前所有位置。','把多个文档打包，在各自的因果窗口内访问前文。','每进程训练序列为 32,768 个 token。文档内窗口随训练从 128 扩大至 1,792。上图用 12 个位置示意可见范围。','183-198 602-604','attn'],
-    ['省去注意力',['Block 08 输入|预归一化 + 注意力|残差相加|预归一化 + MLP + 残差','Block 08 输入|混合初始嵌入|预归一化 + MLP|残差相加'],'第 8 层同时执行注意力和前馈网络。','第 8 层只执行输入混合与前馈残差。','删去该层的 Q、K、V 与输出投影，减少 2,359,296 个矩阵参数。其余 11 个注意力层继续工作。','217-231','mlp']
-  ]},
-  '017o':{from:'017',title:'在所有注意力层之间复用掩码',note:'R17 网络拓扑和步数保持不变。优化还包括编译逐元素运算和 DDP 静态图。',steps:[
-    ['掩码复用','reuse','各注意力层分别解析文档边界，再按尺寸查找缓存的窗口掩码。','在 Block 循环之前计算一次边界与掩码，传给各个注意力层。','同一批次中的文档边界不随层变化。提前解析后，11 个注意力层复用结果。原版已有掩码缓存，省去的是重复解析与查找。','316-327 215-229','attn'],
-    ['原生算子',['通用 RMSNorm|手动旋转 Q、K|注意力 · 模式 0|通用损失函数','npu_rms_norm|npu_rotary_mul|注意力 · 模式 4|NPU 原生交叉熵'],'使用通用运算组合完成归一化、位置旋转与损失计算。','在对应位置调用 NPU 原生算子，调整注意力掩码处理。','这些操作分布在不同层和输出端。网络仍有 12 个 Block，第 8 层仍只执行前馈网络。','104-112 156 217-229 331-334','qkv'],
-    ['分布式执行',['模型副本|常规 DDP|梯度同步|优化器更新','模型副本|DDP 静态图|梯度桶共享存储|优化器更新'],'按常规 DDP 路径执行分布式训练。','设置 static_graph 和 gradient_as_bucket_view。','固定每轮使用的计算图，让梯度直接使用通信桶的存储。历史日志没有单独测量这一项带来的收益。','603','block']
-  ]},
-  '027':{from:'021',title:'减小批量并重叠梯度通信',note:'R21 在第 1,375 步已达标，跑完耗时 29.55 分钟。跨过 R22–26，不能将全部收益归给一个内核。',steps:[
-    ['每步批量','batch','16 个进程，每进程 49,152 个 token，全局每步 786,432 个。','每进程改为 24,576 个 token，全局每步 393,216 个。','每步训练量减半，耗时降到原来的约 43%。按每步 token 数除以平均步时估算，整体吞吐提高 16.8%。','532-535','block'],
-    ['通信分片',['梯度同步|分配参数更新|Muon 更新|收集更新结果','异步 ReduceScatter|分片梯度就绪|本地 Muon 更新|异步 AllGather'],'各进程同步梯度，分工更新参数后再收集更新。','将梯度按分片归约，完成分片更新后异步收集权重。','按就绪顺序让通信和计算交错进行。该 NPU 版使用 PyTorch 实现对称矩阵计算，没有直接运行 GPU 版 Triton 内核。','160-174 209-214','block'],
-    ['文档对齐','docs','按固定偏移切分连续 token 流，起点可能位于文档中间。','查找文档开始位置，使各进程的小批次尽量从文档边界开始。','模型在每篇文档内执行因果注意力。按边界取样让样本开头更完整。图中不同颜色代表相邻文档。','494-515 643','attn']
-  ]},
-  '037':{from:'035',title:'改变输出层与交叉熵的计算方式',note:'两版均跑 1,680 步，每步 393,216 个 token。包含 R36 的通信调整，验证损失仍按 FP32 计算。',steps:[
-    ['输出投影','chunks','每进程 24,576 个 token，按 4,096 一块循环投影和计算损失。','一次投影全部位置，训练时对整批 logits 计算一次交叉熵。','训练路径从六个分块改为整体计算。步数和每步训练量保持不变，全程平均步时降低约 51 ms。','528-545','head'],
-    ['数据精度',['分块 LM Head|转为 FP32|sigmoid 软限幅|FP32 交叉熵','整批 LM Head|BF16 软限幅|BF16 交叉熵'],'训练 logits 提前转换为 FP32。','训练 logits 保留 BF16，验证路径再转 FP32。','相同数量的 BF16 元素只占 FP32 一半的存储空间。由于分块策略也发生变化，这不能直接推算训练峰值显存。','529-545','head']
-  ]},
-  '050o':{from:'050',title:'融合损失计算与残差归一化',note:'同一 R50 的工程优化。峰值分配显存从 28,538 降到 18,103 MiB。R49 → R50 主线用时仅下降 1.02%。',steps:[
-    ['融合损失',['LM Head|30 · σ(z / 7.5)|转 FP32|交叉熵','LM Head|融合 Softcap + CE|返回训练损失'],'线性投影后依次执行软限幅、精度转换与交叉熵。','用自定义 Ascend C 算子联合计算 softcap 和交叉熵，反向也有专用实现。','融合路径用于训练。验证时仍分块计算，投影和限幅后按 FP32 评估。两版均训练 2,090 步。','979-996 37-53','head'],
-    ['融合残差',['残差 + 注意力输出|保存相加结果|RMSNorm|MLP','残差 + 注意力输出|npu_add_rms_norm|同时返回两路结果|MLP'],'先相加，再对结果单独归一化。','一次调用同时返回残差和与归一化向量。','两条残差路径都被保留。第 7 层没有注意力分支，所以这里用第 4 层展示融合算子。','863-871 829-854','norm'],
-    ['权重与缓存',['读取 token|分配设备张量|逐层提取文档边界|矩阵按需转换精度','读取 token|复用输入缓冲区|预计算文档边界|二维权重常驻 BF16'],'在计算过程中执行张量转换和文档边界解析。','复用输入缓冲区、提前准备文档边界，二维权重使用 BF16 存储。','这组改动同时涉及数据加载、参数存储和旋转位置编码，模型仍是 11 层，参数数量不变。','1149-1175 1254-1262','token']
-  ]}
-};
-// Interpretations are tied to the platform and comparison, not inferred from a record's name.
-const explanations={
-  main:{
-    "002": ["RoPE 与学习率调度","RoPE 让注意力直接利用词元间的相对距离。峰值学习率从 0.0006 提到 0.0018，并延长高学习率阶段。两者可能使每步更新更有效，少跑的步数足以抵消单步变慢。"],
-    "004": ["Muon 与 AdamW 分组更新","隐藏矩阵交给 Muon，词表继续用 AdamW。近似正交化能调整各个方向的更新幅度，可能使模型用更少的更新达标。单步耗时变化很小。"],
-    "005": ["ReLU²、QK 归一化与零初始化","归一化和投影零初始化可能让训练更稳定，达标步数确实减少。不过 Q、K、V 分开投影并增加两次归一化，额外的算子与访存可能抵消了步数收益。"],
-    "006": ["分布式 Muon","各进程分摊矩阵正交化，最后合并更新结果。这能减少每张卡上的重复计算，抵消了略多的达标步数。"],
-    "007": ["训练框架与执行路径调整","每步稍快，平均还少跑 40 步。上游在这一版升级了 PyTorch，但 NPU 脚本默认关闭编译。验证间隔和运行波动也可能影响这点差距。"],
-    "008": ["解绑词嵌入与输出头","输入向量负责表示词义，输出头负责区分候选词。解绑权重并分别设学习率，让两种目标能独立调整。参数增加、单步略慢，达标却少了约 508 步。"],
-    "009": ["嵌入跳连、V 复用与输出限幅","深层能直接读取输入嵌入和首层 V。Muon 动量预热与 logits 限幅也可能稳定训练。额外混合增加每步成本，但模型提前 1,352 步达标。"],
-    "010": ["BF16 激活与注意力实现","BF16 能减小激活体积，但此处从融合注意力改为显式构造分数矩阵、掩码和 softmax，中间读写可能增加。达标还多了 42 步。"],
-    "017": ["长窗注意力、跳连与值嵌入","U 形跳连把浅层信息送给深层，值嵌入给注意力补充词元信息。滑窗逐步扩大，后期能看到更远的上下文。每步仍有 524,288 个词元，少跑 1,752 步，抵消了每步变慢。"],
-    "021": ["批量、长短窗与 QKV 投影","NPU 每步从 524,288 增到 786,432 个词元。首次达标早了 115 步，但每步工作量提高 50%。继续训练到 1,770 步时，末次验证损失已降到约 3.179。"],
-    "027": ["批量减半与通信重叠","全局每步从 786,432 降到 393,216 个词元。异步梯度分片和权重收集能缩短等待，矩阵批处理也能减少调度。虽然多跑 375 步，总耗时仍明显缩短。"],
-    "030": ["移除首层 MLP 与注意力门控","少执行一次前馈网络，省去升维、激活和降维计算。门控与窗口调度也改变了上下文利用方式。每步更短，达标也少了 45 步。"],
-    "032": ["向量化、BF16 与跳连门控","将零散更新整理成批量张量运算，并用 BF16 减少读写。跳连门控和位置编码调整可能改善长窗下的学习效果，步数与单步开销都下降。"],
-    "033": ["异步取数与验证扩窗","提前加载、索引下一批数据，能让处理器准备数据时设备继续训练。验证时扩大末层窗口也可能降低验证损失，使记录提前 10 步达标。"],
-    "034": ["Smear 相邻词元混合","混入前一个词元的嵌入，能提供局部上下文。达标少了 15 步，但门控和移位操作也要读取、混合向量，每步增加的时间更大。"],
-    "035": ["移除首层注意力","省去首层的投影与注意力计算后，后续层仍可利用相邻词元信息。验证时长窗扩大，训练调度也有变化。虽然多跑 35 步，单步节省足以覆盖这部分开销。"],
-    "037": ["整批输出投影与 BF16 交叉熵","每进程从 6 次分块投影改为一次整批投影。训练交叉熵保留 BF16，减少大词表张量的转换和读写。两版步数相同，还包括通信分组变化。"],
-    "038": ["Polar Express 与损失精度","换用新的矩阵迭代系数后少了 10 步，但训练交叉熵前又把 logits 转回 FP32。大词表张量的额外读写可能是单步变慢的原因之一。"],
-    "039": ["小批量与 Adam 隔步更新","缩小每步的训练批量，Muon 每步更新，Adam 累积两步再更新，摊薄了后者的开销。单步明显加快，足以抵消多出的 750 步。"],
-    "040": ["Backout 与超参数调整","输出前可减去一部分早期残差信息，让中间层能保留有助后续计算、却不适合直接预测的特征。学习率冷却与动量同时调整，少跑 90 步是主要收益。"],
-    "041": ["NorMuon 与 BF16 交叉熵","NorMuon 按更新的二阶统计调整幅度。训练损失也切回 BF16，可能减少输出端读写。少跑 15 步只解释了一部分，单步下降贡献更大。"],
-    "042": ["修正 NorMuon 学习率","调整学习率和矩阵更新后，平均更早达标。但交叉熵前重新转为 FP32，大词表写入量增加，可能盖过少跑约 37 步的收益。"],
-    "045": ["精简跳连与调整初值","集中保留从长窗层到无注意力层的关键跳连，减少跨层保存和混合。调整残差系数初值也可能改善信息传递。这段还跨过权重衰减和通信改动。"],
-    "046": ["分阶段调整训练批量","早期小批量提供更频繁的更新，后期放大批量使梯度更稳定。平均每步略贵，但整体少了 65 步。"],
-    "047": ["预乘注意力权重与预热修正","让混合系数先作用于权重，减少大激活张量的逐元素缩放。修正预热、将训练交叉熵切为 BF16 也可能减少开销。两版都跑 2,160 步。"],
-    "048": ["掩码边界与损失精度调整","NPU 实现调整了掩码边界，训练交叉熵前恢复 FP32。两版步数相同，额外的转换和访存可能增加每步用时。上游预乘输出矩阵的改动在 NPU R49 才出现。"],
-    "049": ["长窗中的部分 Key 偏移","将部分键向量移到后一个位置，让一次匹配同时利用相邻词元线索。每步略慢，但配合初值和批量调度调整，少跑了 50 步。"],
-    "050": ["把谨慎权重衰减扩展到 Adam","根据更新方向选择是否衰减权重，减少衰减与梯度更新相互抵消的情况。平均每步近似不变，少了 20 个训练步骤。"]
-  },
-  opt:{
-    "002": ["词表对齐与原生算子","把输出维度从 50,257 补齐到 50,432 并遮蔽补齐行，使矩阵形状更规整。融合注意力和原生归一化、交叉熵也能减少中间读写。"],
-    "004": ["融合注意力与位置旋转","用融合因果注意力、原生 RoPE、归一化和交叉熵代替多段张量计算，减少临时张量与内核启动。"],
-    "005": ["批量正交化与残差归一化","批量执行 Newton–Schulz 并分摊 Muon 更新，减少重复矩阵运算。编译残差与归一化路径还能减少逐层调度。"],
-    "006": ["梯度分桶与融合注意力","把梯度分块成桶以便批量通信，减少零散同步。融合注意力和原生交叉熵可以降低大张量读写。"],
-    "007": ["融合残差与编译旋转","残差加法和 RMSNorm 一次完成，编译 Q/K 旋转和 ReLU²，减少重复读写。Muon 批处理也能减少小算子调度。"],
-    "008": ["Adam 分片与批量 Muon","把嵌入和输出头的 Adam 更新分摊给不同进程，避免所有卡重复计算同一份大词表权重。Muon 批处理进一步减少调度。"],
-    "009": ["融合跳连与激活、预取数据","融合跳连混合和 ReLU²，分块处理输出限幅，减小临时张量。预取样本能把数据准备藏在计算期间。"],
-    "010": ["残差归一化与原生损失","残差相加与归一化共用一次读取，旋转、注意力和交叉熵改用原生实现。编译激活和限幅还可能减少许多小算子调用。"],
-    "017": ["跨层掩码复用与原生算子","同一批文档的边界只解析一次，11 个注意力层复用掩码。原生旋转、归一化、交叉熵和梯度桶复用也能减少调度、复制和等待。"],
-    "027": ["原生线性层与编译激活","QKV 和前馈投影改为 NPU 原生线性层，编译激活和软限幅。规整的矩阵运算和连续张量操作有机会用更少的内核完成。"],
-    "032": ["BF16 限幅与分片更新","训练中融合限幅直接输出 BF16，交给原生交叉熵，减少大词表上的转换和读写。编译 Adam 分片更新也能减少调度。"],
-    "037": ["编译输出限幅与激活反传","编译限幅、ReLU² 反向和 Adam 更新，并采用原生交叉熵，减少前后向中反复创建中间张量和启动小算子的成本。"],
-    "038": ["梯度同步与数据预取","梯度一旦就绪就启动同步，同时预取后续样本。通信、准备数据和反向传播有机会重叠，减少设备空等。"],
-    "039": ["提前通信与缓冲区复用","按梯度就绪次序提前发起通信，复用已有缓冲区，再编译输出限幅。这样能减少临时分配和收尾阶段的同步等待。"],
-    "040": ["融合限幅与交叉熵","训练时把软限幅和交叉熵合并，减少对整个词表张量的往返读写。编译跳连混合和 ReLU² 反传进一步减少中间计算。"],
-    "041": ["独立数据流与原生 Adam","用独立 NPU 流预取下一批数据，让数据搬运和当前计算重叠。原生 Adam、交叉熵和编译后的前馈网络也减少调度。"],
-    "042": ["缓存 BF16 权重","前向读取已缓存的 BF16 副本，减少每步反复将矩阵转换精度的开销。编译训练损失还有助于减少临时张量。"],
-    "047": ["原生投影与定制反向","QKV 和前馈投影使用原生线性层，编译输出变换，并定制 ReLU² 反传。可减少投影、激活和损失路径上的调度与访存。"],
-    "049": ["参数打包与整段编译","打包优化器参数组，编译完整 MLP 及 Q/K 旋转，再融合限幅和交叉熵。设备可以处理更连续的数据，减少重复启动。"],
-    "050": ["融合损失、残差与分片通信","联合执行 softcap 和交叉熵、残差加法和归一化，减少大张量写回。预先启动梯度分片通信并复用缓冲区，也能减少等待和分配。"]
-  },
-  gpu:{
-    "002": ["旋转位置编码与学习率","让注意力依靠相对位置匹配上下文，配合更高的学习率与不同的衰减节奏，有机会用更少的更新达到目标损失。"],
-    "003": ["首次引入 Muon","对隐藏层矩阵的更新方向做近似正交化，可能提高每步的学习效率，抵消额外矩阵运算。上游榜单仅给出成绩，未附该版日志。"],
-    "004": ["改进 Muon","进一步调整矩阵更新和缩放，让不同方向的步幅更均衡。在已引入 Muon 的基础上继续缩短训练。"],
-    "005": ["词表对齐与现代化架构","补齐词表可使矩阵形状更适合 GPU，ReLU²、QK 归一化和投影零初始化可能稳定较大的学习率。计算效率和收敛速度都有改善空间。"],
-    "006": ["分摊 Muon 开销","按卡拆分矩阵正交化，再同步结果。每张卡不再重复处理所有矩阵，节省的计算能覆盖通信开销。"],
-    "007": ["升级至 PyTorch 2.5","框架升级可能改善编译、算子选择和调度。记录没有把收益拆到具体内核，因此只比较整版运行时间。"],
-    "008": ["解除输入输出权重共享","输入嵌入和输出分类器可以用不同学习率，减少两个目标对同一权重的拉扯。达到相同损失可能需要更少步骤。"],
-    "009": ["V 复用、嵌入跳连与限幅","先压缩训练步数，再通过多项改动恢复精度。逐项日志显示，单独加入这些机制往往会提高每步成本，它们的价值主要在于让短训练也能达标。"],
-    "010": ["BF16 激活","半精度激活占用更少的存储和传输带宽，也能减少矩阵运算前的精度转换，因而有机会缩短每一步。"],
-    "011": ["U 形跳连与学习率翻倍","浅层表示直接送往配对的深层，减少重复学习低层特征的需要。更高的学习率也可能使模型更早收敛。"],
-    "012": ["64K 上下文与 FlexAttention","在更长的序列中按文档边界限制可见位置，减少人为截断。块稀疏计算能跳过无效区域，使更长的上下文更经济。"],
-    "013": ["逐步扩大注意力窗口","训练初期用小窗口学习局部规律，减少需要计算的注意力块。后期再扩窗，保留学习长距离依赖的机会。"],
-    "014": ["值嵌入","从词表直接取出与词元关联的值向量，给注意力增加一条保留词元身份的路径，可能减少从隐藏状态重新恢复词义所需的训练。"],
-    "015": ["U 形布局复用值嵌入","让浅层和深层共用值嵌入，集中给需要原始词元信息的层提供信号。配套代码优化也可能减少重复查表和数据搬运。"],
-    "016": ["拆分值嵌入与块滑窗","分开组织查表和窗口掩码，让不同窗口只处理需要的注意力块，减少无效计算和掩码构造。"],
-    "017": ["稀疏值嵌入与精简注意力","只向部分层提供值嵌入并移除一层注意力，减少查表、投影和注意力计算。RoPE 同时调整，可能改善长距离匹配。"],
-    "018": ["软限幅上限降到 15","更强的限幅抑制极端预测分数，可能让训练更稳定，缩短达到目标损失所需的训练周期。"],
-    "019": ["FP8 输出头与学习率衰减","大词表投影可受益于 FP8 矩阵运算。调整 logits 偏移、末段保留一成学习率，也可能使最后几步继续有效更新。"],
-    "020": ["合并 QKV、长短窗与批量 Muon","一次投影产生 Q、K、V，多数层用短窗减少注意力开销。批量矩阵更新能减少内核启动，注意力缩放和 Adam 参数也有变化。"],
-    "021": ["减小训练批量与调整验证上下文","每卡训练序列从 64K 减至 48K，减少每步运算。更长的验证序列和 FP8 缩放调整也可能让较短训练满足验证目标。"],
-    "022": ["加速梯度全归约","优化梯度归约可以减少卡间通信带来的等待。此处按 R21 在新规则和新框架下的重测时间比较，避免把计时变化误当成退步。"],
-    "023": ["计算与梯度通信重叠","在其他计算仍在进行时发送就绪的梯度，让通信的一部分和计算同时发生，缩短必须等待的时间。"],
-    "024": ["梯度改为 ReduceScatter","每张卡只接收自己要更新的梯度分片，减少先把完整归约结果送到所有卡再切分的开销。"],
-    "025": ["升级 PyTorch 开发版","框架版本变化可能影响生成的内核和分布式执行效率。榜单记录整次升级的效果，没有逐个内核的耗时。"],
-    "026": ["对齐文档边界与延长冷却","让训练片段从完整文档开头开始，减少缺少上文的词元。把学习率冷却期延长到 45%，也可能提高末段学习效果。"],
-    "027": ["转置 MLP 矩阵与对称乘法","调整矩阵布局，并让 Triton 内核利用对称性，减少重复计算，降低 Muon 更新的成本。"],
-    "028": ["稀疏注意力门控","门控允许模型按上下文抑制无用的注意力输出，尤其适合窗口里看不到文档开头的情形。这里降幅很小，可能受运行波动影响。"],
-    "029": ["FlashAttention-3 与窗口调度","新的注意力内核可以更充分利用 H100。限制文档长度并调整窗口也会改变有效注意力区域，减少部分运算。"],
-    "030": ["移除第一层 MLP","省掉一次升维、非线性和降维。若后续层能补足这部分表达能力，就能降低每步成本而保持目标损失。"],
-    "031": ["动态 YaRN","随窗口增长调整旋转频率和注意力尺度，减少扩窗时的分布突变，有机会用较少的长窗口训练获得相近的验证效果。"],
-    "032": ["通信、门控和 BF16","向量化分布式操作并让更多权重和缓冲区保留 BF16，减少调度和带宽需求。门控改动也会影响收敛。"],
-    "033": ["异步取数与验证末层扩窗","CPU 在训练期间准备下一片数据，减少 GPU 等待。扩大验证末层窗口还改善了验证损失，允许训练少跑约 10 步。"],
-    "034": ["混合前一词元的嵌入","低成本加入局部线索，让注意力更容易学习相邻关系。计划少了 15 步，作者估计控制损失差异后收益接近 5 步。"],
-    "035": ["移除第一层注意力","第一层 MLP 已被移除，再省掉第一层注意力可以减少重复投影。验证长窗扩大后，虽然训练增加 35 步，总时间仍下降。"],
-    "036": ["重组 Muon 通信","将 MLP 和注意力参数的梯度分片归约合并到一次调用，减少通信启动次数和小消息等待。"],
-    "037": ["训练交叉熵改用 BF16","对词表维度很大的 logits 避免 FP32 扩展，减少传输和临时存储。交叉熵前后的内存读写有机会减少。"],
-    "038": ["Polar Express","用分轮系数改善矩阵正交化。记录作者报告单步时间基本不变，训练减少 10 步，主要收益来自更短的训练计划。"],
-    "039": ["分组批量与隔步 Adam","每步批量缩小三分之一，Muon 保持每步更新，Adam 累积两步再更新。单步工作量缩小，抵消了更多更新次数。"],
-    "040": ["Backout、超参数与填充","允许模型在输出前减去部分浅层表示，配合冷却和动量调整缩短训练。减少多余的混合系数也能缓解执行停顿。"],
-    "041": ["NorMuon","用二阶统计量均衡不同方向的更新幅度，可能让每一步更有效。相邻成绩只差不到一秒，不能据此推断稳定优势。"],
-    "042": ["修正学习率与 Muon 更新","修正更新幅度并优化执行路径。该版说明同时报告少跑 30 步和每步用时约降 1%，两者均可能贡献收益。"],
-    "043": ["谨慎权重衰减","仅在方向合适时对参数施加衰减，减少与梯度更新的冲突，可能以更少训练步骤达到目标。"],
-    "044": ["反向钩子触发 Adam 通信","一个参数的梯度一旦就绪就开始分片归约，与其余反向计算重叠，减少优化器开始时的等待。"],
-    "045": ["精简跨层跳连与调整初值","集中保留关键的长窗到前馈层跳连，减少多路激活混合。调整残差系数初值后，作者还减少了 20 个训练步骤。"],
-    "046": ["分阶段调整批量","小批量有利于早期频繁更新，大批量降低后期梯度噪声。该版本平均每步略贵，少跑 65 步后仍有净收益。"],
-    "047": ["在权重上预乘注意力系数","把逐词元缩放移到 QKV 权重上，避免反复扫描长序列。修复编译预热也减少了一次性开销。"],
-    "048": ["优化 NorMuon 与预乘输出矩阵","重排矩阵、融合优化器运算并修正方差归一化，再把输出缩放提前到权重上，减少激活遍历和小算子调用。"],
-    "049": ["对部分 Key 维度做偏移","长窗中一部分键携带前一位置的信息，使单次注意力更容易识别相邻关系。作者少跑 50 步，同时调整批量调度和初值。"],
-    "050": ["在 Adam 中引入谨慎权重衰减","对非标量参数按方向施加衰减，作者减少了 20 步，并将额外计算与跨卡通信重叠，尽量不增加每步开销。"]
-  }
-};
-const gpuEvidence={
-  '021':'作者估算，延长验证序列约省 1 秒，修改 FP8 缩放约省 1 秒。其他变动包括批量缩小和框架升级。',
-  '033':'作者估算，预取下一片数据约省 1.5 秒，启动时只索引首片的一部分约省 0.3 秒，验证扩窗允许少跑 10 步，约省 1 秒。',
-  '035':'扩大验证时的长窗口约降低 0.001 损失，作者估计相当于 10 步、约 1 秒。该版实际总步数增加，两个数字不能相加。',
-  '036':'把小参数的通信安排在前面，作者另测到约 0.2 秒的改善。',
-  '040':'作者把混合系数的填充长度从 72 减到 64，报告执行停顿减少，约省 1.8 秒。',
-  '048':'同机对照中，优化器与矩阵改写使平均用时从 132.7217 降至 131.4852 秒，省 1.2365 秒。再预乘输出权重后降到 131.2106 秒，又省 0.2746 秒。三组各有 4、13、10 次运行。'
-};
-// Each entry corresponds to an existing diagram. Cross-platform timings stay explicitly labeled.
-const chapterEffects={
-  '002':[
-    '相对位置能让相同距离的词元共享位置规律，可能改善学习效率。旋转 Q、K 本身也需要计算。',
-    '更高的峰值与更长的恒定学习率阶段，让有效更新集中在前期。达标少了约 6,623 步，足以抵消每步变慢。'],
-  '004':[
-    '词表与隐藏矩阵使用不同的更新规则，能分别适应两类参数的梯度分布。R3 与 R4 的 H100 记录可分开查看。',
-    '近似正交化有助于均衡矩阵各方向上的更新。迭代增加计算，但可能使模型更早收敛。'],
-  '009':[
-    '深层更容易取回词元身份。H100 逐项实验中，同跑 3,200 步，多用 19.087 秒，损失从 3.3065 降至 3.2972。',
-    '复用浅层内容可以减少深层重新学习。H100 逐项实验中，加入 V 残差和可学习系数分别多用 9.655 秒和 3.107 秒，损失降至 3.3065。',
-    '降低极端分数对更新的影响。H100 逐项实验中多用 8.945 秒，损失从 3.2844 降到 3.2791，短训练终于达标。'],
-  '010o':[
-    '同一份残差和可以直接参与归一化，少一次算子启动，也可能少一次大张量回读。',
-    '原生旋转和融合注意力减少切片、拼接及分数矩阵的中间读写，尤其有利于长序列。',
-    '大词表上的限幅与交叉熵会扫描大量元素。编译限幅并使用原生损失算子，可能减少临时张量。'],
-  '017':[
-    '浅层信息与梯度能经过更短的路径传递，深层无需反复恢复局部特征。H100 R11 还同时调整了学习率。',
-    '查表直接提供词元内容，深层可以把更多容量留给上下文。H100 的 R14–R17 分别记录了引入和精简值嵌入的过程。',
-    '早期短窗减小有效可见区域，后期长窗补充上下文。实际节省多少计算取决于内核能否跳过被遮蔽的区域。',
-    '直接省去整层投影与注意力运算，降低这部分单步成本。其余路径同时引入长序列，整版平均每步仍更慢。'],
-  '017o':[
-    '原先相同边界会被 11 层反复解析。一次计算后复用，可以减少重复扫描、缓存查询和主机与设备之间的等待。',
-    '原生实现减少张量切分、拼接和中间存储，并能利用窗口掩码的稀疏模式，降低注意力与输出端的计算成本。',
-    '复用梯度桶能少做梯度复制，静态计算图也可减少每轮重复的图分析和管理工作。'],
-  '027':[
-    '每步工作量减半后，前向和反向通常都更短。尽管多跑 375 步，单步节省仍有结余。',
-    '梯度就绪时即开始分片归约，能把一部分网络传输藏在反向计算中。H100 R22–R24 分别记录了通信改动。',
-    '减少训练片段开头缺失上文的词元，可能提高有效样本比例。查找边界也有成本，不能直接当成节省的时间。'],
-  '037':[
-    '一次大矩阵投影能减少重复调度和多个小分块造成的空闲，尤其适合词表较大的输出层。',
-    '训练时避免将整个词表的输出转为 FP32，能减少类型转换和显存带宽消耗。'],
-  '050o':[
-    '在生成限幅结果的同时计算损失，可避免反复写回和读取词表大小的临时张量，反向也能复用中间信息。',
-    '对每个位置只需读取一次残差输入，降低重复访存，并减少串行发起的算子数量。',
-    '常驻 BF16 权重减少反复转型，提前准备文档边界并复用缓冲区可以减少分配与等待。']
-};
+function recordText(){
+  const changes={
+    '002':{from:'001',title:tr('把位置信息移入注意力','Move position encoding into attention'),note:tr('R1 用末 19 步均时估算时间。两版只统计主进程验证损失。','R1 times use the mean of the last 19 steps. Both runs report validation loss on the main process only.'),steps:[
+      [tr('位置编码','Position encoding'),'rope',tr('词嵌入与可学习的绝对位置向量相加，作为第一个 Block 的输入。','The first block receives the sum of the token embeddings and learned absolute position vectors.'),tr('删除位置表。在每层注意力内按位置旋转 Q 和 K，V 保持原样。','Each attention layer rotates Q and K by position. V stays unchanged.'),tr('删除 1,024 × 768 的位置表，减少 786,432 个参数。每个注意力头仍为 64 维，位置差异现在由查询与键的点积体现。','Removing the 1,024 × 768 position table saves 786,432 parameters. Each head still has 64 dimensions. Query–key dot products now encode relative position.'),'65-74 19-45','qkv'],
+      [tr('学习率','Learning rate'),'lr',tr('峰值为 0.0006，预热后采用余弦衰减，末端保留 10%。','The rate peaks at 0.0006 after warmup, then follows a cosine decay to 10% of peak.'),tr('峰值提高到 0.0018，经过预热、恒定阶段和线性衰减。','The rate warms up to 0.0018, holds steady, then decays linearly.'),tr('单步从 321 ms 增至 388 ms。更少的达标步数抵消了单步开销。这个对比同时改变了位置编码和学习率。','Step time rose from 321 ms to 388 ms. Reaching the target in fewer steps offset that cost. Both position encoding and the learning rate changed.'),'277-285','block']
+    ]},
+    '004':{from:'002',title:tr('按参数类型分配优化器','Choose an optimizer for each parameter group'),note:tr('包含 R3 引入 Muon 和 R4 的后续改进。R2 只统计主进程，R4 已跨进程平均。','This includes Muon in R3 and refinements in R4. R2 validates on the main process only. R4 averages across processes.'),steps:[
+      [tr('参数分组','Parameter groups'),'optim',tr('所有参数交给同一个 AdamW 优化器，输入和输出共享权重。','AdamW updates all parameters. The input embedding and output head share weights.'),tr('隐藏层矩阵由 Muon 更新，共享的词表权重继续使用 AdamW。','Muon updates hidden matrices. AdamW still updates the shared vocabulary weights.'),tr('两版前向结构相同。变化发生在反向传播后，84,934,656 个隐藏矩阵参数改用 Muon 更新，38,597,376 个共享参数仍由 AdamW 处理。','The forward pass stays the same. After backpropagation, Muon updates 84,934,656 hidden matrix parameters and AdamW updates 38,597,376 shared parameters.'),'315-318','block'],
+      [tr('矩阵更新','Matrix updates'),[tr('梯度 G|一阶和二阶矩|逐元素调整步长|更新权重 W','Gradient G|1st and 2nd moments|Per-element step size|Update weights W'),tr('梯度 G + 动量|拆分 Q、K、V 矩阵|5 次 Newton–Schulz|缩放并更新 W','Gradient G + momentum|Split Q, K, V|5 Newton–Schulz steps|Scale and update W')],tr('AdamW 用梯度的一阶、二阶矩估计逐元素步长。','AdamW estimates each element’s step size from the first two gradient moments.'),tr('Muon 将合并的 QKV 梯度分成三块，分别近似正交化。','Muon splits the QKV gradient into three matrices and approximately orthogonalizes each.'),tr('单步开销只增加约 1%，首次达标平均少了约 2,816 步。此处展示的是训练更新，不会在推理时新增网络层。','Each step takes about 1% longer, but training reaches the target about 2,816 steps earlier on average. This update adds no layers at inference.'),'46-73 30-42','qkv']
+    ]},
+    '009':{from:'008',title:tr('让后续层复用早期信息','Reuse early features in deeper layers'),note:tr('R8 和 R9 的权重已解绑。R9 增加 36 个可训练混合系数，并对 Muon 动量预热。','R8 and R9 both use untied weights. R9 adds 36 learned mixing coefficients and warms up Muon momentum.'),steps:[
+      [tr('嵌入跳连','Embedding skip'),'x0',tr('每层接收前一层的输出，初始嵌入沿主路径逐层传递。','Each layer receives the previous layer’s output. The input embedding travels through the stack.'),tr('每层额外读取初始嵌入 x₀，用两个标量与当前隐藏状态加权混合。','Each layer mixes the input embedding x₀ with its hidden state using two learned scalars.'),tr('每个 Block 计算 a·x + b·x₀ 后再执行注意力。这个跨层连接与 Block 内原有的两条残差连接同时存在。','Each block computes a·x + b·x₀ before attention. This skip connection works alongside both residual connections within the block.'),'181-193 217-223','block'],
+      [tr('Value 复用','Value reuse'),'v1',tr('每层用自身投影得到的 V 参与注意力。','Each layer uses its own projected V for attention.'),tr('各层都能读取第一次投影的 V₁，按比例与本层 V 混合。','Each layer can mix its own V with the first layer’s V₁.'),tr('每层的值向量变为 (1−λ)V + λV₁。λ 是单独学习的标量。这里复用的是首层 V，后续 R17 才使用额外的词表。','Each layer uses (1−λ)V + λV₁ with its own learned scalar λ. R9 reuses the first layer’s V. R17 later adds separate embedding tables.'),'126-138','qkv'],
+      [tr('输出限幅','Logit soft cap'),'logits',tr('线性输出直接进入交叉熵。','The linear output goes straight to cross-entropy.'),tr('先计算 30 · tanh(z / 30)，再计算交叉熵。','Apply 30 · tanh(z / 30) before cross-entropy.'),tr('在零点附近几乎保持线性，在两端逐渐趋近 ±30，限制极端 logits。实测降幅包含跳连和动量预热的共同作用。','The curve is nearly linear near zero and approaches ±30 at the extremes. The measured time savings also include skip connections and momentum warmup.'),'225-233 449-451','head']
+    ]},
+    '010o':{from:'010',title:tr('合并残差与归一化计算','Fuse residual addition and normalization'),note:tr('同一 R10 的两种实现。保持 12 层、6 头和 3,242 步，优化版有一份独立日志。','Both R10 implementations use 12 layers, 6 heads and 3,242 steps. There is one distinct log for the optimized run.'),steps:[
+      [tr('残差相加','Residual addition'),[tr('残差流 x · 注意力输出|逐元素相加|单独 RMSNorm|MLP','x and attention output|Elementwise sum|Separate RMSNorm|MLP'),tr('残差流 x · 注意力输出|NpuResidualAddNorm|同时返回和与归一化值|MLP','x and attention output|NpuResidualAddNorm|Return sum and norm|MLP')],tr('残差相加后，前馈网络再读取结果进行归一化。','The feedforward path reads the residual sum again to normalize it.'),tr('联合执行相加与归一化，一次返回两条路径所需的结果。','A fused operation returns both the sum and its normalized value.'),tr('前馈层仍然需要归一化后的输入，第二次残差相加仍然需要原始的和。优化改变了执行方式，保留了两条数据路径。','The MLP needs the normalized input. The next residual addition needs the original sum. The fused operation preserves both paths.'),'307-326 373-378','norm'],
+      [tr('QK 与旋转','Q/K rotation'),[tr('投影 Q、K|分别归一化|分块旋转和拼接|因果注意力','Project Q and K|Normalize each|Rotate and concatenate|Causal attention'),tr('投影 Q、K|npu_rms_norm|npu_rotary_mul|npu_fusion_attention','Project Q and K|npu_rms_norm|npu_rotary_mul|npu_fusion_attention')],tr('通用张量操作计算旋转位置编码。','General tensor operations implement rotary position encoding.'),tr('使用 NPU 的 RMSNorm、旋转和注意力算子。','Native NPU operators handle RMSNorm, rotation and attention.'),tr('位置编码的含义不变。通过原生算子执行常见的张量计算，减少中间操作。','Native operators reduce intermediate operations while preserving the same position encoding.'),'215-238','qkv'],
+      [tr('输出损失','Loss function'),[tr('线性输出|tanh 软限幅|转 FP32|通用交叉熵','Linear output|tanh soft cap|Cast to FP32|Cross-entropy'),tr('线性输出|编译 softcap|转 FP32|NPU 原生交叉熵','Linear output|Compiled soft cap|Cast to FP32|Native NPU cross-entropy')],tr('以通用算子执行限幅和交叉熵。','General operators apply the soft cap and compute cross-entropy.'),tr('编译限幅操作，使用原生交叉熵。','Compile the soft cap and use native cross-entropy.'),tr('R10 优化版仍分开执行限幅与损失。R50 优化版进一步将二者放入一个自定义算子。','Optimized R10 still computes the soft cap and loss separately. Optimized R50 fuses them in a custom operator.'),'390-391 414-419','head']
+    ]},
+    '017':{from:'010',title:tr('跨层跳连与长序列注意力','Skip connections and long-context attention'),note:tr('R11–16 缺少独立 NPU 记录。每步 524,288 个 token，达标训练量约从 17.00 亿降至 7.81 亿。','R11–16 have no separate NPU logs. At 524,288 tokens per step, training tokens needed to reach the target fell from about 1.70 billion to 781 million.'),steps:[
+      [tr('跨层跳连','Skip connections'),'unet',tr('相邻层依次传递隐藏状态，各层能读取初始嵌入。','Hidden states pass from layer to layer. Each layer can also read the input embedding.'),tr('前六层保存输出，后六层按相反顺序取出，与当前残差流相加。','The first six layers save their outputs. The last six add those outputs to the residual stream in reverse order.'),tr('从第 1 层到第 12 层、从第 2 层到第 11 层，依此配对。每条跳连有独立的可学习权重，保留原有的层内残差。','Layer 1 feeds layer 12, layer 2 feeds layer 11, and so on. Each skip has its own learned weight. Residual connections within layers stay intact.'),'286-292','skip'],
+      [tr('值嵌入','Value embeddings'),'ve',tr('后续注意力层复用首层计算的 V₁。','Later attention layers reuse V₁ from the first layer.'),tr('三张独立的 Value Embedding 表只注入前三层和最后三层。','Only the first and last three layers receive values from three dedicated embedding tables.'),tr('VE0 对应第 1、10 层，VE1 对应第 2、11 层，VE2 对应第 3、12 层。模型参数增加，但达到相同目标所需的训练量下降。','VE0 feeds layers 1 and 10, VE1 feeds 2 and 11, and VE2 feeds 3 and 12. This version has more parameters but reaches the target with fewer tokens.'),'233-249 173-181','ve'],
+      [tr('滑动窗口','Sliding window'),'mask',tr('1,024 个位置内，每个词元可以访问此前所有位置。','Each token can attend to all previous positions in a 1,024-token sequence.'),tr('把多个文档打包，在各自的因果窗口内访问前文。','Documents share a packed sequence. Each token looks back within its own document and causal window.'),tr('每进程训练序列为 32,768 个 token。文档内窗口随训练从 128 扩大至 1,792。上图用 12 个位置示意可见范围。','Each process trains on 32,768 tokens. The window within each document grows from 128 to 1,792 tokens during training. The diagram shows visibility across 12 positions.'),'183-198 602-604','attn'],
+      [tr('省去注意力','Skip attention'),[tr('Block 08 输入|预归一化 + 注意力|残差相加|预归一化 + MLP + 残差','Block 08 input|Pre-norm + attention|Residual add|Pre-norm + MLP + residual'),tr('Block 08 输入|混合初始嵌入|预归一化 + MLP|残差相加','Block 08 input|Mix in input embedding|Pre-norm + MLP|Residual add')],tr('第 8 层同时执行注意力和前馈网络。','Layer 8 runs both attention and the feedforward network.'),tr('第 8 层只执行输入混合与前馈残差。','Layer 8 keeps input mixing and the MLP residual path only.'),tr('删去该层的 Q、K、V 与输出投影，减少 2,359,296 个矩阵参数。其余 11 个注意力层继续工作。','Removing the Q, K, V and output projections in this layer saves 2,359,296 matrix parameters. The other 11 attention layers remain active.'),'217-231','mlp']
+    ]},
+    '017o':{from:'017',title:tr('在所有注意力层之间复用掩码','Share one mask across attention layers'),note:tr('R17 网络拓扑和步数保持不变。优化还包括编译逐元素运算和 DDP 静态图。','R17 keeps the same architecture and step count. Other changes include compiled elementwise operations and static-graph DDP.'),steps:[
+      [tr('掩码复用','Mask reuse'),'reuse',tr('各注意力层分别解析文档边界，再按尺寸查找缓存的窗口掩码。','Each attention layer finds document boundaries and looks up a cached window mask by size.'),tr('在 Block 循环之前计算一次边界与掩码，传给各个注意力层。','Compute boundaries and masks once before the block loop, then pass them to each attention layer.'),tr('同一批次中的文档边界不随层变化。提前解析后，11 个注意力层复用结果。原版已有掩码缓存，省去的是重复解析与查找。','Document boundaries stay fixed across all 11 attention layers in a batch. The original code already cached masks. Sharing the result also removes repeated scans and lookups.'),'316-327 215-229','attn'],
+      [tr('原生算子','Native operators'),[tr('通用 RMSNorm|手动旋转 Q、K|注意力 · 模式 0|通用损失函数','Generic RMSNorm|Manual Q/K rotation|Attention · mode 0|Generic loss'),tr('npu_rms_norm|npu_rotary_mul|注意力 · 模式 4|NPU 原生交叉熵','npu_rms_norm|npu_rotary_mul|Attention · mode 4|Native NPU cross-entropy')],tr('使用通用运算组合完成归一化、位置旋转与损失计算。','General tensor operations handle normalization, rotation and loss.'),tr('在对应位置调用 NPU 原生算子，调整注意力掩码处理。','Native NPU operators handle these tasks, with a new attention mask mode.'),tr('这些操作分布在不同层和输出端。网络仍有 12 个 Block，第 8 层仍只执行前馈网络。','These changes span several layers and the output head. The network still has 12 blocks, with only the feedforward sublayer in block 8.'),'104-112 156 217-229 331-334','qkv'],
+      [tr('分布式执行','Distributed training'),[tr('模型副本|常规 DDP|梯度同步|优化器更新','Model replica|Standard DDP|Sync gradients|Optimizer step'),tr('模型副本|DDP 静态图|梯度桶共享存储|优化器更新','Model replica|Static-graph DDP|Share bucket storage|Optimizer step')],tr('按常规 DDP 路径执行分布式训练。','Training uses standard distributed data parallelism (DDP).'),tr('设置 static_graph 和 gradient_as_bucket_view。','Enable static_graph and gradient_as_bucket_view.'),tr('固定每轮使用的计算图，让梯度直接使用通信桶的存储。历史日志没有单独测量这一项带来的收益。','DDP uses the same graph each iteration, and gradients share the communication buffers. The logs provide no separate timing for this change.'),'603','block']
+    ]},
+    '027':{from:'021',title:tr('减小批量并重叠梯度通信','Shrink batches and overlap communication'),note:tr('R21 在第 1,375 步已达标，跑完耗时 29.55 分钟。跨过 R22–26，不能将全部收益归给一个内核。','R21 reached the target at step 1,375 and finished in 29.55 min. This comparison spans R22–26, so several changes may contribute.'),steps:[
+      [tr('每步批量','Batch size'),'batch',tr('16 个进程，每进程 49,152 个 token，全局每步 786,432 个。','16 processes each handle 49,152 tokens, for 786,432 tokens per step.'),tr('每进程改为 24,576 个 token，全局每步 393,216 个。','Each process handles 24,576 tokens, for 393,216 tokens per step.'),tr('每步训练量减半，耗时降到原来的约 43%。按每步 token 数除以平均步时估算，整体吞吐提高 16.8%。','Tokens per step fell by half. Step time fell to about 43% of its previous value. Dividing tokens per step by mean step time gives an estimated 16.8% throughput gain.'),'532-535','block'],
+      [tr('通信分片','Gradient sharding'),[tr('梯度同步|分配参数更新|Muon 更新|收集更新结果','Sync gradients|Assign updates|Muon step|Gather updates'),tr('异步 ReduceScatter|分片梯度就绪|本地 Muon 更新|异步 AllGather','Async ReduceScatter|Gradient shard ready|Local Muon step|Async AllGather')],tr('各进程同步梯度，分工更新参数后再收集更新。','Processes synchronize gradients, split the parameter updates and gather the results.'),tr('将梯度按分片归约，完成分片更新后异步收集权重。','Each process updates its reduced gradient shard. All processes then gather weights asynchronously.'),tr('按就绪顺序让通信和计算交错进行。该 NPU 版使用 PyTorch 实现对称矩阵计算，没有直接运行 GPU 版 Triton 内核。','Communication overlaps computation as gradients become ready. The NPU version uses PyTorch for symmetric matrix operations. The GPU version uses a Triton kernel.'),'160-174 209-214','block'],
+      [tr('文档对齐','Document alignment'),'docs',tr('按固定偏移切分连续 token 流，起点可能位于文档中间。','Fixed offsets can split the token stream in the middle of a document.'),tr('查找文档开始位置，使各进程的小批次尽量从文档边界开始。','Each process tries to start its batch at a document boundary.'),tr('模型在每篇文档内执行因果注意力。按边界取样让样本开头更完整。图中不同颜色代表相邻文档。','Attention stays within each document. Aligning samples to document starts preserves more context at the beginning of each sample. Colors distinguish adjacent documents.'),'494-515 643','attn']
+    ]},
+    '037':{from:'035',title:tr('改变输出层与交叉熵的计算方式','Change output projection and cross-entropy'),note:tr('两版均跑 1,680 步，每步 393,216 个 token。包含 R36 的通信调整，验证损失仍按 FP32 计算。','Both runs used 1,680 steps at 393,216 tokens per step. This includes R36 communication changes. Validation loss still uses FP32.'),steps:[
+      [tr('输出投影','Output projection'),'chunks',tr('每进程 24,576 个 token，按 4,096 一块循环投影和计算损失。','Each process projects 24,576 tokens and computes loss in chunks of 4,096.'),tr('一次投影全部位置，训练时对整批 logits 计算一次交叉熵。','Project every position at once and compute training cross-entropy over the full batch.'),tr('训练路径从六个分块改为整体计算。步数和每步训练量保持不变，全程平均步时降低约 51 ms。','Training went from six chunks to one full batch. At the same step count and tokens per step, mean step time fell by about 51 ms.'),'528-545','head'],
+      [tr('数据精度','Precision'),[tr('分块 LM Head|转为 FP32|sigmoid 软限幅|FP32 交叉熵','Chunked LM head|Cast to FP32|Sigmoid soft cap|FP32 cross-entropy'),tr('整批 LM Head|BF16 软限幅|BF16 交叉熵','Full-batch LM head|BF16 soft cap|BF16 cross-entropy')],tr('训练 logits 提前转换为 FP32。','Training converts logits to FP32 before applying the soft cap.'),tr('训练 logits 保留 BF16，验证路径再转 FP32。','Training keeps logits in BF16. Validation still converts them to FP32.'),tr('相同数量的 BF16 元素只占 FP32 一半的存储空间。由于分块策略也发生变化，这不能直接推算训练峰值显存。','BF16 needs half the storage per element of FP32. The change in chunking also affects peak training memory, so the storage ratio alone cannot predict the peak.'),'529-545','head']
+    ]},
+    '050o':{from:'050',title:tr('融合损失计算与残差归一化','Fuse loss and residual normalization'),note:tr('同一 R50 的工程优化。峰值分配显存从 28,538 降到 18,103 MiB。R49 → R50 主线用时仅下降 1.02%。','Optimizing R50 cut peak allocated memory from 28,538 to 18,103 MiB. The separate R49 → R50 comparison shows a 1.02% time reduction.'),steps:[
+      [tr('融合损失','Fused loss'),[tr('LM Head|30 · σ(z / 7.5)|转 FP32|交叉熵','LM head|30 · σ(z / 7.5)|Cast to FP32|Cross-entropy'),tr('LM Head|融合 Softcap + CE|返回训练损失','LM head|Fused soft cap + CE|Return training loss')],tr('线性投影后依次执行软限幅、精度转换与交叉熵。','After projection, apply the soft cap, cast the result and compute cross-entropy.'),tr('用自定义 Ascend C 算子联合计算 softcap 和交叉熵，反向也有专用实现。','A custom Ascend C operator fuses the soft cap and cross-entropy, with a dedicated backward pass.'),tr('融合路径用于训练。验证时仍分块计算，投影和限幅后按 FP32 评估。两版均训练 2,090 步。','Training uses the fused path. Validation still works in chunks and computes loss in FP32 after projection and soft capping. Both runs use 2,090 steps.'),'979-996 37-53','head'],
+      [tr('融合残差','Fused residual'),[tr('残差 + 注意力输出|保存相加结果|RMSNorm|MLP','Residual + attn output|Save sum|RMSNorm|MLP'),tr('残差 + 注意力输出|npu_add_rms_norm|同时返回两路结果|MLP','Residual + attn output|npu_add_rms_norm|Return both outputs|MLP')],tr('先相加，再对结果单独归一化。','Add the two inputs, then normalize the sum separately.'),tr('一次调用同时返回残差和与归一化向量。','One call returns the residual sum and the normalized vector.'),tr('两条残差路径都被保留。第 7 层没有注意力分支，所以这里用第 4 层展示融合算子。','Both residual paths remain intact. Layer 7 has no attention branch, so the diagram uses layer 4 to show the fused operator.'),'863-871 829-854','norm'],
+      [tr('权重与缓存','Weights and buffers'),[tr('读取 token|分配设备张量|逐层提取文档边界|矩阵按需转换精度','Read tokens|Allocate device tensors|Find boundaries per layer|Cast matrices as needed'),tr('读取 token|复用输入缓冲区|预计算文档边界|二维权重常驻 BF16','Read tokens|Reuse input buffers|Precompute boundaries|Keep 2D weights in BF16')],tr('在计算过程中执行张量转换和文档边界解析。','Training casts tensors and finds document boundaries during computation.'),tr('复用输入缓冲区、提前准备文档边界，二维权重使用 BF16 存储。','Reuse input buffers, compute document boundaries in advance and store 2D weights in BF16.'),tr('这组改动同时涉及数据加载、参数存储和旋转位置编码，模型仍是 11 层，参数数量不变。','The changes affect data loading, weight storage and rotary position encoding. The model keeps all 11 layers and the same parameter count.'),'1149-1175 1254-1262','token']
+    ]}
+  };
+  // Interpretations are tied to the platform and comparison, not inferred from a record's name.
+  const explanations={
+    main:{
+      "002": [tr("RoPE 与学习率调度","RoPE and learning rate schedule"),tr("RoPE 让注意力直接利用词元间的相对距离。峰值学习率从 0.0006 提到 0.0018，并延长高学习率阶段。两者可能使每步更新更有效，少跑的步数足以抵消单步变慢。","RoPE lets attention use relative token distances. The peak learning rate rose from 0.0006 to 0.0018 and stayed high longer. Both changes may have made updates more effective. The drop in step count outweighed the higher cost per step.")],
+      "004": [tr("Muon 与 AdamW 分组更新","Separate Muon and AdamW updates"),tr("隐藏矩阵交给 Muon，词表继续用 AdamW。近似正交化能调整各个方向的更新幅度，可能使模型用更少的更新达标。单步耗时变化很小。","Muon updates the hidden matrices while AdamW still handles the vocabulary weights. Approximate orthogonalization can balance updates across directions, potentially reducing the steps to target. Step time barely changed.")],
+      "005": [tr("ReLU²、QK 归一化与零初始化","ReLU², QK normalization and zero initialization"),tr("归一化和投影零初始化可能让训练更稳定，达标步数确实减少。不过 Q、K、V 分开投影并增加两次归一化，额外的算子与访存可能抵消了步数收益。","Normalization and zero-initialized projections may stabilize training. The model reached the target in fewer steps, but separate Q, K and V projections and two extra normalizations may have cost more in kernel launches and memory traffic than those steps saved.")],
+      "006": [tr("分布式 Muon","Distributed Muon"),tr("各进程分摊矩阵正交化，最后合并更新结果。这能减少每张卡上的重复计算，抵消了略多的达标步数。","Workers split the matrix orthogonalization and combine their updates. Avoiding duplicate work on each device offset a small increase in steps to target.")],
+      "007": [tr("训练框架与执行路径调整","Training framework and execution changes"),tr("每步稍快，平均还少跑 40 步。上游在这一版升级了 PyTorch，但 NPU 脚本默认关闭编译。验证间隔和运行波动也可能影响这点差距。","Steps ran slightly faster, and the average run took 40 fewer steps. Upstream upgraded PyTorch, but the NPU script disables compilation by default. Validation frequency and run-to-run variation could also affect this small gap.")],
+      "008": [tr("解绑词嵌入与输出头","Untied embeddings and output head"),tr("输入向量负责表示词义，输出头负责区分候选词。解绑权重并分别设学习率，让两种目标能独立调整。参数增加、单步略慢，达标却少了约 508 步。","Input embeddings represent token meaning, while the output head distinguishes candidate tokens. Separate weights and learning rates let them adapt independently. Despite more parameters and slightly slower steps, the model reached the target about 508 steps earlier.")],
+      "009": [tr("嵌入跳连、V 复用与输出限幅","Embedding skips, V reuse and logit softcapping"),tr("深层能直接读取输入嵌入和首层 V。Muon 动量预热与 logits 限幅也可能稳定训练。额外混合增加每步成本，但模型提前 1,352 步达标。","Deep layers can read the input embeddings and first-layer V directly. Warming up Muon momentum and softcapping logits may also stabilize training. Mixing costs more per step, but the model reached the target 1,352 steps earlier.")],
+      "010": [tr("BF16 激活与注意力实现","BF16 activations and attention changes"),tr("BF16 能减小激活体积，但此处从融合注意力改为显式构造分数矩阵、掩码和 softmax，中间读写可能增加。达标还多了 42 步。","BF16 shrinks activations, but replacing fused attention with explicit score matrices, masks and softmax may increase intermediate memory traffic. Reaching the target also took 42 more steps.")],
+      "017": [tr("长窗注意力、跳连与值嵌入","Long windows, skip connections and value embeddings"),tr("U 形跳连把浅层信息送给深层，值嵌入给注意力补充词元信息。滑窗逐步扩大，后期能看到更远的上下文。每步仍有 524,288 个词元，少跑 1,752 步，抵消了每步变慢。","U-shaped skips pass early features to deeper layers. Value embeddings supply token identity, and growing windows expose more context later in training. At the same 524,288 tokens per step, 1,752 fewer steps offset slower iterations.")],
+      "021": [tr("批量、长短窗与 QKV 投影","Batch size, mixed windows and QKV projection"),tr("NPU 每步从 524,288 增到 786,432 个词元。首次达标早了 115 步，但每步工作量提高 50%。继续训练到 1,770 步时，末次验证损失已降到约 3.179。","The NPU run increased from 524,288 to 786,432 tokens per step. It first met the target 115 steps earlier, but each step processed 50% more tokens. By step 1,770, validation loss had fallen to about 3.179.")],
+      "027": [tr("批量减半与通信重叠","Half-size batches and overlapping communication"),tr("全局每步从 786,432 降到 393,216 个词元。异步梯度分片和权重收集能缩短等待，矩阵批处理也能减少调度。虽然多跑 375 步，总耗时仍明显缩短。","Global tokens per step fell from 786,432 to 393,216. Asynchronous gradient sharding and weight gathering can reduce stalls, while batched matrix operations cut scheduling overhead. Total time fell sharply despite 375 extra steps.")],
+      "030": [tr("移除首层 MLP 与注意力门控","First MLP removed and attention gated"),tr("少执行一次前馈网络，省去升维、激活和降维计算。门控与窗口调度也改变了上下文利用方式。每步更短，达标也少了 45 步。","Skipping one feed-forward pass avoids the up-projection, activation and down-projection. Gating and the window schedule also changed how the model uses context. Steps ran faster, and the model reached the target 45 steps earlier.")],
+      "032": [tr("向量化、BF16 与跳连门控","Vectorization, BF16 and gated skips"),tr("将零散更新整理成批量张量运算，并用 BF16 减少读写。跳连门控和位置编码调整可能改善长窗下的学习效果，步数与单步开销都下降。","Batching small updates into tensor operations and using BF16 can reduce memory traffic. Gated skips and changes to positional encoding may help the model learn over longer windows. Both step count and time per step fell.")],
+      "033": [tr("异步取数与验证扩窗","Async data loading and wider validation windows"),tr("提前加载、索引下一批数据，能让处理器准备数据时设备继续训练。验证时扩大末层窗口也可能降低验证损失，使记录提前 10 步达标。","Loading and indexing the next batch ahead of time lets the device train while the CPU prepares data. A wider final-layer validation window may also lower validation loss. The first qualifying measurement came 10 steps earlier.")],
+      "034": [tr("Smear 相邻词元混合","Smear mixes neighboring tokens"),tr("混入前一个词元的嵌入，能提供局部上下文。达标少了 15 步，但门控和移位操作也要读取、混合向量，每步增加的时间更大。","Mixing in the previous token’s embedding adds local context. Reaching the target took 15 fewer steps, but gating and shifting also require reading and mixing vectors. The added cost per step outweighed the savings.")],
+      "035": [tr("移除首层注意力","First attention layer removed"),tr("省去首层的投影与注意力计算后，后续层仍可利用相邻词元信息。验证时长窗扩大，训练调度也有变化。虽然多跑 35 步，单步节省足以覆盖这部分开销。","Skipping the first layer’s projections and attention still lets later layers use neighboring tokens. Long windows grew during validation, and the training schedule changed. Faster steps more than covered the 35 extra steps.")],
+      "037": [tr("整批输出投影与 BF16 交叉熵","Full-batch output projection and BF16 cross-entropy"),tr("每进程从 6 次分块投影改为一次整批投影。训练交叉熵保留 BF16，减少大词表张量的转换和读写。两版步数相同，还包括通信分组变化。","Each worker now runs one projection over the batch instead of 6 chunks. BF16 training cross-entropy reduces conversions and memory traffic for large vocabulary tensors. Both versions ran the same number of steps. Communication grouping also changed.")],
+      "038": [tr("Polar Express 与损失精度","Polar Express and loss precision"),tr("换用新的矩阵迭代系数后少了 10 步，但训练交叉熵前又把 logits 转回 FP32。大词表张量的额外读写可能是单步变慢的原因之一。","New coefficients for the matrix iterations coincided with 10 fewer steps. The training path also returned to casting logits to FP32 before cross-entropy. More reads and writes of large vocabulary tensors may partly explain the slower steps.")],
+      "039": [tr("小批量与 Adam 隔步更新","Smaller batches and alternate-step Adam"),tr("缩小每步的训练批量，Muon 每步更新，Adam 累积两步再更新，摊薄了后者的开销。单步明显加快，足以抵消多出的 750 步。","Smaller batches reduce the work per step. Muon still updates every step, while Adam accumulates gradients over two steps to spread out its cost. The faster iterations more than offset 750 extra steps.")],
+      "040": [tr("Backout 与超参数调整","Backout and hyperparameter tuning"),tr("输出前可减去一部分早期残差信息，让中间层能保留有助后续计算、却不适合直接预测的特征。学习率冷却与动量同时调整，少跑 90 步是主要收益。","Subtracting part of the early residual stream before the output lets intermediate layers retain features useful for later computation but less useful for prediction. Learning rate cooldown and momentum also changed. Most savings came from 90 fewer steps.")],
+      "041": [tr("NorMuon 与 BF16 交叉熵","NorMuon and BF16 cross-entropy"),tr("NorMuon 按更新的二阶统计调整幅度。训练损失也切回 BF16，可能减少输出端读写。少跑 15 步只解释了一部分，单步下降贡献更大。","NorMuon scales updates using their second moments. Switching the training loss back to BF16 may also reduce memory traffic at the output. The 15 fewer steps explain only part of the gain. Faster steps contributed more.")],
+      "042": [tr("修正 NorMuon 学习率","Corrected NorMuon learning rate"),tr("调整学习率和矩阵更新后，平均更早达标。但交叉熵前重新转为 FP32，大词表写入量增加，可能盖过少跑约 37 步的收益。","After changes to the learning rate and matrix updates, the model reached the target earlier on average. Casting back to FP32 before cross-entropy increased writes to large vocabulary tensors, potentially outweighing the savings from about 37 fewer steps.")],
+      "045": [tr("精简跳连与调整初值","Fewer skips and revised initialization"),tr("集中保留从长窗层到无注意力层的关键跳连，减少跨层保存和混合。调整残差系数初值也可能改善信息传递。这段还跨过权重衰减和通信改动。","Keeping the key skip from a long-window layer to a layer without attention reduces cross-layer storage and mixing. Initial residual coefficients may also help information flow. This interval includes weight decay and communication changes.")],
+      "046": [tr("分阶段调整训练批量","Staged batch sizes"),tr("早期小批量提供更频繁的更新，后期放大批量使梯度更稳定。平均每步略贵，但整体少了 65 步。","Small early batches allow frequent updates. Larger batches later help stabilize gradients. Each step cost slightly more on average, but training took 65 fewer steps.")],
+      "047": [tr("预乘注意力权重与预热修正","Attention weight scaling and warmup fix"),tr("让混合系数先作用于权重，减少大激活张量的逐元素缩放。修正预热、将训练交叉熵切为 BF16 也可能减少开销。两版都跑 2,160 步。","Applying mixing coefficients to weights first reduces elementwise scaling of large activations. Fixing warmup and switching training cross-entropy to BF16 may also lower overhead. Both versions ran 2,160 steps.")],
+      "048": [tr("掩码边界与损失精度调整","Mask boundaries and loss precision"),tr("NPU 实现调整了掩码边界，训练交叉熵前恢复 FP32。两版步数相同，额外的转换和访存可能增加每步用时。上游预乘输出矩阵的改动在 NPU R49 才出现。","The NPU implementation changed mask boundaries and restored FP32 before training cross-entropy. With unchanged step counts, extra casting and memory traffic may explain slower steps. Upstream output weight prescaling only arrived in NPU R49.")],
+      "049": [tr("长窗中的部分 Key 偏移","Partial key shift in long windows"),tr("将部分键向量移到后一个位置，让一次匹配同时利用相邻词元线索。每步略慢，但配合初值和批量调度调整，少跑了 50 步。","Shifting some key dimensions forward one position lets a single match use cues from adjacent tokens. Steps ran slightly slower, but the shift, initialization changes and new batch schedule together cut 50 steps.")],
+      "050": [tr("把谨慎权重衰减扩展到 Adam","Cautious weight decay for Adam"),tr("根据更新方向选择是否衰减权重，减少衰减与梯度更新相互抵消的情况。平均每步近似不变，少了 20 个训练步骤。","Applying decay selectively based on update direction can reduce cancellation between decay and gradient updates. Average step time barely changed, and training took 20 fewer steps.")]
+    },
+    opt:{
+      "002": [tr("词表对齐与原生算子","Vocabulary padding and native operators"),tr("把输出维度从 50,257 补齐到 50,432 并遮蔽补齐行，使矩阵形状更规整。融合注意力和原生归一化、交叉熵也能减少中间读写。","Padding the output from 50,257 to 50,432 rows and masking the extra rows gives the matrix a more regular shape. Fused attention, native normalization and native cross-entropy can also reduce intermediate memory traffic.")],
+      "004": [tr("融合注意力与位置旋转","Fused attention and rotary encoding"),tr("用融合因果注意力、原生 RoPE、归一化和交叉熵代替多段张量计算，减少临时张量与内核启动。","Fused causal attention, native RoPE, normalization and cross-entropy replace sequences of tensor operations, reducing temporary tensors and kernel launches.")],
+      "005": [tr("批量正交化与残差归一化","Batched orthogonalization and residual normalization"),tr("批量执行 Newton–Schulz 并分摊 Muon 更新，减少重复矩阵运算。编译残差与归一化路径还能减少逐层调度。","Batching Newton–Schulz iterations and distributing Muon updates avoids repeated matrix work. Compiling residual and normalization operations can also reduce scheduling overhead in each layer.")],
+      "006": [tr("梯度分桶与融合注意力","Gradient buckets and fused attention"),tr("把梯度分块成桶以便批量通信，减少零散同步。融合注意力和原生交叉熵可以降低大张量读写。","Grouping gradients into buckets lets workers communicate in batches with fewer small synchronizations. Fused attention and native cross-entropy can reduce large tensor reads and writes.")],
+      "007": [tr("融合残差与编译旋转","Fused residuals and compiled RoPE"),tr("残差加法和 RMSNorm 一次完成，编译 Q/K 旋转和 ReLU²，减少重复读写。Muon 批处理也能减少小算子调度。","Combining residual addition with RMSNorm and compiling Q/K rotation and ReLU² reduce repeated memory accesses. Batched Muon updates also cut the cost of scheduling small operations.")],
+      "008": [tr("Adam 分片与批量 Muon","Sharded Adam and batched Muon"),tr("把嵌入和输出头的 Adam 更新分摊给不同进程，避免所有卡重复计算同一份大词表权重。Muon 批处理进一步减少调度。","Workers share the Adam updates for the embeddings and output head so each device avoids duplicating work on large vocabulary weights. Batched Muon updates also reduce scheduling overhead.")],
+      "009": [tr("融合跳连与激活、预取数据","Fused skips and activations with prefetching"),tr("融合跳连混合和 ReLU²，分块处理输出限幅，减小临时张量。预取样本能把数据准备藏在计算期间。","Fusing skip mixing and ReLU² operations and processing logit softcapping in chunks reduce temporary storage. Prefetching samples can overlap data preparation with computation.")],
+      "010": [tr("残差归一化与原生损失","Residual normalization and native loss"),tr("残差相加与归一化共用一次读取，旋转、注意力和交叉熵改用原生实现。编译激活和限幅还可能减少许多小算子调用。","Residual addition and normalization share a read. RoPE, attention and cross-entropy use native implementations. Compiling the activation and softcap operations may also eliminate many small kernel launches.")],
+      "017": [tr("跨层掩码复用与原生算子","Shared masks and native operators"),tr("同一批文档的边界只解析一次，11 个注意力层复用掩码。原生旋转、归一化、交叉熵和梯度桶复用也能减少调度、复制和等待。","The model parses document boundaries once per batch and shares the mask across 11 attention layers. Native RoPE, normalization and cross-entropy plus gradient bucket reuse can reduce scheduling, copying and stalls.")],
+      "027": [tr("原生线性层与编译激活","Native linear layers and compiled activations"),tr("QKV 和前馈投影改为 NPU 原生线性层，编译激活和软限幅。规整的矩阵运算和连续张量操作有机会用更少的内核完成。","QKV and feed-forward projections use native NPU linear layers. Compiling activations and logit softcapping may let fewer kernels handle consecutive tensor operations.")],
+      "032": [tr("BF16 限幅与分片更新","BF16 softcapping and sharded updates"),tr("训练中融合限幅直接输出 BF16，交给原生交叉熵，减少大词表上的转换和读写。编译 Adam 分片更新也能减少调度。","The fused training softcap sends BF16 values directly to native cross-entropy, reducing casts and memory traffic across the large vocabulary. Compiling sharded Adam updates can also trim scheduling overhead.")],
+      "037": [tr("编译输出限幅与激活反传","Compiled logit softcapping and activation backward pass"),tr("编译限幅、ReLU² 反向和 Adam 更新，并采用原生交叉熵，减少前后向中反复创建中间张量和启动小算子的成本。","Compiling the softcap, ReLU² backward pass and Adam updates, together with native cross-entropy, reduces temporary tensors and small kernel launches across both passes.")],
+      "038": [tr("梯度同步与数据预取","Gradient synchronization and data prefetching"),tr("梯度一旦就绪就启动同步，同时预取后续样本。通信、准备数据和反向传播有机会重叠，减少设备空等。","Workers start synchronizing gradients as soon as they are ready and prefetch upcoming samples. Communication and data preparation can overlap with backpropagation, reducing device idle time.")],
+      "039": [tr("提前通信与缓冲区复用","Early communication and buffer reuse"),tr("按梯度就绪次序提前发起通信，复用已有缓冲区，再编译输出限幅。这样能减少临时分配和收尾阶段的同步等待。","Workers start communication as gradients become ready, reuse existing buffers and compile logit softcapping. This can reduce temporary allocations and synchronization delays at the end of a step.")],
+      "040": [tr("融合限幅与交叉熵","Fused softcapping and cross-entropy"),tr("训练时把软限幅和交叉熵合并，减少对整个词表张量的往返读写。编译跳连混合和 ReLU² 反传进一步减少中间计算。","Combining softcapping and cross-entropy during training avoids repeated passes over the entire vocabulary tensor. Compiling skip mixing and the ReLU² backward pass also reduces intermediate work.")],
+      "041": [tr("独立数据流与原生 Adam","Dedicated data stream and native Adam"),tr("用独立 NPU 流预取下一批数据，让数据搬运和当前计算重叠。原生 Adam、交叉熵和编译后的前馈网络也减少调度。","A separate NPU stream prefetches the next batch while the current batch runs. Native Adam and cross-entropy plus a compiled feed-forward network also reduce scheduling overhead.")],
+      "042": [tr("缓存 BF16 权重","Cached BF16 weights"),tr("前向读取已缓存的 BF16 副本，减少每步反复将矩阵转换精度的开销。编译训练损失还有助于减少临时张量。","The forward pass reads cached BF16 copies, avoiding repeated matrix conversions at each step. Compiling the training loss can also reduce temporary tensors.")],
+      "047": [tr("原生投影与定制反向","Native projections and custom backpropagation"),tr("QKV 和前馈投影使用原生线性层，编译输出变换，并定制 ReLU² 反传。可减少投影、激活和损失路径上的调度与访存。","Native linear layers handle QKV and feed-forward projections. Compiled output transforms and a custom ReLU² backward pass can cut scheduling and memory traffic across projections, activations and loss computation.")],
+      "049": [tr("参数打包与整段编译","Parameter packing and full MLP compilation"),tr("打包优化器参数组，编译完整 MLP 及 Q/K 旋转，再融合限幅和交叉熵。设备可以处理更连续的数据，减少重复启动。","Packing optimizer parameter groups, compiling the entire MLP and Q/K rotation, and fusing softcapping with cross-entropy let the device process more contiguous data with fewer kernel launches.")],
+      "050": [tr("融合损失、残差与分片通信","Fused loss and residuals with sharded communication"),tr("联合执行 softcap 和交叉熵、残差加法和归一化，减少大张量写回。预先启动梯度分片通信并复用缓冲区，也能减少等待和分配。","Fusing softcapping with cross-entropy and residual addition with normalization reduces large tensor writes. Starting gradient reduce-scatter early and reusing buffers can also reduce waits and allocations.")]
+    },
+    gpu:{
+      "002": [tr("旋转位置编码与学习率","RoPE and learning rate"),tr("让注意力依靠相对位置匹配上下文，配合更高的学习率与不同的衰减节奏，有机会用更少的更新达到目标损失。","Relative positions help attention match tokens in context. A higher learning rate and a different decay schedule may also reduce the updates needed to reach the target loss.")],
+      "003": [tr("首次引入 Muon","First use of Muon"),tr("对隐藏层矩阵的更新方向做近似正交化，可能提高每步的学习效率，抵消额外矩阵运算。上游榜单仅给出成绩，未附该版日志。","Approximate orthogonalization of hidden matrix updates may improve learning per step enough to offset the extra matrix operations. Upstream lists a time for this version but provides no log.")],
+      "004": [tr("改进 Muon","Muon refinements"),tr("进一步调整矩阵更新和缩放，让不同方向的步幅更均衡。在已引入 Muon 的基础上继续缩短训练。","Refining matrix updates and scaling can balance step sizes across directions. Training time fell further after Muon’s introduction.")],
+      "005": [tr("词表对齐与现代化架构","Vocabulary padding and architecture changes"),tr("补齐词表可使矩阵形状更适合 GPU，ReLU²、QK 归一化和投影零初始化可能稳定较大的学习率。计算效率和收敛速度都有改善空间。","Padding the vocabulary can give matrices GPU-friendly shapes. ReLU², QK normalization and zero-initialized projections may stabilize training at higher learning rates. Both compute efficiency and convergence could improve.")],
+      "006": [tr("分摊 Muon 开销","Distributed Muon updates"),tr("按卡拆分矩阵正交化，再同步结果。每张卡不再重复处理所有矩阵，节省的计算能覆盖通信开销。","GPUs split matrix orthogonalization and then synchronize results. Avoiding duplicate work on every matrix can save more time than communication costs.")],
+      "007": [tr("升级至 PyTorch 2.5","Upgrade to PyTorch 2.5"),tr("框架升级可能改善编译、算子选择和调度。记录没有把收益拆到具体内核，因此只比较整版运行时间。","The upgrade may improve compilation, operator selection or scheduling. The record gives only overall runtime, so individual kernel savings are unknown.")],
+      "008": [tr("解除输入输出权重共享","Untied input and output weights"),tr("输入嵌入和输出分类器可以用不同学习率，减少两个目标对同一权重的拉扯。达到相同损失可能需要更少步骤。","The input embeddings and output classifier can use different learning rates. Letting the two objectives adjust separate weights may reduce the steps needed to reach the same loss.")],
+      "009": [tr("V 复用、嵌入跳连与限幅","V reuse, embedding skips and softcapping"),tr("先压缩训练步数，再通过多项改动恢复精度。逐项日志显示，单独加入这些机制往往会提高每步成本，它们的价值主要在于让短训练也能达标。","The experiment first cut training steps and then added features to recover accuracy. The logs show that these changes often raised step time. Their main benefit was letting the shorter run meet the loss target.")],
+      "010": [tr("BF16 激活","BF16 activations"),tr("半精度激活占用更少的存储和传输带宽，也能减少矩阵运算前的精度转换，因而有机会缩短每一步。","Lower-precision activations use less memory and bandwidth and may need fewer casts before matrix operations, potentially shortening each step.")],
+      "011": [tr("U 形跳连与学习率翻倍","U-shaped skips and doubled learning rate"),tr("浅层表示直接送往配对的深层，减少重复学习低层特征的需要。更高的学习率也可能使模型更早收敛。","Early layers send their features directly to paired later layers, reducing the need to relearn them. The higher learning rate may also speed convergence.")],
+      "012": [tr("64K 上下文与 FlexAttention","64K context and FlexAttention"),tr("在更长的序列中按文档边界限制可见位置，减少人为截断。块稀疏计算能跳过无效区域，使更长的上下文更经济。","Longer sequences reduce artificial truncation while attention respects document boundaries. Block-sparse operations can skip irrelevant regions to keep the cost of longer contexts down.")],
+      "013": [tr("逐步扩大注意力窗口","Progressively wider attention windows"),tr("训练初期用小窗口学习局部规律，减少需要计算的注意力块。后期再扩窗，保留学习长距离依赖的机会。","Small windows let the model learn local patterns early with fewer attention blocks. Wider windows later preserve the opportunity to learn long-range dependencies.")],
+      "014": [tr("值嵌入","Value embeddings"),tr("从词表直接取出与词元关联的值向量，给注意力增加一条保留词元身份的路径，可能减少从隐藏状态重新恢复词义所需的训练。","Retrieving token-specific value vectors from a table gives attention a direct source of token identity. The model may need less training to recover word meaning from hidden states.")],
+      "015": [tr("U 形布局复用值嵌入","U-shaped value embedding reuse"),tr("让浅层和深层共用值嵌入，集中给需要原始词元信息的层提供信号。配套代码优化也可能减少重复查表和数据搬运。","Early and late layers share value embeddings, focusing token information where it helps most. Related code changes may reduce repeated lookups and data movement.")],
+      "016": [tr("拆分值嵌入与块滑窗","Split value embeddings and block sliding windows"),tr("分开组织查表和窗口掩码，让不同窗口只处理需要的注意力块，减少无效计算和掩码构造。","Separating lookups and window masks lets each window process only the attention blocks it needs, reducing wasted computation and mask construction.")],
+      "017": [tr("稀疏值嵌入与精简注意力","Sparse value embeddings and less attention"),tr("只向部分层提供值嵌入并移除一层注意力，减少查表、投影和注意力计算。RoPE 同时调整，可能改善长距离匹配。","Only selected layers receive value embeddings, and one attention layer was removed. This reduces lookups, projections and attention work. Changes to RoPE may also improve long-range matching.")],
+      "018": [tr("软限幅上限降到 15","Logit softcap lowered to 15"),tr("更强的限幅抑制极端预测分数，可能让训练更稳定，缩短达到目标损失所需的训练周期。","A tighter softcap limits extreme prediction scores. That may stabilize training and shorten the time to target loss.")],
+      "019": [tr("FP8 输出头与学习率衰减","FP8 output head and learning rate decay"),tr("大词表投影可受益于 FP8 矩阵运算。调整 logits 偏移、末段保留一成学习率，也可能使最后几步继续有效更新。","FP8 matrix operations can speed up the large vocabulary projection. Shifting logits and retaining 10% of the learning rate at the end may keep late updates effective.")],
+      "020": [tr("合并 QKV、长短窗与批量 Muon","Merged QKV, mixed windows and batched Muon"),tr("一次投影产生 Q、K、V，多数层用短窗减少注意力开销。批量矩阵更新能减少内核启动，注意力缩放和 Adam 参数也有变化。","One projection produces Q, K and V. Most layers use short windows to reduce attention cost. Batching matrix updates can cut kernel launches. Attention scaling and Adam settings also changed.")],
+      "021": [tr("减小训练批量与调整验证上下文","Smaller batches and longer validation context"),tr("每卡训练序列从 64K 减至 48K，减少每步运算。更长的验证序列和 FP8 缩放调整也可能让较短训练满足验证目标。","Per-GPU training sequences shrank from 64K to 48K, reducing work per step. Longer validation sequences and adjusted FP8 scaling may also let a shorter run reach the validation target.")],
+      "022": [tr("加速梯度全归约","Faster gradient all-reduce"),tr("优化梯度归约可以减少卡间通信带来的等待。此处按 R21 在新规则和新框架下的重测时间比较，避免把计时变化误当成退步。","Optimized gradient reduction can reduce communication stalls. This comparison uses the R21 retest under the new timing rules and framework to avoid treating a timing change as a slowdown.")],
+      "023": [tr("计算与梯度通信重叠","Overlap of compute and gradient communication"),tr("在其他计算仍在进行时发送就绪的梯度，让通信的一部分和计算同时发生，缩短必须等待的时间。","Sending gradients as they become ready lets some communication run alongside ongoing computation, reducing the time spent waiting.")],
+      "024": [tr("梯度改为 ReduceScatter","Gradient reduce-scatter"),tr("每张卡只接收自己要更新的梯度分片，减少先把完整归约结果送到所有卡再切分的开销。","Each GPU receives only the gradient shard it needs to update. This avoids sending the entire reduced result to every device before splitting it.")],
+      "025": [tr("升级 PyTorch 开发版","Upgrade to a PyTorch development build"),tr("框架版本变化可能影响生成的内核和分布式执行效率。榜单记录整次升级的效果，没有逐个内核的耗时。","Framework changes may affect generated kernels and distributed execution. The leaderboard reports the overall upgrade, with no per-kernel timings.")],
+      "026": [tr("对齐文档边界与延长冷却","Document alignment and longer cooldown"),tr("让训练片段从完整文档开头开始，减少缺少上文的词元。把学习率冷却期延长到 45%，也可能提高末段学习效果。","Starting training segments at document boundaries reduces the number of tokens missing prior context. Extending the learning rate cooldown to 45% may also improve learning near the end.")],
+      "027": [tr("转置 MLP 矩阵与对称乘法","Transposed MLP matrix and symmetric multiplication"),tr("调整矩阵布局，并让 Triton 内核利用对称性，减少重复计算，降低 Muon 更新的成本。","A new matrix layout and a Triton kernel that exploits symmetry can avoid redundant calculations and reduce Muon update time.")],
+      "028": [tr("稀疏注意力门控","Sparse attention gate"),tr("门控允许模型按上下文抑制无用的注意力输出，尤其适合窗口里看不到文档开头的情形。这里降幅很小，可能受运行波动影响。","The gate can suppress unhelpful attention output based on context, especially when the document start falls outside the window. The gain is small enough that run-to-run variation could matter.")],
+      "029": [tr("FlashAttention-3 与窗口调度","FlashAttention-3 and window scheduling"),tr("新的注意力内核可以更充分利用 H100。限制文档长度并调整窗口也会改变有效注意力区域，减少部分运算。","The new attention kernel can make better use of H100 hardware. Limiting document length and adjusting windows also change the active attention region and can reduce computation.")],
+      "030": [tr("移除第一层 MLP","First MLP removed"),tr("省掉一次升维、非线性和降维。若后续层能补足这部分表达能力，就能降低每步成本而保持目标损失。","Skipping one up-projection, activation and down-projection reduces work per step. If later layers can make up the capacity, the model can still reach the target loss.")],
+      "031": [tr("动态 YaRN","Dynamic YaRN"),tr("随窗口增长调整旋转频率和注意力尺度，减少扩窗时的分布突变，有机会用较少的长窗口训练获得相近的验证效果。","Adjusting rotation frequencies and attention scaling as windows grow can soften distribution shifts. The model may reach similar validation loss with fewer long-window steps.")],
+      "032": [tr("通信、门控和 BF16","Communication, gating and BF16"),tr("向量化分布式操作并让更多权重和缓冲区保留 BF16，减少调度和带宽需求。门控改动也会影响收敛。","Vectorized distributed operations and more BF16 weights and buffers reduce scheduling and bandwidth demands. Gate changes can also affect convergence.")],
+      "033": [tr("异步取数与验证末层扩窗","Async loading and wider final-layer validation"),tr("CPU 在训练期间准备下一片数据，减少 GPU 等待。扩大验证末层窗口还改善了验证损失，允许训练少跑约 10 步。","The CPU prepares the next data shard during training, reducing GPU stalls. A wider window in the final layer during validation also lowered validation loss, allowing about 10 fewer steps.")],
+      "034": [tr("混合前一词元的嵌入","Mixing in the previous token embedding"),tr("低成本加入局部线索，让注意力更容易学习相邻关系。计划少了 15 步，作者估计控制损失差异后收益接近 5 步。","A low-cost local cue makes neighboring token relationships easier to learn. The schedule dropped 15 steps, though the author estimated a gain closer to 5 steps after controlling for loss.")],
+      "035": [tr("移除第一层注意力","First attention layer removed"),tr("第一层 MLP 已被移除，再省掉第一层注意力可以减少重复投影。验证长窗扩大后，虽然训练增加 35 步，总时间仍下降。","With the first MLP already gone, skipping attention there removes more projections. The validation windows also grew. Total time fell despite 35 extra training steps.")],
+      "036": [tr("重组 Muon 通信","Regrouped Muon communication"),tr("将 MLP 和注意力参数的梯度分片归约合并到一次调用，减少通信启动次数和小消息等待。","Combining gradient reduce-scatter for MLP and attention parameters into one call reduces communication launches and small-message delays.")],
+      "037": [tr("训练交叉熵改用 BF16","BF16 training cross-entropy"),tr("对词表维度很大的 logits 避免 FP32 扩展，减少传输和临时存储。交叉熵前后的内存读写有机会减少。","Keeping large vocabulary logits in BF16 avoids expanding them to FP32. This can reduce temporary storage and memory traffic around cross-entropy.")],
+      "038": ["Polar Express",tr("用分轮系数改善矩阵正交化。记录作者报告单步时间基本不变，训练减少 10 步，主要收益来自更短的训练计划。","Iteration-specific coefficients refine matrix orthogonalization. The author reported nearly unchanged step time and 10 fewer steps. Most savings came from the shorter schedule.")],
+      "039": [tr("分组批量与隔步 Adam","Group-specific batches and alternate-step Adam"),tr("每步批量缩小三分之一，Muon 保持每步更新，Adam 累积两步再更新。单步工作量缩小，抵消了更多更新次数。","The batch per step shrank by one third. Muon still updates every step, while Adam accumulates gradients over two steps. Less work per step offset the increase in step count.")],
+      "040": [tr("Backout、超参数与填充","Backout, hyperparameters and padding"),tr("允许模型在输出前减去部分浅层表示，配合冷却和动量调整缩短训练。减少多余的混合系数也能缓解执行停顿。","Subtracting some early-layer features before prediction, together with cooldown and momentum changes, can shorten training. Trimming extra mixing coefficients can also reduce stalls.")],
+      "041": ["NorMuon",tr("用二阶统计量均衡不同方向的更新幅度，可能让每一步更有效。相邻成绩只差不到一秒，不能据此推断稳定优势。","Second-moment statistics can balance update magnitudes across directions and make each step more effective. The two records differ by less than a second, too little to establish a consistent advantage.")],
+      "042": [tr("修正学习率与 Muon 更新","Corrected learning rate and Muon updates"),tr("修正更新幅度并优化执行路径。该版说明同时报告少跑 30 步和每步用时约降 1%，两者均可能贡献收益。","The changes adjust update sizes and streamline execution. The author reported 30 fewer steps and about 1% less time per step. Both may contribute to the gain.")],
+      "043": [tr("谨慎权重衰减","Cautious weight decay"),tr("仅在方向合适时对参数施加衰减，减少与梯度更新的冲突，可能以更少训练步骤达到目标。","Applying decay only when its direction agrees with the update reduces interference with gradients. The model may reach the target in fewer steps.")],
+      "044": [tr("反向钩子触发 Adam 通信","Backward hooks for Adam communication"),tr("一个参数的梯度一旦就绪就开始分片归约，与其余反向计算重叠，减少优化器开始时的等待。","Reduce-scatter starts as soon as a parameter’s gradient is ready. Overlap with the remaining backward pass can reduce waiting at the start of the optimizer step.")],
+      "045": [tr("精简跨层跳连与调整初值","Fewer skip connections and revised initialization"),tr("集中保留关键的长窗到前馈层跳连，减少多路激活混合。调整残差系数初值后，作者还减少了 20 个训练步骤。","Keeping the key skip from a long-window layer to a feed-forward layer reduces activation mixing. After adjusting initial residual coefficients, the author also cut 20 training steps.")],
+      "046": [tr("分阶段调整批量","Staged batch sizes"),tr("小批量有利于早期频繁更新，大批量降低后期梯度噪声。该版本平均每步略贵，少跑 65 步后仍有净收益。","Small batches allow frequent early updates. Larger batches reduce gradient noise later. Each step cost slightly more on average, but 65 fewer steps yielded a net saving.")],
+      "047": [tr("在权重上预乘注意力系数","Prescaled attention weights"),tr("把逐词元缩放移到 QKV 权重上，避免反复扫描长序列。修复编译预热也减少了一次性开销。","Moving per-token scaling to the QKV weights avoids repeated passes over long sequences. A fix to compilation warmup also cut one-time overhead.")],
+      "048": [tr("优化 NorMuon 与预乘输出矩阵","NorMuon refinements and output prescaling"),tr("重排矩阵、融合优化器运算并修正方差归一化，再把输出缩放提前到权重上，减少激活遍历和小算子调用。","Reordering matrices, fusing optimizer operations, correcting variance normalization and moving output scaling onto weights can reduce passes over activations and small kernel launches.")],
+      "049": [tr("对部分 Key 维度做偏移","Shifted key dimensions"),tr("长窗中一部分键携带前一位置的信息，使单次注意力更容易识别相邻关系。作者少跑 50 步，同时调整批量调度和初值。","In long windows, selected key dimensions carry information from the previous position. A single attention lookup can then capture neighboring relationships. The author cut 50 steps and adjusted batch scheduling and initialization.")],
+      "050": [tr("在 Adam 中引入谨慎权重衰减","Cautious weight decay for Adam"),tr("对非标量参数按方向施加衰减，作者减少了 20 步，并将额外计算与跨卡通信重叠，尽量不增加每步开销。","The author applied direction-aware decay to non-scalar parameters, cut 20 steps and overlapped the extra computation with inter-GPU communication to minimize per-step overhead.")]
+    }
+  };
+  const gpuEvidence={
+    '021':tr('作者估算，延长验证序列约省 1 秒，修改 FP8 缩放约省 1 秒。其他变动包括批量缩小和框架升级。','The author estimated that longer validation sequences saved about 1 second and revised FP8 scaling saved another 1 second. The batch size also fell, and the framework changed.'),
+    '033':tr('作者估算，预取下一片数据约省 1.5 秒，启动时只索引首片的一部分约省 0.3 秒，验证扩窗允许少跑 10 步，约省 1 秒。','The author estimated that prefetching the next shard saved about 1.5 seconds and partially indexing the first shard at startup saved about 0.3 seconds. Wider validation windows allowed 10 fewer steps, worth about 1 second.'),
+    '035':tr('扩大验证时的长窗口约降低 0.001 损失，作者估计相当于 10 步、约 1 秒。该版实际总步数增加，两个数字不能相加。','Wider long windows during validation lowered loss by about 0.001. The author estimated this was equivalent to 10 steps, or about 1 second. The actual step count rose, so these estimates cannot be added to the overall gain.'),
+    '036':tr('把小参数的通信安排在前面，作者另测到约 0.2 秒的改善。','In a separate test, the author reported saving about 0.2 seconds by communicating small parameters first.'),
+    '040':tr('作者把混合系数的填充长度从 72 减到 64，报告执行停顿减少，约省 1.8 秒。','The author reduced the padded mixing coefficient count from 72 to 64 and reported fewer stalls, saving about 1.8 seconds.'),
+    '048':tr('同机对照中，优化器与矩阵改写使平均用时从 132.7217 降至 131.4852 秒，省 1.2365 秒。再预乘输出权重后降到 131.2106 秒，又省 0.2746 秒。三组各有 4、13、10 次运行。','On the same machine, optimizer and matrix changes cut mean time from 132.7217 to 131.4852 seconds, saving 1.2365 seconds. Prescaling the output weights then cut it to 131.2106 seconds, saving another 0.2746 seconds. The groups had 4, 13 and 10 runs, respectively.')
+  };
+  // Each entry corresponds to an existing diagram. Cross-platform timings stay explicitly labeled.
+  const chapterEffects={
+    '002':[
+      tr('相对位置能让相同距离的词元共享位置规律，可能改善学习效率。旋转 Q、K 本身也需要计算。','Relative position lets token pairs at the same distance share patterns, which may help learning. Rotating Q and K adds some computation.'),
+      tr('更高的峰值与更长的恒定学习率阶段，让有效更新集中在前期。达标少了约 6,623 步，足以抵消每步变慢。','A higher peak and a longer plateau can make early updates more effective. Reaching the target about 6,623 steps earlier offset the longer step time.')],
+    '004':[
+      tr('词表与隐藏矩阵使用不同的更新规则，能分别适应两类参数的梯度分布。R3 与 R4 的 H100 记录可分开查看。','Separate update rules can better fit the gradient distributions of the vocabulary and hidden matrices. The H100 records cover R3 and R4 separately.'),
+      tr('近似正交化有助于均衡矩阵各方向上的更新。迭代增加计算，但可能使模型更早收敛。','Approximate orthogonalization can balance updates across matrix directions. The iterations cost extra compute but may speed convergence.')],
+    '009':[
+      tr('深层更容易取回词元身份。H100 逐项实验中，同跑 3,200 步，多用 19.087 秒，损失从 3.3065 降至 3.2972。','Deeper layers can retrieve token identity directly. In a 3,200-step H100 ablation, this added 19.087 s and reduced loss from 3.3065 to 3.2972.'),
+      tr('复用浅层内容可以减少深层重新学习。H100 逐项实验中，加入 V 残差和可学习系数分别多用 9.655 秒和 3.107 秒，损失降至 3.3065。','Deeper layers can reuse early features. In H100 ablations, the V residual added 9.655 s and the learned coefficient added 3.107 s. Loss fell to 3.3065.'),
+      tr('降低极端分数对更新的影响。H100 逐项实验中多用 8.945 秒，损失从 3.2844 降到 3.2791，短训练终于达标。','Soft capping limits the effect of extreme scores on updates. The H100 ablation took 8.945 s longer, but loss fell from 3.2844 to 3.2791, meeting the target.')],
+    '010o':[
+      tr('同一份残差和可以直接参与归一化，少一次算子启动，也可能少一次大张量回读。','Normalizing the sum immediately saves one kernel launch and may avoid reading a large tensor again.'),
+      tr('原生旋转和融合注意力减少切片、拼接及分数矩阵的中间读写，尤其有利于长序列。','Native rotation and fused attention cut slicing, concatenation and intermediate score matrix traffic, especially on long sequences.'),
+      tr('大词表上的限幅与交叉熵会扫描大量元素。编译限幅并使用原生损失算子，可能减少临时张量。','Soft capping and cross-entropy scan many values across a large vocabulary. Compiling the cap and using native loss may reduce temporary tensors.')],
+    '017':[
+      tr('浅层信息与梯度能经过更短的路径传递，深层无需反复恢复局部特征。H100 R11 还同时调整了学习率。','Shorter paths carry early features and gradients, so deeper layers can reuse local patterns. H100 R11 also changed the learning rate.'),
+      tr('查表直接提供词元内容，深层可以把更多容量留给上下文。H100 的 R14–R17 分别记录了引入和精简值嵌入的过程。','Table lookups supply token content directly, freeing capacity for context. H100 R14–R17 track how value embeddings were added and simplified.'),
+      tr('早期短窗减小有效可见区域，后期长窗补充上下文。实际节省多少计算取决于内核能否跳过被遮蔽的区域。','Short windows limit early attention. Longer windows later add context. Compute savings depend on whether the kernel skips masked regions.'),
+      tr('直接省去整层投影与注意力运算，降低这部分单步成本。其余路径同时引入长序列，整版平均每步仍更慢。','Skipping a layer’s projections and attention saves work there. Longer sequences elsewhere still made the overall step slower.')],
+    '017o':[
+      tr('原先相同边界会被 11 层反复解析。一次计算后复用，可以减少重复扫描、缓存查询和主机与设备之间的等待。','All 11 layers scanned the same boundaries. Reusing one result cuts scans, cache lookups and potential host–device waits.'),
+      tr('原生实现减少张量切分、拼接和中间存储，并能利用窗口掩码的稀疏模式，降低注意力与输出端的计算成本。','Native operators can reduce slicing, concatenation and storage, and exploit sparse window masks to speed up attention and the output path.'),
+      tr('复用梯度桶能少做梯度复制，静态计算图也可减少每轮重复的图分析和管理工作。','Sharing bucket storage reduces gradient copies. A static graph can reduce repeated analysis and bookkeeping.')],
+    '027':[
+      tr('每步工作量减半后，前向和反向通常都更短。尽管多跑 375 步，单步节省仍有结余。','Halving the work per step typically shortens both forward and backward passes. The savings outweighed the cost of 375 additional steps.'),
+      tr('梯度就绪时即开始分片归约，能把一部分网络传输藏在反向计算中。H100 R22–R24 分别记录了通信改动。','Starting ReduceScatter as gradients become ready overlaps communication with backpropagation. H100 R22–R24 track these changes.'),
+      tr('减少训练片段开头缺失上文的词元，可能提高有效样本比例。查找边界也有成本，不能直接当成节省的时间。','Giving more tokens their original context may improve sample quality. Finding document boundaries also costs time, so direct savings are uncertain.')],
+    '037':[
+      tr('一次大矩阵投影能减少重复调度和多个小分块造成的空闲，尤其适合词表较大的输出层。','One large projection can reduce repeated launches and the idle time between small chunks, especially with a large vocabulary.'),
+      tr('训练时避免将整个词表的输出转为 FP32，能减少类型转换和显存带宽消耗。','Keeping training logits in BF16 avoids a full vocabulary cast to FP32 and reduces memory traffic.')],
+    '050o':[
+      tr('在生成限幅结果的同时计算损失，可避免反复写回和读取词表大小的临时张量，反向也能复用中间信息。','Computing loss during soft capping can save repeated reads and writes of large temporary tensors. Backpropagation can also reuse intermediate values.'),
+      tr('对每个位置只需读取一次残差输入，降低重复访存，并减少串行发起的算子数量。','Reading the residual input once per position reduces memory traffic and the number of sequential kernel launches.'),
+      tr('常驻 BF16 权重减少反复转型，提前准备文档边界并复用缓冲区可以减少分配与等待。','Keeping weights in BF16 avoids repeated casts. Preparing document boundaries in advance and reusing buffers can reduce allocations and stalls.')]
+  };
+  return {changes,explanations,gpuEvidence,chapterEffects};
+}
+let {changes,explanations,gpuEvidence,chapterEffects}=recordText();
 
 // Source arrays contain minutes. All displayed deltas and breakdowns use unrounded seconds.
 const historyData={};
@@ -1673,25 +1815,27 @@ for(const track of ['main','opt','gpu']){
     const from=track==='opt'?key:track==='gpu'&&key==='022'?'021r':previous;
     const to=track==='opt'?key+'o':key;
     const x=data[from],y=data[to],a=x[metric]*60,b=y[metric]*60;
-    const [title,reason]=explanations[track][key];
     previous=key;
-    return {track,key,from,to,title,reason,x,y,a,b,delta:a-b,rate:100*(a-b)/a};
+    return {track,key,from,to,x,y,a,b,delta:a-b,rate:100*(a-b)/a,
+      get title(){return explanations[track][key][0]},
+      get reason(){return explanations[track][key][1]}
+    };
   });
 }
 const narrowHistory=matchMedia('(max-width:960px)');
 const shortTime=t=>Math.abs(t).toFixed(2);
 function duration(value){
   const cs=Math.round(Math.abs(value)*100);
-  return (cs>=6000?Math.floor(cs/6000)+' 分 ':'')+((cs%6000)/100).toFixed(2)+' 秒';
+  return (cs>=6000?Math.floor(cs/6000)+tr(' 分 ','m '):'')+((cs%6000)/100).toFixed(2)+tr(' 秒','s');
 }
-const changeText=v=>Math.abs(v)<.005?'持平':(v>0?'省 ':'多 ')+duration(v);
+const changeText=v=>Math.abs(v)<.005?tr('持平','No change'):(v>0?tr('省 ','−'):tr('多 ','+'))+duration(v);
 const tone=v=>v>0?'hFast':v<0?'hSlow':'muted';
 const pctText=v=>(v>0?'↓ ':v<0?'↑ ':'')+shortTime(v)+'%';
-const logLabel=k=>k==='021r'?'R21 重测':version(k);
-const comparisonLabel=d=>d.track==='opt'?'R'+Number(d.key)+' 原版 → 优化版':logLabel(d.from)+' → '+version(d.to);
+const logLabel=k=>k==='021r'?tr('R21 重测','R21 retest'):version(k);
+const comparisonLabel=d=>d.track==='opt'?'R'+Number(d.key)+tr(' 原版 → 优化版',' Original → Optimized'):logLabel(d.from)+' → '+version(d.to);
 const approximate=d=>d.track==='main'&&d.from==='001'?'≈ ':'';
-const historyName={main:'NPU 主线',opt:'NPU 同号优化',gpu:'H100 短赛道'};
-const historyMetric={main:'首次观测验证损失 ≤ 3.28',opt:'同编号、相同步数的完整训练',gpu:'上游短赛道成绩 · R1–R50'};
+const historyName=()=>({main:tr('NPU 主线','NPU series'),opt:tr('NPU 同号优化','NPU tuning'),gpu:tr('H100 短赛道','H100 short track')});
+const historyMetric=()=>({main:tr('首次观测验证损失 ≤ 3.28','First validation loss ≤ 3.28'),opt:tr('同编号、相同步数的完整训练','Full runs at equal step counts'),gpu:tr('上游短赛道成绩 · R1–R50','Short-track results · R1–R50')});
 const hButton=(track,key,label)=>'<button data-jump="'+track+'" data-key="'+key+'">'+label+icon('right',13)+'</button>';
 let activeHistory=null;
 function currentHistoryRows(track){
@@ -1719,66 +1863,66 @@ function breakdown(d){
   const line=(label,value,part)=>'<div class="hLine"><span>'+label+'</span><code>'+value+'</code><b class="'+tone(part)+'">'+changeText(part)+'</b></div>';
   const bar=v=>'<span class="hAmountBar"><i class="'+tone(v)+'" style="width:'+Math.abs(v)/Math.max(Math.abs(steps),Math.abs(pace))*100+'%"></i></span>';
   const notes=[];
-  if(from==='001')notes.push('R1 用末 19 步的均时估算。两版只统计主进程验证损失。');
-  if(track==='main'&&to==='004')notes.push('R2 只统计主进程，R4 开始跨进程平均。');
-  if([x,y].some(r=>r.checks[1]===2)&&track==='main')notes.push('有版本只在首尾验证，实际达标时间可能更早。');
-  if(track==='opt')notes.push('相同步数下的整组实现差异。优化版仅有 '+y.n+' 份去重样本，无法单独分配各算子的收益。');
-  else notes.push('步时按累计用时 ÷ 步数折算。两项解释总差额，不代表某个算子的独立耗时。');
-  return '<div class="histBreak"><h4>时间差拆解<small>平均值 · '+x.n+' → '+y.n+' 份日志</small></h4>'+
-    line(track==='main'?'达标步数':'总步数',fmtStep(s)+' → '+fmtStep(t),steps)+(s===t?'':bar(steps))+
-    line('折算每步',shortTime(p*1000)+' → '+shortTime(q*1000)+' ms',pace)+bar(pace)+
-    '<p class="hNote">'+notes.join('')+'</p></div>';
+  if(from==='001')notes.push(tr('R1 用末 19 步的均时估算。两版只统计主进程验证损失。','R1 uses an estimate from the last 19 steps. Both records validate only on the main process.'));
+  if(track==='main'&&to==='004')notes.push(tr('R2 只统计主进程，R4 开始跨进程平均。','R2 reports validation for the main process. R4 averages across processes.'));
+  if([x,y].some(r=>r.checks[1]===2)&&track==='main')notes.push(tr('有版本只在首尾验证，实际达标时间可能更早。','At least one run only checked validation at the start and end. It may have met the target earlier.'));
+  if(track==='opt')notes.push(tr('相同步数下的整组实现差异。优化版仅有 ','Both versions ran for the same number of steps. The optimized sample size is ')+y.n+tr(' 份去重样本，无法单独分配各算子的收益。','. The logs do not isolate individual kernel savings.'));
+  else notes.push(tr('步时按累计用时 ÷ 步数折算。两项解释总差额，不代表某个算子的独立耗时。','Time per step is elapsed time divided by steps. These contributions explain the overall difference. Individual kernels were not timed separately.'));
+  return '<div class="histBreak"><h4>'+tr('时间差拆解','Time breakdown')+'<small>'+tr('平均值 · ','Runs · ')+x.n+' → '+y.n+tr(' 份日志','')+'</small></h4>'+
+    line(track==='main'?tr('达标步数','Steps to target'):tr('总步数','Total steps'),fmtStep(s)+' → '+fmtStep(t),steps)+(s===t?'':bar(steps))+
+    line(tr('折算每步','Time / step'),shortTime(p*1000)+' → '+shortTime(q*1000)+' ms',pace)+bar(pace)+
+    '<p class="hNote">'+notes.join(tr('',' '))+'</p></div>';
 }
 function proofTable(){
-  const runs=[['原计划',648.063,'3.2762'],['仅缩短步数',452.918,'3.3274'],['加入 V 残差',462.573,'3.3151'],['可学习 λ',465.680,'3.3065'],['嵌入跳连',484.767,'3.2972'],['动量预热',484.797,'3.2844'],['输出限幅',493.742,'3.2791']];
-  return '<div class="proof"><h4>R9 逐项实验 · H100</h4>第一行跑 4,578 步，此后均跑 3,200 步，每次在上一行基础上改一项。'+
-    '<table><thead><tr><th>改动</th><th>用时 (s)</th><th>差值 (s)</th><th>损失</th></tr></thead><tbody>'+
+  const runs=[[tr('原计划','Original run'),648.063,'3.2762'],[tr('仅缩短步数','Fewer steps'),452.918,'3.3274'],[tr('加入 V 残差','V residual'),462.573,'3.3151'],[tr('可学习 λ','Learned λ'),465.680,'3.3065'],[tr('嵌入跳连','Embedding skip'),484.767,'3.2972'],[tr('动量预热','Momentum warm-up'),484.797,'3.2844'],[tr('输出限幅','Logit cap'),493.742,'3.2791']];
+  return '<div class="proof"><h4>'+tr('R9 逐项实验 · H100','R9 incremental tests · H100')+'</h4>'+tr('第一行跑 4,578 步，此后均跑 3,200 步，每次在上一行基础上改一项。','The first run used 4,578 steps. Each following run used 3,200 steps and changed one thing from the previous row.')+
+    '<table><thead><tr><th>'+tr('改动','Change')+'</th><th>'+tr('用时 (s)','Time (s)')+'</th><th>'+tr('差值 (s)','Δ (s)')+'</th><th>'+tr('损失','Loss')+'</th></tr></thead><tbody>'+
     runs.map(([name,time,loss],i)=>{
       const delta=i?time-runs[i-1][1]:0;
       return '<tr><td>'+name+'</td><td>'+time.toFixed(3)+'</td><td class="'+tone(-delta)+'">'+(i?(delta>0?'+':'')+delta.toFixed(3):'—')+'</td><td class="'+(loss<=3.28?'hFast':'')+'">'+loss+'</td></tr>';
-    }).join('')+'</tbody></table>仅缩短步数时损失超标。后五项共增加 40.824 秒，最终达标，比原计划少用 154.321 秒。上方榜单采用舍入后的分钟数。</div>';
+    }).join('')+'</tbody></table>'+tr('仅缩短步数时损失超标。后五项共增加 40.824 秒，最终达标，比原计划少用 154.321 秒。上方榜单采用舍入后的分钟数。','Cutting steps alone missed the loss target. The next five changes added 40.824 seconds but met the target, saving 154.321 seconds overall. The leaderboard above uses rounded minutes.')+'</div>';
 }
 function historyProof(d){
   if(d.track!=='gpu')return '';
   if(d.key==='009')return proofTable();
   const note=gpuEvidence[d.key];
-  const extra={'021':'本行是旧计时规则的成绩。下一行 R22 改用新规则下的 R21 重测值。','022':'R21 原值 175.98 秒，规则变化后重测为 179.82 秒，框架升级后重测为 180.84 秒。此处采用最后一次重测。','050':'R50 采用 12 份日志的平均末次训练时间，包含所有运行。'}[d.key];
-  return (note?'<div class="proof"><h4>该版 README 中的分项证据</h4>'+note+'<p class="hNote">作者的实验设置和榜单可能不同，分项数据仅用于解释机制。</p></div>':'')+(extra?'<p class="hNote">'+extra+'</p>':'');
+  const extra={'021':tr('本行是旧计时规则的成绩。下一行 R22 改用新规则下的 R21 重测值。','This result uses the original timing rules. R22 compares against a new R21 run under revised rules.'),'022':tr('R21 原值 175.98 秒，规则变化后重测为 179.82 秒，框架升级后重测为 180.84 秒。此处采用最后一次重测。','R21 took 175.98 seconds under the old rules, 179.82 seconds under the new rules and 180.84 seconds after a framework update. R22 uses the last measurement.'),'050':tr('R50 采用 12 份日志的平均末次训练时间，包含所有运行。','R50 uses the mean final training time across all 12 logs.')}[d.key];
+  return (note?'<div class="proof"><h4>'+tr('该版 README 中的分项证据','Evidence from the record README')+'</h4>'+note+'<p class="hNote">'+tr('作者的实验设置和榜单可能不同，分项数据仅用于解释机制。','The author’s test setup may differ from the leaderboard. These measurements help explain the mechanism.')+'</p></div>':'')+(extra?'<p class="hNote">'+extra+'</p>':'');
 }
 function historyLinks(d){
   const {key,from,track,to}=d;
   const model=track==='gpu'?'':to;
   let html='';
-  if(changes[model])html='<div class="histActions"><button data-demo="'+model+'">'+icon('trend',16)+'查看优化过程</button><button data-model="'+model+'">'+icon('cube',16)+'打开 3D 模型</button></div>';
+  if(changes[model])html='<div class="histActions"><button data-demo="'+model+'">'+icon('trend',16)+tr('查看优化过程','View changes')+'</button><button data-model="'+model+'">'+icon('cube',16)+tr('打开 3D 模型','Open 3D model')+'</button></div>';
   const cross=[];
   if(track==='main'&&Number(key)>Number(from)+1){
     for(let n=Number(from)+1;n<=Number(key);n++)cross.push(hButton('gpu',String(n).padStart(3,'0'),'R'+n));
-    html+='<div class="histCross">这段跨过缺少 NPU 日志的版本。查看 H100 逐版成绩<br>'+cross.join('')+'</div>';
+    html+='<div class="histCross">'+tr('这段跨过缺少 NPU 日志的版本。查看 H100 逐版成绩','Some records lack NPU logs. Explore each H100 result below.')+'<br>'+cross.join('')+'</div>';
     cross.length=0;
   }else if(track!=='gpu')cross.push(hButton('gpu',key,'H100 R'+Number(key)));
-  if(track!=='main'&&results[key])cross.push(hButton('main',key,'NPU 主线'));
-  if(track!=='opt'&&results[key+'o'])cross.push(hButton('opt',key,'NPU 同号优化'));
+  if(track!=='main'&&results[key])cross.push(hButton('main',key,tr('NPU 主线','NPU series')));
+  if(track!=='opt'&&results[key+'o'])cross.push(hButton('opt',key,tr('NPU 同号优化','NPU tuning')));
   if(track==='gpu'&&!results[key]) {
     const span=historyData.main.find(row=>row.key>key);
-    if(span)cross.push(hButton('main',span.key,'NPU 整段 '+comparisonLabel(span)));
+    if(span)cross.push(hButton('main',span.key,tr('NPU 整段 ','NPU comparison ')+comparisonLabel(span)));
   }
-  if(cross.length)html+='<div class="histCross">关联记录 '+cross.join('')+'</div>';
+  if(cross.length)html+='<div class="histCross">'+tr('关联记录 ','Related records ')+cross.join('')+'</div>';
   return html;
 }
 function historySources(d){
   const isGPU=d.track==='gpu';
   const path=v=>v.path?'<code>records/track_1_short'+(isGPU?'/':'_npu/')+v.path+(isGPU?'/':'/logs/')+'</code>':'';
-  const stats=isGPU?'R1–R49 来自上游 README 短赛道表，R50 取 12 次训练均值。原榜单的分钟数有舍入。':
-    '完整训练 '+shortTime(d.x.min*60)+' → '+shortTime(d.y.min*60)+' 秒，末次验证损失 '+d.x.loss.toFixed(4)+' → '+d.y.loss.toFixed(4)+'。每次运行的验证点数为 '+[d.x,d.y].map(v=>[...new Set(v.checks)].join('–')).join(' → ')+'。';
-  return '<details class="histFoot"><summary>查看数据来源与计时口径</summary><p class="hNote">'+stats+'</p>'+path(d.x)+path(d.y)+'<button data-method>查看完整计算方法 '+icon('right',14)+'</button></details>';
+  const stats=isGPU?tr('R1–R49 来自上游 README 短赛道表，R50 取 12 次训练均值。原榜单的分钟数有舍入。','R1–R49 use the rounded minutes in the upstream short-track table. R50 is the mean of 12 runs.'):
+    tr('完整训练 ','Full run · ')+shortTime(d.x.min*60)+' → '+shortTime(d.y.min*60)+tr(' 秒，末次验证损失 ',' s. Final validation loss · ')+d.x.loss.toFixed(4)+' → '+d.y.loss.toFixed(4)+tr('。每次运行的验证点数为 ','. Validation points per run · ')+[d.x,d.y].map(v=>[...new Set(v.checks)].join('–')).join(' → ')+tr('。','.');
+  return '<details class="histFoot"><summary>'+tr('查看数据来源与计时口径','Data sources and timing')+'</summary><p class="hNote">'+stats+'</p>'+path(d.x)+path(d.y)+'<button data-method>'+tr('查看完整计算方法 ','How we calculate times ')+icon('right',14)+'</button></details>';
 }
 function detailHTML(d){
   const {delta,rate,a,b,track}=d;
-  const metric=track==='gpu'?'8 × H100':track==='main'?'8 × 910C · 首次达标':'8 × 910C · 全程';
+  const metric=track==='gpu'?'8 × H100':track==='main'?tr('8 × 910C · 首次达标','8 × 910C · Target'):tr('8 × 910C · 全程','8 × 910C · Full run');
   return '<div class="histCompare">'+comparisonLabel(d)+'<small>'+metric+'</small></div>'+
-    '<h3>'+d.title+'</h3><div class="histAmount '+tone(delta)+'"><strong>'+approximate(d)+(delta>0?'节省 ':'增加 ')+duration(delta)+'</strong><span>'+pctText(rate)+'</span></div>'+
+    '<h3>'+d.title+'</h3><div class="histAmount '+tone(delta)+'"><strong>'+approximate(d)+(delta>0?tr('节省 ','Saved '):tr('增加 ','Added '))+duration(delta)+'</strong><span>'+pctText(rate)+'</span></div>'+
     '<div class="timing">'+[a,b].map((t,i)=>'<div><div class="flexrow"><span>'+logLabel(i?d.to:d.from)+'</span><b>'+(i?'':approximate(d))+duration(t)+'</b></div><div class="trackBar"><i style="width:'+t/Math.max(a,b)*100+'%;'+(i&&delta<0?'background:var(--warm)':'')+'"></i></div></div>').join('')+'</div>'+
-    '<div class="histBreak"><h4>为什么可能'+(delta>0?'更快':'更慢')+'</h4><p>'+d.reason+'</p></div>'+
+    '<div class="histBreak"><h4>'+tr('为什么可能','Why it may be ')+(delta>0?tr('更快','faster'):tr('更慢','slower'))+'</h4><p>'+d.reason+'</p></div>'+
     (track==='gpu'?historyProof(d):breakdown(d))+historyLinks(d)+historySources(d);
 }
 function positionDetail(align){
@@ -1805,7 +1949,7 @@ function pickHistory(row,align=true){
   $('historyDetail').innerHTML=detailHTML(row);
   $('historyDetail').scrollTop=0;
   $('record').textContent='R1–R50';
-  document.title='NanoGPT · '+historyName[row.track]+' · '+comparisonLabel(row)+' | 改动历史';
+  document.title='NanoGPT · '+historyName()[row.track]+' · '+comparisonLabel(row)+tr(' | 改动历史',' | Change history');
   const hash='#'+row.key+'-history-'+row.track;
   if(location.hash!==hash)try{history.replaceState(null,'',hash)}catch{}
   positionDetail(align);
@@ -1820,8 +1964,8 @@ function openHistory(track,key,align=true){
   for(const tab of document.querySelectorAll('.tabs button'))tab.setAttribute('aria-pressed',tab.id==='historyTab');
   for(const btn of $('tracks').children)btn.setAttribute('aria-pressed',btn.dataset.track===track);
   const rows=currentHistoryRows(track),faster=rows.filter(d=>d.delta>0).length;
-  $('metricHint').textContent=historyMetric[track];
-  $('summaryCounts').innerHTML='<span class="hFast">'+faster+' 组更快</span>'+(rows.length===faster?'':'　<span class="hSlow">'+(rows.length-faster)+' 组更慢</span>');
+  $('metricHint').textContent=historyMetric()[track];
+  $('summaryCounts').innerHTML='<span class="hFast">'+faster+tr(' 组更快',' faster')+'</span>'+(rows.length===faster?'':'　<span class="hSlow">'+(rows.length-faster)+tr(' 组更慢',' slower')+'</span>');
   const scale=Math.max(...rows.map(r=>Math.abs(r.rate)));
   // Detach the mobile detail before replacing its parent list.
   $('historyPane').append($('historyDetail'));
@@ -1909,13 +2053,13 @@ function diagram(kind,after){
     });
   }else if(kind==='rope'){
     if(!after){
-      node(95,39,126,'词嵌入',blue);node(265,39,126,'绝对位置',violet);
+      node(95,39,126,tr('词嵌入','Token embedding'),blue);node(265,39,126,tr('绝对位置','Absolute position'),violet);
       path('M95 55V91H265V55');arrow(180,91,180,103);
-      node(180,121,44,'+',main);arrow(180,138,180,178);node(180,198,168,'Block 输入',main);
+      node(180,121,44,'+',main);arrow(180,138,180,178);node(180,198,168,tr('Block 输入','Block input'),main);
     }else{
-      node(180,26,126,'词嵌入',blue);
-      path('M180 42V58M66 58H294');seq(3,j=>{let x=66+114*j;arrow(x,58,x,76);node(x,94,76,'QKV'[j],violet);arrow(x,111,x,132);node(x,150,90,j===2?'保持 V':'RoPE',j===2?soft:main);path('M'+x+' 166V185')});
-      path('M66 185H294');arrow(180,185,180,193);node(180,212,145,'注意力',main);
+      node(180,26,126,tr('词嵌入','Token embedding'),blue);
+      path('M180 42V58M66 58H294');seq(3,j=>{let x=66+114*j;arrow(x,58,x,76);node(x,94,76,'QKV'[j],violet);arrow(x,111,x,132);node(x,150,90,j===2?tr('保持 V','Keep V'):'RoPE',j===2?soft:main);path('M'+x+' 166V185')});
+      path('M66 185H294');arrow(180,185,180,193);node(180,212,145,tr('注意力','Attention'),main);
     }
   }else if(kind==='lr'||kind==='logits'){
     let lr=kind==='lr';
@@ -1926,8 +2070,8 @@ function diagram(kind,after){
     });
     path(lr?'M47 40V187H327':'M47 118H327M184 28V203',soft);
     if(lr){
-      label(177,22,after?'峰值 0.0018':'峰值 0.0006',main,16);
-      label(183,215,'训练进度 →  ·  调度示意',soft,13);
+      label(177,22,after?tr('峰值 0.0018','Peak 0.0018'):tr('峰值 0.0006','Peak 0.0006'),main,16);
+      label(183,215,tr('训练进度 →  ·  调度示意','Training progress →  ·  LR schedule'),soft,13);
     }else{
       for(const y of [66,170])path('M47 '+y+'H322',soft,1,true);
       label(26,66,'+30',soft,12);label(26,170,'−30',soft,12);
@@ -1935,9 +2079,9 @@ function diagram(kind,after){
     }
     series(samples,main);
   }else if(kind==='optim'){
-    node(180,30,160,'共享前向网络',blue);
+    node(180,30,160,tr('共享前向网络','Same forward pass'),blue);
     path('M180 46V71M94 71H266');
-    ['词嵌入 / 输出头','隐藏层矩阵'].forEach((s,i)=>{
+    [tr('词嵌入 / 输出头','Embedding / head'),tr('隐藏层矩阵','Hidden matrices')].forEach((s,i)=>{
       const x=94+172*i;arrow(x,71,x,88);node(x,108,148,s,i?violet:blue,36);
       label(x,143,i?'84.93 M':'38.60 M',soft,13);arrow(x,155,x,177);
       node(x,198,146,after&&i?'Muon':'AdamW',after&&i?main:soft,39);
@@ -1967,36 +2111,36 @@ function diagram(kind,after){
         }
       });
     }else if(kind==='reuse'&&!after){
-      seq(5,i=>{node(x(i),70,43,'解析',main,30);arrow(x(i),85,x(i),126)});
+      seq(5,i=>{node(x(i),70,43,tr('解析','Parse'),main,30);arrow(x(i),85,x(i),126)});
     }else if(after||many){
       const v=kind==='v1'||kind==='ve';
-      node(180,48,172,kind==='reuse'?'共享边界与掩码':v?'首层 V₁':'初始嵌入 x₀',main);
+      node(180,48,172,kind==='reuse'?tr('共享边界与掩码','Shared mask & offsets'):v?tr('首层 V₁','Layer 1 values V₁'):tr('初始嵌入 x₀','Input embedding x₀'),main);
       path('M180 64V92M'+x(0)+' 92H'+x(count-1),main);
       seq(count,i=>arrow(x(i),92,x(i),y-26,main));
     }else{
-      node(180,57,162,kind==='v1'?'各层独立投影':'顺序传递',main);
+      node(180,57,162,kind==='v1'?tr('各层独立投影','Per-layer projection'):tr('顺序传递','Sequential flow'),main);
       seq(count,i=>label(x(i),107,(kind==='v1'?'V':'x')+(i+1),main,13));
     }
-    label(180,212,many&&after?'08 仅保留 MLP':'Block 序列'+(many?'':' · 前五层示意'),soft,13);
+    label(180,212,many&&after?tr('08 仅保留 MLP','Block 08 has only an MLP'):tr('Block 序列','Block sequence')+(many?'':tr(' · 前五层示意',' · first five shown')),soft,13);
   }else if(kind==='mask'){
     seq(12,i=>seq(12,j=>{
       const active=i>=j&&(!after||i-j<4);
       box(90+15*j,20+15*i,11.8,11.8,active?main:'#3a4b62',active ? .72:.14,2);
     }));
-    label(180,220,after?'局部因果窗口示意':'完整因果掩码示意',main);
+    label(180,220,after?tr('局部因果窗口示意','Local causal window'):tr('完整因果掩码示意','Full causal mask'),main);
   }else if(kind==='batch'){
     label(180,35,after?'24 × 1,024':'48 × 1,024',main,19);
     seq(48,i=>box(43+(i%12)*23,68+Math.floor(i/12)*26,18,20,i<24||!after?main:'#344455',i<24||!after ? .56:.14,3));
-    label(180,204,'每进程 · 每格 1,024 token',soft,13);
+    label(180,204,tr('每进程 · 每格 1,024 token','1,024 tokens per tile · per process'),soft,13);
   }else if(kind==='docs'){
-    label(180,37,'文档 A             文档 B             文档 C',soft,13);
+    label(180,37,tr('文档 A             文档 B             文档 C','Doc A             Doc B             Doc C'),soft,13);
     seq(18,i=>box(29+17*i,67,13,38,[blue,violet,amber][Math.floor(i/6)],.55,3));
     const x=after?131:80;
     path('M'+x+' 115v17h98v-17',main,2);
     arrow(x,165,x,139,main);
-    label(180,198,after?'对齐文档起点':'批次从文档中间开始',main);
+    label(180,198,after?tr('对齐文档起点','Align with document start'):tr('批次从文档中间开始','Batch starts mid-document'),main);
   }else if(kind==='chunks'){
-    label(180,30,'每进程 24,576 token',soft);
+    label(180,30,tr('每进程 24,576 token','24,576 tokens per process'),soft);
     const count=after?1:6;
     seq(count,i=>{
       const w=276/count,x=42+i*w;
@@ -2005,7 +2149,7 @@ function diagram(kind,after){
       arrow(x+w/2,119,x+w/2,145);
       node(x+w/2,164,w-4,after?'BF16 · CE × 1':'CE',amber);
     });
-    label(180,212,after?'一次整批计算':'每次 4,096 · 共六次',soft);
+    label(180,212,after?tr('一次整批计算','One full-batch operation'):tr('每次 4,096 · 共六次','Six chunks of 4,096'),soft);
   }
   return '<svg aria-hidden="true" viewBox="0 0 360 240" font-family="Segoe UI, Microsoft YaHei, sans-serif">'+shapes+'</svg>';
 }
@@ -2018,25 +2162,25 @@ function renderChange(){
   $('changeId').innerHTML='<span>'+labelBefore+'</span>'+icon('forward',15)+'<b>'+labelAfter+'</b>';
   $('changeTitle').textContent=c.title;
   $('chapters').innerHTML=c.steps.map(([title],i)=>'<button data-step="'+i+'"><i>'+pad(i+1)+'</i>'+title+'</button>').join('');
-  $('gain').innerHTML='<div class="flexrow"><strong>−'+saving(id)+'%</strong><span>加速 '+(a/b).toFixed(2)+'×</span></div><p>'+(fast?'完整训练用时':'首次观测损失 ≤ 3.28 的用时')+' · 节省 '+(a-b).toFixed(2)+' 分钟</p>';
-  $('timing').innerHTML=[a,b].map((t,i)=>'<div><div class="flexrow"><span>'+(i?labelAfter:labelBefore)+'</span><b>'+(!i&&c.from==='001'?'≈ ':'')+t.toFixed(fast?3:2)+' 分钟</b></div><div class="trackBar"><i style="width:'+t/a*100+'%"></i></div></div>').join('');
+  $('gain').innerHTML='<div class="flexrow"><strong>−'+saving(id)+'%</strong><span>'+tr('加速 ','Speedup ')+(a/b).toFixed(2)+'×</span></div><p>'+(fast?tr('完整训练用时','Full training time'):tr('首次观测损失 ≤ 3.28 的用时','Time to first loss ≤ 3.28'))+tr(' · 节省 ',' · saved ')+(a-b).toFixed(2)+tr(' 分钟',' min')+'</p>';
+  $('timing').innerHTML=[a,b].map((t,i)=>'<div><div class="flexrow"><span>'+(i?labelAfter:labelBefore)+'</span><b>'+(!i&&c.from==='001'?'≈ ':'')+t.toFixed(fast?3:2)+tr(' 分钟',' min')+'</b></div><div class="trackBar"><i style="width:'+t/a*100+'%"></i></div></div>').join('');
   const steps=fast?'steps':'hitSteps';
-  const figures=[[fast?'全程步数':'平均达标步数',num(+x[steps].toFixed(2)),num(+y[steps].toFixed(2))],['日志步均 ms',x.ms.toFixed(2),y.ms.toFixed(2)],['末次验证损失',x.loss.toFixed(4),y.loss.toFixed(4)],['日志样本',x.n,y.n]];
+  const figures=[[fast?tr('全程步数','Total steps'):tr('平均达标步数','Steps to target'),num(+x[steps].toFixed(2)),num(+y[steps].toFixed(2))],[tr('日志步均 ms','Log avg. (ms)'),x.ms.toFixed(2),y.ms.toFixed(2)],[tr('末次验证损失','Final val. loss'),x.loss.toFixed(4),y.loss.toFixed(4)],[tr('日志样本','Runs'),x.n,y.n]];
   $('figures').innerHTML=figures.map(([k,u,v])=>'<div class="dim"><span>'+k+'</span><code>'+u+' → '+v+'</code></div>').join('');
-  $('evidence').textContent='8 × Ascend 910C 上游记录。'+c.note+' NPU 日志没有逐项计时，以上时间为整组差额。';
-  $('seeModel').innerHTML='在 '+labelAfter+' 的 3D 模型中定位'+icon('forward',16);
+  $('evidence').textContent=tr('8 × Ascend 910C 上游记录。','Upstream runs on 8 × Ascend 910C. ')+c.note+tr(' NPU 日志没有逐项计时，以上时间为整组差额。',' NPU logs time these changes together. The savings apply to the full set.');
+  $('seeModel').innerHTML=tr('在 ','Locate in the ')+labelAfter+tr(' 的 3D 模型中定位',' 3D model')+icon('forward',16);
   showChapter(chapter);
 }
 function stepEvidence(){
-  if(fast)return hButton('opt',id.slice(0,3),'本项无独立计时，查看同号优化整组数据');
-  if(id==='009')return hButton('gpu','009','查看 H100 的 7 次逐项实验和验证损失');
+  if(fast)return hButton('opt',id.slice(0,3),tr('本项无独立计时，查看同号优化整组数据','No isolated timing. Compare both implementations'));
+  if(id==='009')return hButton('gpu','009',tr('查看 H100 的 7 次逐项实验和验证损失','See all 7 H100 trials and their validation losses'));
   const links={
     '002':[[2],[2]],'004':[[3,4],[3,4]],
     '017':[[11],[14,15,16,17],[12,13],[17]],
     '027':[[21],[22,23,24],[26]],'037':[[37],[37]]
   }[id][chapter];
-  if(id==='027'&&chapter===0)return hButton('main',id,'查看 NPU 批量变化与步时拆解');
-  return '<span>相关 H100 整版节省时间（含同期改动）</span>'+links.map(n=>{
+  if(id==='027'&&chapter===0)return hButton('main',id,tr('查看 NPU 批量变化与步时拆解','Explore NPU batch size and time per step'));
+  return '<span>'+tr('相关 H100 整版节省时间（含同期改动）','H100 time saved across all changes in each record')+'</span>'+links.map(n=>{
     const row=historyData.gpu.find(r=>Number(r.key)===n);
     return hButton('gpu',row.key,'R'+n+' · '+duration(row.delta));
   }).join('');
@@ -2047,13 +2191,13 @@ function showChapter(i){
   const [title,kind,before,after,why,ref]=steps[chapter];
   [...$('chapters').children].forEach((el,k)=>el.setAttribute('aria-pressed',k===chapter));
   $('pair').innerHTML=[before,after].map((caption,j)=>
-    '<article class="'+(j?'after':'before')+'"><h3><b>'+version(j?id:changes[id].from)+'</b> '+(j?'改动后':'改动前')+'</h3><div class="art">'+diagram(kind,!!j)+'</div><p>'+caption+'</p></article>'
+    '<article class="'+(j?'after':'before')+'"><h3><b>'+version(j?id:changes[id].from)+'</b> '+(j?tr('改动后','After'):tr('改动前','Before'))+'</h3><div class="art">'+diagram(kind,!!j)+'</div><p>'+caption+'</p></article>'
   ).join('<div class="divider">'+icon('forward',20)+'</div>');
   $('chapterTitle').textContent=pad(chapter+1)+'  '+title;
   $('reason').textContent=why;
-  $('stepInsight').innerHTML='<strong>可能影响</strong>'+chapterEffects[id][chapter];
+  $('stepInsight').innerHTML='<strong>'+tr('可能影响','Likely effect')+'</strong>'+chapterEffects[id][chapter];
   $('stepEvidence').innerHTML=stepEvidence();
-  $('where').innerHTML=icon('code',16)+' 源码 L'+ref.split(' ')[0].replace('-','–');
+  $('where').innerHTML=icon('code',16)+tr(' 源码 L',' Source L')+ref.split(' ')[0].replace('-','–');
   if(!reduced){
     $('pair').animate([{opacity:.55,transform:'translateY(5px)'},{opacity:1,transform:'translateY(0)'}],{duration:230});
     const paths=[...$('pair').querySelectorAll('.after path')];
@@ -2065,18 +2209,21 @@ function showChapter(i){
   }
   remember();
 }
+function renderWalkLabel(){
+  $('walk').innerHTML=autoTimer?icon('pause',16)+tr('暂停演示','Pause'):icon('play',16)+tr('逐项演示','Play steps');
+  $('walk').setAttribute('aria-pressed',!!autoTimer);
+}
 function stopWalk(){
-  clearInterval(autoTimer);autoTimer=0;
-  $('walk').innerHTML=icon('play',16)+'逐项演示';$('walk').setAttribute('aria-pressed',false);
+  clearInterval(autoTimer);autoTimer=0;renderWalkLabel();
 }
 $('walk').onclick=()=>{
   if(autoTimer){stopWalk();return}
   if(chapter===changes[id].steps.length-1)showChapter(0);
-  $('walk').innerHTML=icon('pause',16)+'暂停演示';$('walk').setAttribute('aria-pressed',true);
   autoTimer=setInterval(()=>{
     showChapter(chapter+1);
     if(chapter===changes[id].steps.length-1)stopWalk();
   },5600);
+  renderWalkLabel();
 };
 $('chapters').onclick=e=>{
   const btn=e.target.closest('button');
@@ -2129,13 +2276,8 @@ function switchView(mode,key=id,index=undefined,part=undefined){
   $('overview').setAttribute('aria-pressed',!stage&&!inside);
   $('inside').setAttribute('aria-pressed',inside);
   $('evolve').setAttribute('aria-pressed',stage);
-  $('record').textContent='Record '+id.slice(0,3)+(fast?' · 优化版':'');
-  document.title='NanoGPT · '+version(id)+' | '+(stage?'优化过程':inside?'Block 内部':'3D 网络结构');
-  for(const btn of $('versions').children){
-    if(btn.dataset.record===id)btn.setAttribute('aria-current','page');
-    else btn.removeAttribute('aria-current');
-  }
-  $('mobileVersions').value=id;
+  renderRecordTitle();
+  markActiveVersion();
   buildInner();
   if(inside){
     const slot=index??(noAttention(block)?6:2);
@@ -2177,8 +2319,26 @@ function openHash(){
     if(overview[+step])pick(+step);
   }
 }
-$('versions').innerHTML=records.map(([key,name])=>'<button data-record="'+key+'" class="'+(key.endsWith('o')?'fast':'')+'"><b>R'+pad(parseInt(key))+'</b>'+(key.endsWith('o')?icon('bolt',13):'')+name+'</button>').join('');
-$('mobileVersions').innerHTML=records.map(([key,name])=>'<option value="'+key+'">R'+pad(parseInt(key))+' · '+name+'</option>').join('');
+function renderVersions(){
+  const shortEN={'001':'Baseline','009':'Shortcuts','017':'Long window','027':'Parallelism'};
+  const nameFor=(key,cn)=>tr(cn,key.endsWith('o')?'Optimized':shortEN[key]||cn);
+  $('versions').innerHTML=records.map(([key,name])=>'<button data-record="'+key+'" class="'+(key.endsWith('o')?'fast':'')+'"><b>R'+pad(parseInt(key))+'</b>'+(key.endsWith('o')?icon('bolt',13):'')+nameFor(key,name)+'</button>').join('');
+  $('mobileVersions').innerHTML=records.map(([key,name])=>'<option value="'+key+'">R'+pad(parseInt(key))+' · '+nameFor(key,name)+'</option>').join('');
+  markActiveVersion();
+}
+function markActiveVersion(){
+  for(const btn of $('versions').children){
+    if(btn.dataset.record===id)btn.setAttribute('aria-current','page');
+    else btn.removeAttribute('aria-current');
+  }
+  $('mobileVersions').value=id;
+  $('mobileVersions').parentElement.dataset.recordLabel='R'+pad(parseInt(id,10))+(id.endsWith('o')?' ⚡':'');
+}
+renderVersions();
+function renderRecordTitle(){
+  $('record').textContent='Record '+id.slice(0,3)+(fast?tr(' · 优化版',' · Optimized'):'');
+  document.title='NanoGPT · '+version(id)+' | '+(stage?tr('优化过程','Changes'):inside?tr('Block 内部','Inside the block'):tr('3D 网络结构','3D network'));
+}
 $('versions').onclick=e=>{const btn=e.target.closest('[data-record]');if(btn)goRecord(btn.dataset.record)};
 $('mobileVersions').onchange=e=>goRecord(e.target.value);
 $('evolve').onclick=()=>{if(activeHistory)returnToModel('change');else if(!stage)switchView('change')};
@@ -2190,12 +2350,12 @@ $('steps').onclick=e=>{const el=e.target.closest('[data-select]');if(el)pick(+el
 $('prev').onclick=()=>step(-1);
 $('next').onclick=()=>step(1);
 function playbackLabel(){
-  const label=playing?'暂停演示':paused?'继续演示':'播放前向演示';
+  const label=playing?tr('暂停演示','Pause'):paused?tr('继续演示','Resume'):tr('播放前向演示','Play forward pass');
   $('play').innerHTML=icon(playing?'pause':'play',18);
-  $('play').title=label+' (空格)';
+  $('play').title=label+tr(' (空格)',' (Space)');
   $('play').setAttribute('aria-label',label);
   $('play').setAttribute('aria-pressed',playing);
-  $('playLabel').textContent=playing?'暂停演示':paused?'继续演示':'前向演示';
+  $('playLabel').textContent=playing?tr('暂停演示','Pause'):paused?tr('继续演示','Resume'):tr('前向演示','Forward pass');
 }
 function stopPlay(keepPlace=true){
   clearTimeout(playTimer);paused=keepPlace&&(playing||paused);playing=false;
@@ -2313,6 +2473,46 @@ window.addEventListener('keydown',e=>{
     escape:()=>{if($('app').classList.contains('focus'))$('focus').click();else if(inside)setMode(false);else resetView()}};
   if(Object.hasOwn(actions,key)){e.preventDefault();actions[key]()}
 });
+function changeLanguage(next){
+  if(next!=='cn'&&next!=='en')return;
+  try{localStorage.setItem(langPreference,next)}catch{}
+  const link=new URL(location.href);
+  link.searchParams.set('lang',next);
+  try{history.replaceState(history.state,'',link)}catch{}
+  if(next===language)return;
+  const scrollIds=['historyRows','historyDetail','process','detail'];
+  const positions=scrollIds.map(key=>$(key).scrollTop),pageY=window.scrollY;
+  const selectedRow=$('historyRows').querySelector('[aria-current]');
+  const rowY=activeHistory&&narrowHistory.matches?selectedRow?.getBoundingClientRect().top:null;
+  const collapsed=$('historyDetail').hidden,expanded=$('historyDetail').querySelector('details')?.open;
+  language=next;
+  renderLanguage();
+  ({changes,explanations,gpuEvidence,chapterEffects}=recordText());
+  renderVersions();
+  buildNetwork();buildInner();
+  playbackLabel();
+  renderWalkLabel();
+  if(activeHistory){
+    openHistory(activeHistory.track,activeHistory.key,false);
+    if(expanded)$('historyDetail').querySelector('details').open=true;
+    if(collapsed&&narrowHistory.matches){
+      $('historyDetail').hidden=true;
+      $('historyRows').querySelector('[aria-current]').setAttribute('aria-expanded',false);
+    }
+  }else{
+    renderRecordTitle();
+    if(stage)renderChange();
+    else{stats();stepButtons();detail();dirty=true}
+  }
+  if($('sourceBox').open)$('sourceTitle').textContent=version(id)+' · '+sources[id].path.split('/').pop();
+  scrollIds.forEach((key,i)=>$(key).scrollTop=positions[i]);
+  const anchorY=rowY==null?null:$('historyRows').querySelector('[aria-current]').getBoundingClientRect().top;
+  const targetY=rowY==null||pageY===0?pageY:window.scrollY+anchorY-rowY;
+  window.scrollTo({top:targetY,behavior:'instant'});
+}
+for(const button of document.querySelectorAll('[data-lang]')){
+  button.addEventListener('click',()=>changeLanguage(button.dataset.lang));
+}
 openHash();
 new ResizeObserver(sizeCanvas).observe(canvas);
 sizeCanvas();requestAnimationFrame(frame);
