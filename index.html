@@ -640,15 +640,18 @@ html[lang=en] #routeKey span{white-space:nowrap}
 .lessonTable strong,.lessonTable tr:has(strong){color:var(--mint)}
 .lessonTable tr:has(strong){background:#112c32}
 .lessonGuide{display:grid;gap:7px}
-#stepEvidence .lessonGuide{width:100%;grid-template-columns:repeat(3,minmax(0,1fr));margin-bottom:5px}
+#app.lab .compare:has(.labUpdates) #pair{order:1}
+.labUpdates{width:100%;gap:0;border-top:1px solid #283c51}
 .lessonGuide button,#stepEvidence .lessonGuide button{justify-content:flex-start;gap:8px;text-align:left;line-height:1.45;padding:8px 10px;font-size:13px;color:#bcd0e7;background:#122032;border:1px solid #283c51;border-radius:7px}
 .lessonGuide b{color:var(--mint);font-family:var(--mono)}
 .lessonGuide button svg{margin-left:auto;flex-shrink:0}
 .lessonGuide button:hover,#stepEvidence .lessonGuide button:hover{border-color:#386664;color:var(--mint)}
 .labHistory .lessonGuide{margin:10px 0}
+.lessonGuide.labUpdates button,#stepEvidence .labUpdates button{display:grid;grid-template-columns:52px 1fr auto;gap:8px;padding:9px 5px;border:0;border-bottom:1px solid #283c51;border-radius:0;background:transparent;line-height:1.6}
+.lessonGuide.labUpdates button:hover,#stepEvidence .labUpdates button:hover{background:#122032}
+.labUpdates .trial b{color:var(--warm,#ffb375)}
 @media(max-width:1140px){
   .lessonPanel p{font-size:13px}.lessonOptions button{padding:6px 9px}
-  #stepEvidence .lessonGuide{grid-template-columns:1fr}
 }
 @media(max-width:740px){
   .demoColumns,.lessonSources{grid-template-columns:minmax(0,1fr)}
@@ -1790,12 +1793,12 @@ const results={
 function labSteps(){
   const t=tr;
   return [
-    [t('三种子验收','Validation'),'labSummary',
+    [t('版本更新','Version updates'),'labSummary',
       t('同样训练 2,090 步。P1 省下 281.38 秒，P2 又省下 192.90 秒。','Over 2,090 steps P1 saves 281.38 s. P2 saves another 192.90 s.'),
       t('P1 的峰值分配降低 3.76%。分块计算损失后，P2 相对原版降低 38.01%。','P1 cuts the peak by 3.76%. Tiling the loss in P2 brings the total reduction to 38.01%.'),
-      t('WorkSpaceNPU 从 R50 原版出发，保持 11 层、6 个头和 268,665,612 个参数。P0 测基线，P1 优化层内算子，P2 再改损失。P3 用种子 42、43、44 分别复测三版。','WorkSpaceNPU starts from the original R50 with 11 blocks, 6 heads and 268,665,612 parameters. P0 profiles the baseline. P1 changes block operations and P2 adds a tiled loss. P3 tests all three builds with seeds 42, 43 and 44.'),
+      t('P0 用本地四卡测量 R50 原版，R50 Opt 仅作实现参考。原版、P1、P2 均为 11 层、6 个头，参数量保持 268,665,612。','P0 benchmarks the original R50 on four local NPUs. R50 Opt serves as an implementation reference. R50, P1 and P2 share 11 blocks, 6 heads and 268,665,612 parameters.'),
       '971-978 519-525 624-626','block',
-      t('P2 三次均满足训练省时 ≥20%、峰值分配下降 ≥15%、末次验证损失增量 ≤0.005。3D 视图采用 P2。','P2 passed all three runs with ≥20% less training time, ≥15% less peak allocation and a final validation loss increase ≤0.005. The 3D model uses P2.'),'model','P3'],
+      t('P2 在种子 42、43、44 上均通过验收，保留为默认版。吞吐达原版的 1.75 倍，纯训练省时 42.84%，峰值分配显存下降 38.01%，末次验证损失平均增加 0.000334。含验证用时从 21 分 35 秒降至 12 分 46 秒。','P2 passed on seeds 42, 43 and 44 and remains the default. Compared with R50, throughput reached 1.75×, training time fell 42.84% and peak allocation fell 38.01%. Final validation loss rose by 0.000334 on average. Including validation, time dropped from 21m 35s to 12m 46s.'),'model','R51'],
     [t('文档边界','Boundaries'),
       'docs51',
       t('每个注意力层都要准备文档的结束位置和最长长度。','Each attention layer used to extract document ends and the longest length.'),
@@ -2957,6 +2960,29 @@ function updateLesson(e){
 $('lessonTools').onclick=updateLesson;
 $('pair').onclick=updateLesson;
 
+function labUpdates(){
+  const [base,p1,p2]=labMeans;
+  const [control,trial]=jointRuns;
+  const p1Time=(base.ms-p1.ms).toFixed(2),p2Time=(p1.ms-p2.ms).toFixed(2),memory=(p1.gib-p2.gib).toFixed(2);
+  const saved=((1-trial.s/control.s)*100).toFixed(2),loss=(trial.loss-control.loss).toFixed(6),peak=((trial.gib-control.gib)*1024).toFixed(2);
+  const rows=[
+    [1,'P1',tr(
+      `每批复用文档边界，改用原生 RMSNorm 和 RoPE，缓存 YaRN 表，融合残差加法与归一化，编译 ReLU²。六项合计比原版每步省 ${p1Time} ms。`,
+      `Reuse document boundaries, native RMSNorm and RoPE, cached YaRN tables, fused AddRMSNorm and compiled ReLU². Together these save ${p1Time} ms per step vs. R50.`)],
+    [7,'P2',tr(
+      `用 Ascend C 重写分块交叉熵。7 块共享分母，利用上界 30 跳过逐行求最大值，反向重算概率。比 P1 每步省 ${p2Time} ms，峰值分配少 ${memory} GiB。`,
+      `Custom Ascend C cross-entropy shares one denominator across seven vocabulary tiles. Subtracting 30 skips the row maximum. Recomputing probabilities in backward helps save ${memory} GiB at peak. Each step takes ${p2Time} ms less than P1.`)],
+    [8,'P4',tr('一次读回 7 个部分和，反向直接写出 logits 梯度。单项短测中提速最多，步时缩短 4.29%–4.46%。','Read seven partial sums together and write logits gradients directly. This gave the largest individual step time reduction in short tests, 4.29–4.46%.')],
+    [9,'P5',tr('将注意力门控的 sigmoid 和按头广播乘法一起编译，减少小算子调度。','Compile sigmoid and per-head scaling together to reduce kernel launches in the attention gate.')],
+    [10,'P6 v2',tr('只编译残差混合的两路系数梯度求和，前向和输入梯度仍用原生算子。','Compile only the two residual mixing coefficient reductions. Forward and input gradients stay native.')],
+    [11,'P456',tr(
+      `联合全训（种子 42）比同场 P2 省时 ${saved}%，末次验证损失变化 ${loss}。峰值分配增加 ${peak} MiB，未通过验收。下一步测试 P4 + P6 v2 组合。`,
+      `The combined run (seed 42) saved ${saved}% training time vs. its matched P2 control. Final validation loss changed by ${loss}. Peak allocation rose ${peak} MiB, failing the memory target. Next test P4 + P6 v2 together.`)]
+  ];
+  return '<div class="lessonGuide labUpdates">'+rows.map(([part,label,summary])=>
+    '<button data-lab-step="'+part+'"'+(part>=8?' class="trial"':'')+'><b>'+label+'</b><span>'+summary+'</span>'+icon('right',15)+'</button>'
+  ).join('')+'</div>';
+}
 function lessonGuide(parts){
   const titles=[
     '',tr('每批只解析一次文档边界','Parse boundaries once per batch'),
@@ -2964,14 +2990,11 @@ function lessonGuide(parts){
     tr('用原生算子旋转 Q 和 K','Rotate Q and K natively'),
     tr('为原生旋转准备全宽表','Prepare full-width rotary tables'),
     tr('一次返回残差与归一化结果','Return the residual and its norm together'),
-    tr('一起编译 ReLU 和平方','Compile ReLU and squaring together'),
-    tr('分块求损失，反向重算概率','Tile the loss and recompute probabilities'),
-    tr('集中读取部分和，融合反向计算','Group reads and fuse the backward pass')
+    tr('一起编译 ReLU 和平方','Compile ReLU and squaring together')
   ];
   return '<div class="lessonGuide">'+parts.map(i=>{
     const tag=changes['051'].steps[i][9];
-    return '<button data-lab-step="'+i+'"><b>'+(i===1&&parts.length===3?'P1':tag)+'</b><span>'+
-      (i===1&&parts.length===3?tr('六项层内优化','Six block changes'):titles[i])+'</span>'+icon('right',15)+'</button>';
+    return '<button data-lab-step="'+i+'"><b>'+tag+'</b><span>'+titles[i]+'</span>'+icon('right',15)+'</button>';
   }).join('')+'</div>';
 }
 
@@ -3002,9 +3025,9 @@ function showLabStep(){
   ).join('<div class="divider">'+icon('forward',20)+'</div>');
   $('chapterTitle').textContent=(p1?'P1 · ':'')+tag+' · '+title;
   $('reason').textContent=reason;
-  $('stepInsight').innerHTML='<strong>'+(p1?tr('P1 测量说明','P1 measurements'):tr('实验结论','Result'))+'</strong>'+effect;
+  $('stepInsight').innerHTML='<strong>'+(chapter===0?tr('P3 · 三种子验收','P3 · Three-seed validation'):p1?tr('P1 测量说明','P1 measurements'):tr('实验结论','Result'))+'</strong>'+effect;
   $('stepEvidence').innerHTML=hButton('lab',d.key,p1?tr('仅整组有对照，查看 P1 全训结果','Group timing only. View P1 runs'):d.test?tr('比较 S / M / L 三档短测','Compare S / M / L tests'):tr('查看配对结果与验收条件','Review paired runs and criteria'));
-  if(chapter===0)$('stepEvidence').insertAdjacentHTML('afterbegin',lessonGuide([1,7,8]));
+  if(chapter===0)$('stepEvidence').insertAdjacentHTML('afterbegin',labUpdates());
   $('where').innerHTML=icon('code',16)+' '+labCode[file].path.split('/').pop()+' L'+ref.split(' ')[0].replace('-','–');
   const [heading,sample,summary,bars,figures]=labMetrics(d);
   $('gainHeading').innerHTML=icon('trend')+heading;
@@ -3056,8 +3079,8 @@ function labDetails(d){
     '<div class="histAmount hFast"><strong>'+title+'</strong><span>↓ '+d.rate.toFixed(short?3:2)+'%</span></div>'+
     '<div class="timing">'+bars+'</div><p class="hNote">'+labNote(d)+'</p>'+
     '<div class="histActions"><button data-lab-step="'+d.part+'">'+tr('逐项看改动','Walkthrough')+icon('right',15)+'</button><button data-model="051">'+tr('P2 三维模型','P2 in 3D')+'</button></div>'+
-    '<div class="histBreak"><h4>'+tr('改了什么','What changed')+'</h4><p>'+about+'</p><p class="hNote">'+(group?tr('L 档短测从 790.27 降至 584.55 ms/步，降幅 26.03%。','In the L test, steps fell from 790.27 to 584.55 ms, down 26.03%.'):step[7])+'</p></div>'+
-    (group?lessonGuide([1,2,3,4,5,6]):d.key==='051'?lessonGuide([1,7,8]):'')+
+    '<div class="histBreak"><h4>'+(d.key==='051'?tr('版本更新','Version updates'):tr('改了什么','What changed'))+'</h4><p>'+about+'</p><p class="hNote">'+(group?tr('L 档短测从 790.27 降至 584.55 ms/步，降幅 26.03%。','In the L test, steps fell from 790.27 to 584.55 ms, down 26.03%.'):step[7])+'</p></div>'+
+    (group?lessonGuide([1,2,3,4,5,6]):d.key==='051'?labUpdates():'')+
     '<div class="dims">'+labFigures(figures)+'</div><p>'+proof+'</p>'+trials+
     '<details class="histFoot"><summary>'+tr('实验来源与计时口径','Source and timing method')+'</summary><code>WorkSpaceNPU / Report / '+source+'</code>'+extra+
     '<p class="hNote">'+tr('4 张物理卡、8 个进程。全训计时排除预热与验证，取各进程分配显存峰值中的最大值。短测降幅和全训结果分开解读。','Four devices and eight processes. Full training excludes warmup and validation. Peak allocation uses the maximum across processes. Short tests and full runs are separate comparisons.')+'</p><button data-method>'+tr('所有对照组说明','All comparison methods')+'</button></details>';
