@@ -1,0 +1,1777 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>NanoGPT · 结构演进 | 3D 网络与优化过程</title>
+<style>
+:root {
+  --page:#090d15; --panel:#10151f; --line:#252d3b; --fg:#f0f4fc; --muted:#99a6ba;
+  --mint:#58edcf; --mono:Consolas,"SFMono-Regular","Liberation Mono",monospace;
+  --sans:"Segoe UI Variable","Segoe UI","PingFang SC","Microsoft YaHei UI","Microsoft YaHei",sans-serif;
+  --side:clamp(322px,25vw,392px); --pad:clamp(20px,2.2vw,44px);
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--page);color:var(--fg);font:14px var(--sans)}
+button,input{font:inherit;color:inherit}
+button{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:0;cursor:pointer;border:none;background:none;transition:background .15s,color .15s,border-color .15s}
+button:focus-visible,canvas:focus-visible{outline:2px solid var(--mint);outline-offset:2px}
+button:disabled{opacity:.34;cursor:default}
+[hidden]{display:none!important}
+svg{flex-shrink:0;vertical-align:middle}
+h1,h2,h3,p{margin:0}
+.mono,code{font-family:var(--mono)}
+.muted{color:var(--muted)}
+#app{display:grid;height:100vh;height:100dvh;grid-template-columns:minmax(0,1fr) var(--side);grid-template-rows:68px minmax(0,1fr);min-height:540px}
+header{display:flex;grid-column:1/-1;align-items:center;justify-content:space-between;padding:0 26px;border-bottom:1px solid var(--line);background:#0e131d;gap:14px;position:relative;z-index:2}
+.brand,.actions,.tabs,.metric,.infoHead,.titleRow,.diagramTitle,.dim,.badge,.track,.hint,.dataLabel,.iconBtn,.toolset{display:flex;align-items:center}
+.brand{gap:11px}
+.brand h1{font-size:22px;line-height:1;letter-spacing:-.65px;font-weight:680}
+.brandMark{color:var(--mint)}
+.record{font:13px var(--mono);color:#c1cbdc;letter-spacing:.04em;display:flex;align-items:center;gap:14px}
+.record::before{content:"/";color:#465368;font:18px var(--sans);margin-left:2px}
+.tabs{padding:4px;gap:4px;border-radius:11px;background:#080c13;border:1px solid var(--line);position:absolute;left:50%;transform:translateX(-50%)}
+.tabs button{padding:0 18px;height:32px;border-radius:7px;font-size:13px;font-weight:550;color:#a1adc0;white-space:nowrap}
+.tabs button[aria-pressed=true]{color:var(--mint);background:#173132;box-shadow:inset 0 0 0 1px #224843}
+.actions{gap:14px}
+.outline,.iconBtn{height:35px;min-width:35px;border-radius:8px;color:#b4bfce}
+.outline{border:1px solid #30394a;background:#151b27;padding:0 13px;font-size:13px;color:#d3dcea}
+.iconBtn{justify-content:center}
+.iconBtn:hover:not(:disabled),.outline:hover,.tabs button:hover,.track button:hover:not(:disabled){color:#fff;background:#222c3c}
+.iconBtn[aria-pressed=true]{color:var(--mint);background:#1e373b}
+main{position:relative;isolation:isolate;min-width:0;overflow:hidden;background:radial-gradient(ellipse at 53% 47%,#131b2b 0%,#0a101a 59%,#090d15 93%)}
+#scene{display:block;width:100%;height:100%;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none;outline-offset:-3px;mask-image:linear-gradient(transparent,#0003 62px,black 96px,black calc(100% - 122px),#0003 calc(100% - 82px),transparent)}
+#scene:active{cursor:grabbing}
+#scene.over{cursor:pointer}
+#stats{position:absolute;left:var(--pad);top:30px;display:flex;align-items:center;gap:0;pointer-events:none}
+.metric{flex-direction:column;align-items:flex-start;gap:5px;padding:0 clamp(16px,1.7vw,32px);position:relative}
+.metric:first-child{padding-left:0}
+.metric:not(:first-child)::before{content:"";position:absolute;left:0;top:6px;bottom:4px;width:1px;background:#293142}
+.metric span{font-size:12px;color:#9ca9be}
+.metric strong{font-size:clamp(20px,1.65vw,29px);font-weight:580;line-height:1.18;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.metric small{font-size:.79em;letter-spacing:0;margin-left:2px}
+#orbit{position:absolute;right:var(--pad);top:31px;gap:8px;color:#aebacf;font-size:12px;padding:6px 0 6px 6px}
+#orbit:hover,#orbit[aria-pressed=true]{color:var(--mint)}
+.switch{position:relative;width:29px;height:16px;border-radius:14px;background:#364154;transition:background .2s}
+.switch::after{content:"";width:10px;height:10px;position:absolute;border-radius:50%;background:#ced6e5;left:3px;top:3px;transition:transform .2s}
+[aria-pressed=true] .switch{background:#227460}
+[aria-pressed=true] .switch::after{transform:translateX(13px);background:var(--mint)}
+.toolset{flex-direction:column;position:absolute;right:var(--pad);bottom:114px;gap:4px;background:#111824ef;border:1px solid #2a3444;padding:4px;border-radius:11px;box-shadow:0 4px 12px #02071035}
+.toolset .iconBtn{width:34px;min-width:0;height:33px;border-radius:6px}
+.toolset hr{border:0;border-top:1px solid var(--line);margin:0 5px;align-self:stretch}
+.hint{position:absolute;bottom:120px;justify-content:center;gap:20px;color:#92a0b6;left:0;right:0;font-size:12px;pointer-events:none}
+.hint span{display:flex;align-items:center;gap:6px}
+.touchHint{display:none}
+.track{position:absolute;bottom:24px;left:var(--pad);right:var(--pad);padding:13px 16px;background:#121925f5;border:1px solid #293242;border-radius:14px;gap:6px;box-shadow:0 5px 24px #05091042}
+.track #play{border-radius:50%;background:var(--mint);color:#0b2425;min-width:35px;width:35px;height:35px}
+.track #play:hover{background:#93ffe5}
+.track #play svg{fill:currentColor;stroke-width:1.2}
+#playLabel{font-size:13px;white-space:nowrap;color:#d4dfed;margin-left:4px;margin-right:8px}
+.track .iconBtn{width:29px;min-width:29px;height:30px;border-radius:6px}
+.trackDivider{height:26px;width:1px;background:#303849;margin:0 9px}
+#steps{display:flex;min-width:0;flex:1;gap:5px}
+#steps button{height:31px;font:12px var(--mono);min-width:0;flex:1;background:color-mix(in srgb,var(--tone) 13%,#101623);color:color-mix(in srgb,var(--tone) 68%,white);border:1px solid transparent;border-radius:5px;letter-spacing:-.2px;white-space:nowrap}
+#steps button.wide{flex-grow:1.55}
+#steps button[aria-current=step]{background:var(--mint);color:#0a2425;font-weight:bold;box-shadow:0 0 16px #55f2d324}
+#steps button:is(:hover,.pointed):not([aria-current=step]){border-color:var(--tone);color:#fff}
+aside{background:var(--panel);border-left:1px solid var(--line);display:flex;flex-direction:column;min-height:0}
+.infoHead{border-bottom:1px solid var(--line);padding:0 22px 0 25px;gap:10px;min-height:63px;color:#d9e3f0}
+.infoHead h2{font-size:14px;font-weight:600;letter-spacing:.03em}
+.infoHead>svg{color:var(--muted)}
+#sourceLine{margin-left:auto;color:#98a8be;gap:6px;font:12px var(--mono);padding:8px 2px}
+#sourceLine:hover{color:var(--mint)}
+#detail{padding:clamp(20px,3.2vh,34px) clamp(22px,1.85vw,32px) 24px;overflow:auto;scrollbar-width:thin;scrollbar-color:#334053 transparent}
+.layerPath{color:#9caec3;font:13px var(--mono);overflow-wrap:anywhere}
+.badge{font:12px var(--mono);color:var(--mint);gap:7px;letter-spacing:.04em}
+.badge:before{content:"";width:6px;height:6px;background:currentColor;border-radius:2px;box-shadow:0 0 8px #60f1cd45}
+.titleRow{justify-content:space-between;gap:6px;height:27px}
+.titleRow div{display:flex;gap:6px}
+.titleRow button{border:1px solid #30394a;min-width:27px;height:27px;border-radius:6px}
+#detail h3{font-size:clamp(21px,1.64vw,26px);line-height:1.24;font-weight:620;letter-spacing:-.03em;margin:10px 0 7px}
+.dims{border-block:1px solid var(--line);margin:clamp(18px,2.9vh,30px) 0;padding:clamp(15px,2.5vh,24px) 0;display:grid;gap:15px}
+.dim{justify-content:space-between;gap:6px;font-size:13px;color:#a2afc2}
+.dim code{color:#e1e9f4;white-space:nowrap;font-size:14px;text-align:right}
+.dim .highlight{color:var(--mint)}
+.diagramTitle{font-size:14px;font-weight:590;margin-bottom:16px;justify-content:space-between;gap:6px}
+.diagramTitle span{font:12px var(--mono);color:#92a0b4}
+.flow{padding-left:24px;position:relative;padding-top:10px}
+.branch{position:relative}
+.branch::before{content:"";position:absolute;left:-21px;top:-10px;bottom:10px;width:calc(50% + 21px);border:1px solid #53627b;border-right:0;border-radius:8px 0 0 8px}
+.branch::after{content:"";position:absolute;top:-12px;left:calc(50% - 2.5px);width:5px;height:5px;background:#788ba9;border-radius:50%}
+.branch + .branch{margin-top:20px}
+.flowNode{position:relative;width:100%;gap:8px;font-size:13px;justify-content:space-between;padding:0 14px;border:1px solid color-mix(in srgb,var(--c) 26%,#182131);background:color-mix(in srgb,var(--c) 10%,#121923);color:color-mix(in srgb,var(--c) 66%,white);height:clamp(31px,4.7vh,48px);border-radius:7px}
+.flowNode:hover{border-color:var(--c)}
+.flowNode code{font-size:12px}
+.flowNode.norm{--c:#9dacbe;justify-content:center;font:13px var(--mono);color:#c4cddd;height:clamp(27px,3.8vh,38px);background:#19212e;border-color:#2c3749}
+.flowNode.norm:hover{border-color:#7c8ba0}
+.flowNode.norm::before,.link{position:relative;display:block;background:#62728a;height:clamp(10px,1.6vh,20px);width:1px;margin:0 auto}
+.flowNode.norm::before{content:"";position:absolute;bottom:100%;height:10px}
+.link::after{content:"";position:absolute;bottom:1px;left:-2px;width:4px;height:4px;transform:rotate(45deg);border:solid #8193af;border-width:0 1px 1px 0}
+.add{position:relative;width:21px;height:21px;background:#1a2433;border:1px solid #64738b;border-radius:50%;display:flex;justify-content:center;align-items:center;margin:auto;color:#ccd7e7}
+.branch+.branch .add{margin-bottom:0}
+.branch:first-child .add::after{content:"";position:absolute;top:100%;height:10px;width:1px;background:#62728a}
+#jump{width:100%;height:42px;border-radius:8px;background:#183434;color:var(--mint);font-size:14px;font-weight:550;border:1px solid #285952;gap:10px;margin-top:clamp(20px,3.2vh,36px)}
+#jump:hover{background:#1d4742;border-color:#368275}
+.explain{color:#b4c1d3;font-size:14px;line-height:1.85}
+.formula{border:1px solid var(--line);border-radius:8px;padding:16px;margin:18px 0;background:#0b111b;font:13px/1.75 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere;color:#bceee7}
+.mask{display:grid;grid-template-columns:repeat(8,1fr);gap:3px;width:min(85%,190px);margin:16px auto}
+.mask i{aspect-ratio:1.5;background:#243042;border-radius:2px}
+.mask i.visible{background:#6acabe}
+.caption{text-align:center;color:#97a8bf;font-size:12px}
+#app.focus{grid-template-columns:1fr}
+.focus aside{display:none}
+dialog{color:var(--fg);background:#111824;border:1px solid #324054;padding:0;border-radius:16px;box-shadow:0 20px 100px #0008;width:min(890px,94vw);max-height:90dvh}
+dialog::backdrop{background:#03060bbc;backdrop-filter:blur(5px)}
+.modalHeader{display:flex;padding:15px 20px;align-items:center;gap:10px;border-bottom:1px solid var(--line)}
+.modalHeader strong{font-size:16px;font-weight:600;flex:1}
+.modalBody{overflow:auto;max-height:calc(90dvh - 74px);scrollbar-width:thin}
+.modalBody pre{margin:0;width:max-content;min-width:100%;padding:14px 0;font:14px/1.7 var(--mono);color:#c8d6e9;tab-size:4}
+.modalBody pre span{display:block;padding:0 22px 0 0;border-left:3px solid transparent}
+.modalBody pre b{font-weight:400;user-select:none;display:inline-block;width:52px;text-align:right;padding-right:18px;color:#697991}
+.modalBody pre .marked{background:#163433;border-color:var(--mint);color:#bafff0}
+.modalBody pre .marked b{color:#70b9aa}
+#helpBox{width:min(490px,94vw)}
+.help{padding:20px 24px;color:#bcc8d9;line-height:1.8;font-size:14px}
+.help p+p{margin-top:10px}
+.help code{color:var(--mint);overflow-wrap:anywhere;font-size:13px}
+.help h3{font-size:14px;color:var(--fg);margin:19px 0 8px}
+.help h3:first-child{margin-top:0}
+@media(min-width:1600px){.infoHead{padding:0 30px}.dim,.flowNode{font-size:14px}.tabs button{padding:0 22px}.track{padding:16px 20px}#steps button{height:36px;font-size:14px}#steps{gap:8px}.hint{bottom:130px}}
+@media(max-width:1240px){#playLabel{display:none}.track{padding:11px 12px;gap:3px}.trackDivider{margin:0 6px}#steps{gap:3px}.toolset{bottom:102px}.hint{bottom:105px}.metric{padding:0 16px}}
+@media(max-width:1060px){:root{--side:302px;--pad:18px}#stats{top:24px}.metric{padding:0 13px}.metric strong{font-size:19px}.metric span{font-size:11px}#orbit{top:23px}.track .iconBtn{display:none}#steps button{font-size:11px}.hint{gap:12px}.infoHead{padding:0 20px}#detail{padding-inline:19px}.dim code{font-size:13px}.flowNode{padding-inline:9px}header{padding:0 18px}.tabs button{padding:0 13px}}
+@media(max-height:780px) and (min-width:901px){
+ #app{grid-template-rows:60px minmax(0,1fr)}#detail{padding-top:14px;padding-bottom:14px}
+ .infoHead{min-height:49px}.dims{margin:16px 0;padding:14px 0;gap:10px}.diagramTitle{margin-bottom:11px}#jump{margin-top:16px;height:37px}
+ .flowNode{height:32px}.flowNode.norm{height:26px}.link{height:10px}
+ #stats{top:19px}#orbit{top:18px}.track{bottom:16px;padding-block:10px}.hint{bottom:88px}.toolset{bottom:89px;gap:1px}.toolset .iconBtn{height:30px}
+}
+@media(max-width:900px){
+ #app{height:auto;grid-template-columns:1fr;grid-template-rows:62px clamp(540px,72dvh,820px) auto}
+ #app.focus{height:100dvh;grid-template-rows:62px 1fr}
+ aside{border:0;border-top:1px solid var(--line)}
+ #detail{overflow:visible;display:grid;grid-template-columns:1fr 1fr;gap:28px}
+ .infoHead{min-height:50px}.dims{border-bottom:0;margin-bottom:0}
+ #stats{top:20px}.tabs button{padding:0 10px}.brand h1{font-size:20px}.brand{gap:8px}
+ .record{font-size:12px;gap:9px}
+ .track .iconBtn{display:flex}#steps button{font-size:12px}
+}
+@media(max-width:700px){
+ #app,#app.focus{grid-template-rows:104px max(460px,61dvh) auto}
+ #app.focus{grid-template-rows:104px minmax(0,1fr)}
+ header{display:grid;grid-template-columns:1fr auto;gap:0 6px;padding:0 15px;grid-template-rows:56px 43px}
+ .tabs{position:static;grid-column:1/-1;grid-row:2;width:100%;transform:none;padding:3px;align-self:start}
+ .tabs button{flex:1;height:30px}.actions{gap:4px}.actions .outline{border:0;padding:0;background:transparent}.actions .outline span{display:none}
+ .metric{padding:0 11px}.metric strong{font-size:17px}.metric span{font-size:11px}#stats{width:calc(100% - 30px);justify-content:space-between;left:15px;top:14px}.metric:last-child{padding-right:0}
+ #orbit{top:68px;font-size:11px;right:15px}
+ #detail{display:block;padding:16px 20px 24px}.dims{border-bottom:1px solid var(--line);margin:15px 0 20px;padding:15px 0;gap:10px}
+ .track{left:10px;right:10px;bottom:12px;padding:9px;border-radius:10px;gap:6px}
+ #steps{gap:4px;display:grid;grid-template-columns:repeat(8,minmax(0,1fr))}#steps.inner{grid-template-columns:repeat(5,minmax(0,1fr))}
+ #steps button{height:27px;font-size:11px}.track .iconBtn,.trackDivider,.hint{display:none}
+ .toolset{bottom:104px;flex-direction:row;right:12px;gap:0;padding:2px}.toolset hr{display:none}.toolset .iconBtn{height:30px;width:31px}
+ .touchHint{display:block;font-size:11px;position:absolute;bottom:114px;left:14px;color:#95a4b8;pointer-events:none}
+ .modalHeader{padding:10px 12px}.modalHeader strong{font-size:13px}.modalHeader .outline{font-size:12px;padding:0 7px}.modalBody pre{font-size:12px}
+}
+@media(max-width:370px){.brand{gap:6px}.brand h1{font-size:18px}.record{white-space:nowrap;font-size:11px;gap:5px}.metric{padding:0 7px}.metric strong{font-size:16px}.touchHint{font-size:10px}}
+
+/* Record navigation and paired comparisons share the same selection. */
+#app{grid-template-rows:auto minmax(0,1fr)}
+#mast{grid-column:1/-1;z-index:2}
+header{height:64px}
+#versions{display:flex;align-items:stretch;padding:0 20px;gap:4px;background:#0d131d;border-bottom:1px solid var(--line);height:50px}
+#versions button{position:relative;flex:1;gap:7px;padding:0 5px;white-space:nowrap;font-size:13px;color:#a2aec1;letter-spacing:.01em}
+#versions b{font:600 13px var(--mono);color:#8292ac}
+#versions button:hover{color:#f3f7ff;background:#ffffff05}
+#versions button[aria-current=page]{color:var(--mint);background:linear-gradient(0deg,#18373788,transparent)}
+#versions button[aria-current=page] b{color:inherit}
+#versions button[aria-current=page]::after{content:"";height:2px;background:var(--mint);position:absolute;bottom:0;left:7px;right:7px}
+#versions .fast{color:#eeb582}
+#versions .fast svg{margin-right:-4px}
+.railSelect{display:none}
+.tabs button{padding-inline:15px}
+#process{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) var(--side);overflow:auto;min-height:0}
+#process[hidden],#app.changes main,#app.changes aside{display:none}
+#app.changes{grid-template-columns:1fr}
+#app.changes #evolve{color:var(--mint)}
+.compare{padding:clamp(22px,3.7vh,48px) clamp(26px,3.4vw,78px);display:flex;flex-direction:column;align-self:stretch;gap:clamp(16px,2.8vh,30px);min-width:0;background:radial-gradient(ellipse at 45% 48%,#131e2e,#0a101a 76%)}
+.eyebrow{font:13px var(--mono);color:#91abc4;display:flex;align-items:center;gap:10px}
+.eyebrow b{color:var(--mint);font-weight:500}
+.compare h2{font-size:clamp(22px,2.05vw,34px);font-weight:620;line-height:1.3;letter-spacing:-.03em;margin-top:10px}
+.flexrow{display:flex;align-items:center;justify-content:space-between;gap:12px}
+#walk{font-size:13px;padding:0 15px;height:38px;flex-shrink:0;white-space:nowrap}
+#walk svg{fill:currentColor}
+#chapters{display:flex;gap:10px;flex-wrap:wrap}
+#chapters button{padding:9px 14px;border:1px solid #293748;border-radius:8px;color:#acb9ca;font-size:13px;gap:9px;background:#111924}
+#chapters i{font:13px var(--mono);opacity:.85}
+#chapters button[aria-pressed=true],#chapters button:hover{color:var(--mint);background:#122e2c;border-color:#306259}
+#pair{display:grid;position:relative;grid-template-columns:1fr 1fr;gap:26px;flex:1;min-height:280px;max-height:520px}
+#pair article{border:1px solid #2c394c;border-radius:14px;background:#101724;display:flex;flex-direction:column;overflow:hidden;min-width:0}
+#pair article.after{border-color:#28504f;background:#0f1b25}
+#pair .divider{display:grid;place-items:center;width:40px;height:40px;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:#1d3340;border:1px solid #305061;border-radius:50%;color:var(--mint)}
+#pair h3{display:flex;padding:17px 21px;gap:10px;align-items:center;font-weight:500;font-size:14px;border-bottom:1px solid #ffffff0c;color:#b3c1d5}
+#pair h3 b{font:600 14px var(--mono);color:#e3eafa}
+#pair .after h3 b{color:var(--mint)}
+.art{display:flex;align-items:center;justify-content:center;flex:1;min-height:170px;background-image:radial-gradient(#94bbff16 1px,transparent 1px);background-size:16px 16px}
+.art svg{width:100%;max-height:100%;overflow:visible}
+#pair article p{color:#c4d1e3;font-size:14px;line-height:1.68;margin:0 21px 17px;min-height:3.36em}
+#explanation{padding:2px 2px 0;display:flex;flex-direction:column;gap:10px}
+#explanation h3{color:#dce9f7;font-size:16px}
+#explanation p{color:#a7b5ca;font-size:14px;line-height:1.8}
+#where{font-size:13px;color:var(--mint);white-space:nowrap;gap:6px}
+#where:hover{text-decoration:underline}
+.compareSide{min-width:0;background:var(--panel);border-left:1px solid var(--line);padding:clamp(24px,3.7vh,46px) clamp(22px,2vw,34px)}
+.compareSide h3{font-size:15px;font-weight:570;color:#cfdbed;display:flex;gap:10px;align-items:center}
+#gain{padding:clamp(17px,3.3vh,38px) 0 24px}
+#gain strong{font:600 clamp(39px,3.2vw,57px)/1 var(--sans);color:var(--mint);letter-spacing:-.06em;white-space:nowrap}
+#gain span{font-size:13px;color:#96a6bd}
+#gain p{margin-top:10px;font-size:13px;color:#b2bfd1}
+.timing{display:grid;gap:17px}
+.timing .flexrow{font:13px var(--mono);color:#aebcd1}
+.timing b{color:var(--fg);font-weight:500}
+.trackBar{height:10px;border-radius:3px;margin-top:9px;background:#1c2736}
+.trackBar i{display:block;background:#7a91b1;height:100%;border-radius:inherit}
+.timing>div+div .trackBar i{background:var(--mint)}
+.evidence{color:#9cacbf;font-size:13px;line-height:1.8}
+#figures code{font-size:13px}
+#seeModel,.seeDiff{height:40px;margin-top:23px;padding:0 12px;width:100%;color:var(--mint);border-radius:8px;border:1px solid #295c55;background:#153633;font-weight:550}
+#seeModel:hover,.seeDiff:hover{background:#22504a}
+.seeDiff{margin-top:11px;background:none;border-color:#303b50;color:#b5cadc;font-weight:400;font-size:13px}
+.seeDiff b{font:13px var(--mono);color:var(--mint)}
+.miniNote{font-size:12px;line-height:1.72;color:#a5b6cd;margin-top:14px}
+.miniNote strong{color:#c3d1e5;font-weight:550}
+#detail .mlpOnly{margin-top:12px}
+#sourceTitle{min-width:0;overflow-wrap:anywhere;font:14px var(--mono)}
+.modalHeader button{flex-shrink:0}
+#python .break{color:#8496ad;font:12px var(--mono);padding:12px 17px;background:#080f18}
+#python .break:first-child{display:none}
+#modelInfo{color:#a7b5ca}
+@media(max-width:1240px){#versions{gap:0;padding-inline:10px}#versions button{font-size:12px;padding-inline:2px;gap:5px}#versions b{font-size:12px}.tabs button{padding-inline:12px}.compare{padding-inline:24px}#pair{gap:19px}#pair article p{font-size:13px;margin-inline:16px}#pair h3{padding:14px 16px}}
+@media(max-height:850px) and (min-width:901px){
+ header{height:60px}#versions{height:45px}
+ .infoHead{min-height:48px}#detail{padding-top:14px;padding-bottom:14px}
+ .dims{margin:16px 0;padding:14px 0;gap:10px}.diagramTitle{margin-bottom:11px}#jump{margin-top:16px;height:37px}
+ .flowNode{height:32px}.flowNode.norm{height:26px}.link{height:10px}
+ #stats{top:17px}#orbit{top:18px}.track{bottom:14px;padding-block:9px}.hint{bottom:85px}.toolset{bottom:86px;gap:1px}.toolset .iconBtn{height:30px}
+ .compareSide{padding-block:24px}.compare{padding-block:23px;gap:16px}#gain{padding-block:20px}#gain strong{font-size:40px}#seeModel{margin-top:16px}.miniNote{margin-top:10px}.seeDiff{height:36px}
+}
+@media(max-height:780px) and (min-width:901px){.dims{gap:8px;padding-block:11px;margin:12px 0}.flowNode{height:29px}.flowNode.norm{height:24px}.miniNote{font-size:12px}.infoHead{min-height:44px}#jump{margin-top:12px}.diagramTitle{margin-bottom:10px}#detail h3{font-size:20px;margin:6px 0}#detail{padding-top:10px}.compare h2{font-size:23px}.compareSide{padding-block:20px}.compare{padding-block:20px;gap:13px}#pair h3{padding-block:12px}.timing{gap:14px}#gain{padding-block:16px}#gain strong{font-size:36px}.trackBar{height:8px}}
+@media(max-width:1060px){#versions button{flex-direction:column;font-size:11px;gap:1px}#versions .fast svg{display:none}#versions{height:52px}.record{display:none}.tabs button{padding-inline:10px}#chapters{gap:6px}#chapters button{font-size:12px;padding:8px}.compare{padding-inline:18px}.compareSide{padding-inline:19px}.art{min-height:152px}#pair{gap:14px}.compare h2{font-size:21px}#pair article p{margin-inline:12px}#pair .divider{width:30px;height:30px}}
+@media(max-width:900px){
+ #app{grid-template-rows:auto clamp(510px,68dvh,800px) auto}
+ #app.focus{grid-template-rows:auto 1fr}#app.changes{grid-template-rows:auto auto}
+ #process{grid-template-columns:1fr;overflow:visible}.compare{padding:22px;gap:16px}.compareSide{border-top:1px solid var(--line);border-left:0;padding:22px}.actions .outline{border:0;padding:0;background:transparent}.actions .outline span{display:none}header{height:60px}
+ #gain{padding:16px 0}#seeModel{margin-top:15px}#pair{gap:20px}#pair article p{margin:0 15px 15px}.tabs button{gap:6px}
+}
+@media(max-width:700px){
+ #app{grid-template-rows:auto max(460px,59dvh) auto}#app.focus{grid-template-rows:auto minmax(0,1fr)}
+ header{height:104px}.tabs button{font-size:12px;padding-inline:0;gap:5px}.tabs svg{width:15px}
+ .railSelect{display:flex;gap:6px;align-items:center;margin-left:auto}.brand{min-width:0}
+ #mobileVersions{min-width:0;max-width:35vw;font:12px var(--sans);background:#1a2937;color:#87f1d9;border:1px solid #2e4e57;padding:6px;border-radius:7px}
+ .actions{gap:0}.actions .iconBtn,.actions .outline{min-width:31px}#versions{display:none}
+ .compare{padding:18px 14px}.compareSide{padding:20px 16px}.compare h2{font-size:20px}.compare .flexrow{flex-wrap:wrap}.compare .processHeading{align-items:flex-start;flex-wrap:nowrap}.eyebrow{gap:6px;font-size:12px}#walk{padding:0 9px;font-size:12px;height:34px}
+ #pair{grid-template-columns:1fr;gap:20px;max-height:none}#pair .divider{transform:translate(-50%,-50%) rotate(90deg)}
+ #pair article p{min-height:0;padding-bottom:2px}#pair h3{padding:12px 16px}.art{min-height:145px}.art svg{max-width:360px}
+ .compare #explanation h3{font-size:15px}.compare #explanation p{font-size:13px}.compareSide h3{font-size:15px}
+}
+@media(max-width:370px){.brand h1{font-size:16px}.brandMark{width:24px}.tabs svg{display:none}.actions .iconBtn,.actions .outline{min-width:27px}header{padding-inline:10px}.compare h2{font-size:18px}#mobileVersions{padding-inline:2px}.eyebrow{font-size:11px}}
+
+.moduleActions{display:flex;align-items:center;gap:10px;margin-top:clamp(14px,2.5vh,24px)}
+.moduleActions #jump,.moduleActions .seeDiff{height:39px;margin:0;white-space:nowrap;flex:1;padding:0 5px;font-size:13px;gap:6px}
+#pair article{min-height:0}
+.art{position:relative;min-height:156px}
+.art svg{position:absolute;inset:0;margin:auto;height:100%;max-height:350px;max-width:530px}
+#pair article p{margin-top:8px}
+#routeKey{position:absolute;top:calc(30px + clamp(62px,5vw,83px));left:var(--pad);pointer-events:none;display:flex;align-items:center;gap:14px;color:#9aaec8;font-size:12px}
+#routeKey span{display:flex;align-items:center;gap:6px}
+#routeKey i{width:13px;height:2px;display:inline-block;box-shadow:0 0 6px currentColor;background:currentColor}
+@media(min-width:901px) and (max-height:990px){
+ .infoHead{min-height:52px}
+ #detail{padding-block:17px}.dims{gap:11px;padding-block:14px;margin:16px 0}
+ #detail h3{margin:7px 0}
+ .flowNode{height:35px}.flowNode.norm{height:27px}.link{height:11px}
+ .diagramTitle{margin-bottom:12px}.miniNote{margin-top:10px}
+}
+@media(min-width:901px) and (max-height:850px){
+ .moduleActions{margin-top:12px}.moduleActions #jump,.moduleActions .seeDiff{height:36px}
+ .infoHead{min-height:45px}#detail{padding-block:12px}.dims{gap:8px;padding-block:11px;margin:12px 0}
+ .flowNode{height:29px}.flowNode.norm{height:23px}.link{height:10px}
+ #routeKey{top:76px;font-size:11px}
+}
+@media(min-width:901px) and (max-height:750px){
+ .infoHead{min-height:40px}.diagramTitle{margin-bottom:7px}
+ .flowNode{height:27px}.flowNode.norm{height:22px}
+ .dims{gap:7px;padding-block:9px;margin:10px 0}
+ .miniNote{line-height:1.55}
+ .compare{gap:12px;padding-block:16px}.compareSide{padding-block:16px}
+}
+@media(max-width:1060px){.moduleActions{gap:5px}.moduleActions #jump,.moduleActions .seeDiff,.seeDiff b{font-size:12px}.moduleActions button svg{width:14px}#routeKey{top:80px;font-size:11px}}
+@media(max-width:900px){.art{min-height:205px}#routeKey{top:74px}}
+@media(max-width:700px){#routeKey{display:none}.art{min-height:182px}.art svg{max-width:350px}.compare h2{font-size:19px;text-wrap:balance}.compare .processHeading{gap:6px}#walk{padding-inline:7px;gap:4px}#pair article p{margin-top:4px}#sourceTitle{font-size:12px}.modalHeader{gap:5px}}
+</style>
+</head>
+<body>
+<div id="app">
+  <div id="mast">
+  <header>
+    <div class="brand">
+      <svg class="brandMark" width="33" height="34" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+        <path d="M18 2 34 10.5 18 19 2 10.5Z" fill="#75f5da"/>
+        <path d="m2 15 16 8.5L34 15v5L18 28.5 2 20Z" fill="#46d9bf"/>
+        <path d="m2 23 16 8.5L34 23v3.2L18 35 2 26.2Z" fill="#2e9f92"/>
+      </svg>
+      <h1>NanoGPT</h1><span class="record" id="record">Record 001</span><label class="railSelect"><select id="mobileVersions" aria-label="模型版本"></select></label>
+    </div>
+    <nav class="tabs" aria-label="网络视图">
+      <button id="overview" aria-pressed="true" data-icon="cube">整体架构</button>
+      <button id="inside" aria-pressed="false" data-icon="layers">Block 内部</button>
+      <button id="evolve" aria-pressed="false" data-icon="trend">优化过程</button>
+    </nav>
+    <div class="actions">
+      <button class="iconBtn" id="help" data-icon="help" aria-label="操作与说明" title="操作与说明"></button>
+      <button class="outline" id="source" data-icon="code" aria-label="查看源码" title="查看模型源码"><span>查看源码</span></button>
+    </div>
+  </header>
+    <nav id="versions" aria-label="版本选择"></nav>
+  </div>
+  <section id="process" hidden aria-label="优化过程">
+    <div class="compare">
+      <div class="flexrow processHeading">
+        <div><div class="eyebrow" id="changeId"></div><h2 id="changeTitle"></h2></div>
+        <button class="outline" id="walk"></button>
+      </div>
+      <nav id="chapters" aria-label="改动步骤"></nav>
+      <div id="pair"></div>
+      <section id="explanation" aria-live="polite">
+        <div class="flexrow"><h3 id="chapterTitle"></h3><button id="where"></button></div>
+        <p id="reason"></p>
+      </section>
+    </div>
+    <section class="compareSide">
+      <h3 data-icon="trend">实测效果</h3>
+      <div id="gain"></div>
+      <div class="timing" id="timing"></div>
+      <div class="dims" id="figures"></div>
+      <p class="evidence" id="evidence"></p>
+      <button id="seeModel"></button>
+    </section>
+  </section>
+  <main aria-label="交互式模型视图">
+    <canvas id="scene" tabindex="0" aria-label="NanoGPT 三维模型。拖动旋转，滚轮缩放，点击模块选中。也可以用下方模块按钮或左右方向键浏览。"></canvas>
+    <div id="stats"></div><div id="routeKey"></div>
+    <button id="orbit" aria-pressed="false" title="自动旋转模型">自动旋转<span class="switch"></span></button>
+    <div class="toolset" role="group" aria-label="视图工具">
+      <button class="iconBtn" id="zoomIn" data-icon="plus" title="放大 (+)" aria-label="放大"></button>
+      <button class="iconBtn" id="zoomOut" data-icon="minus" title="缩小 (-)" aria-label="缩小"></button>
+      <hr>
+      <button class="iconBtn" id="home" data-icon="reset" title="重置视角 (R)" aria-label="重置视角"></button>
+      <button class="iconBtn" id="labels" data-icon="label" aria-pressed="true" title="显示或隐藏标注 (L)" aria-label="标注"></button>
+      <button class="iconBtn" id="focus" data-icon="expand" aria-pressed="false" title="专注模式 (F)" aria-label="专注模式"></button>
+    </div>
+    <div class="hint"><span data-icon="drag">拖动旋转</span><span data-icon="pan">右键平移</span><span data-icon="mouse">滚轮缩放</span><span data-icon="pointer">点击选择</span></div>
+    <div class="touchHint">拖动旋转 · 双指缩放</div>
+    <div class="track" role="group" aria-label="前向传播顺序">
+      <button id="play" aria-pressed="false" aria-label="播放前向演示" title="播放前向演示 (空格)"></button><span id="playLabel">前向演示</span>
+      <button class="iconBtn" id="prev" data-icon="prev" title="上一个模块 (←)" aria-label="上一个模块"></button>
+      <button class="iconBtn" id="next" data-icon="next" title="下一个模块 (→)" aria-label="下一个模块"></button>
+      <div class="trackDivider"></div><div id="steps"></div>
+    </div>
+  </main>
+  <aside>
+    <div class="infoHead"><span data-icon="scan"></span><h2>模块详情</h2><button id="sourceLine" title="查看对应源码"></button></div>
+    <section id="detail" aria-live="polite"></section>
+  </aside>
+</div>
+<dialog id="sourceBox" aria-labelledby="sourceTitle">
+  <div class="modalHeader"><strong id="sourceTitle">train_gpt2.py</strong><button class="outline" id="locate">定位到当前模块</button><button class="iconBtn" data-close data-icon="close" aria-label="关闭"></button></div>
+  <div class="modalBody"><pre id="python"></pre></div>
+</dialog>
+<dialog id="helpBox" aria-labelledby="helpTitle">
+  <div class="modalHeader"><strong id="helpTitle">操作与说明</strong><button class="iconBtn" data-close data-icon="close" aria-label="关闭"></button></div>
+  <div class="modalBody help">
+    <h3>浏览 3D 网络</h3>
+    <p>拖动模型旋转，右键拖动平移，滚轮或双指缩放。点选模块查看详情，双击 Transformer Block 进入内部。手机上可向下滚动查看详情。</p>
+    <p>用 <code>← →</code> 逐个选择，空格播放或暂停前向演示。<code>R</code> 重置视角，<code>L</code> 切换标注，<code>F</code> 切换专注模式，<code>Esc</code> 返回。</p>
+    <h3>图形与符号</h3>
+    <p>双板对应注意力和前馈网络，单板表示只保留前馈网络。蓝色连线表示跨层信息传递。带闪电标记的是同编号 NPU 优化版。青绿色高亮表示当前选择。网格仅示意张量结构，几何尺寸经过压缩。嵌入层的两个分支相加后进入第一个 Block。</p>
+    <p><code>B</code> 是批大小，<code>T</code> 是序列长度。变长版本把多篇文档打包到一条序列中，注意力窗口在文档内生效。</p><p id="modelInfo"></p><h3>如何读优化效果</h3><p>主线按首次观测到验证损失 ≤ 3.28 计时。同编号的优化版对照完整训练时间。数据来自 8 张 Ascend 910C 的历史日志。跨版本可能同时修改多项，图中收益属于整组改动。R1 用尾部 19 步均时估算，R1、R2 验证只统计主进程。</p><h3>模型源码节选</h3><p><code id="sourcePath"></code></p></div>
+</dialog>
+<script id="sources" type="application/json">
+{
+ "001": {
+  "path": "record_001_llmc_baseline/source/train_gpt2.py",
+  "snippets": {
+   "23": "def rmsnorm(x0, eps=1e-6):\n    x = x0.float()\n    x = x * torch.rsqrt(x.pow(2).mean(-1, keepdim=True) + eps)\n    return x.type_as(x0)\n\nclass CausalSelfAttention(nn.Module):\n\n    def __init__(self, config):\n        super().__init__()\n        assert config.n_embd % config.n_head == 0\n        self.c_attn = nn.Linear(config.n_embd, 3 * config.n_embd, bias=False)\n        self.c_proj = nn.Linear(config.n_embd, config.n_embd, bias=False)\n        self.n_head = config.n_head\n        self.n_embd = config.n_embd\n\n    def forward(self, x):\n        B, T, C = x.size()\n        qkv = self.c_attn(x)\n        q, k, v = qkv.split(self.n_embd, dim=2)\n        k = k.view(B, T, self.n_head, C // self.n_head).transpose(1, 2)\n        q = q.view(B, T, self.n_head, C // self.n_head).transpose(1, 2)\n        v = v.view(B, T, self.n_head, C // self.n_head).transpose(1, 2)\n        y = F.scaled_dot_product_attention(q, k, v, is_causal=True)\n        y = y.transpose(1, 2).contiguous().view(B, T, C)\n        y = self.c_proj(y)\n        y = y / math.sqrt(24)\n        return y\n\nclass MLP(nn.Module):\n\n    def __init__(self, config):\n        super().__init__()\n        self.c_fc    = nn.Linear(config.n_embd, 4 * config.n_embd, bias=False)\n        self.c_proj  = nn.Linear(4 * config.n_embd, config.n_embd, bias=False)\n\n    def forward(self, x):\n        x = self.c_fc(x)\n        x = F.gelu(x)\n        x = self.c_proj(x)\n        return x\n\nclass Block(nn.Module):\n\n    def __init__(self, config):\n        super().__init__()\n        self.attn = CausalSelfAttention(config)\n        self.mlp = MLP(config)\n\n    def forward(self, x):\n        x = x + self.attn(rmsnorm(x))\n        x = x + self.mlp(rmsnorm(x))\n        return x\n\n# -----------------------------------------------------------------------------\n# The main GPT-2 model\n\n@dataclass\nclass GPTConfig:\n    block_size: int = 1024\n    vocab_size: int = 50257\n    n_layer: int = 12\n    n_head: int = 12\n    n_embd: int = 768\n\nclass GPT(nn.Module):\n\n    def __init__(self, config):\n        super().__init__()\n        self.config = config\n\n        self.transformer = nn.ModuleDict(dict(\n            wte = nn.Embedding(config.vocab_size, config.n_embd),\n            wpe = nn.Embedding(config.block_size, config.n_embd),\n            h = nn.ModuleList([Block(config) for _ in range(config.n_layer)]),\n        ))\n        self.lm_head = nn.Linear(config.n_embd, config.vocab_size, bias=False)\n        self.lm_head.LLMC_SKIP_INIT = 1\n        self.transformer.wte.weight = self.lm_head.weight\n        self.apply(self._init_weights)\n\n    def _init_weights(self, module):\n        if isinstance(module, nn.Embedding) and not hasattr(module, 'LLMC_SKIP_INIT'):\n            torch.nn.init.normal_(module.weight, mean=0.0, std=0.02)\n\n    def forward(self, idx, targets=None, return_logits=True):\n        b, t = idx.size()\n        assert t \u003c= self.config.block_size, f\"Cannot forward sequence of length {t}, block size is only {self.config.block_size}\"\n        pos = torch.arange(0, t, dtype=torch.long, device=idx.device)\n\n        tok_emb = self.transformer.wte(idx)\n        pos_emb = self.transformer.wpe(pos)\n        x = tok_emb + pos_emb\n\n        for block in self.transformer.h:\n            x = block(x)\n        x = rmsnorm(x)\n\n        if targets is not None:\n            logits = self.lm_head(x)\n            loss = F.cross_entropy(logits.view(-1, logits.size(-1)), targets.view(-1), ignore_index=-1)\n        else:\n            logits = self.lm_head(x[:, [-1], :])\n            loss = None\n\n        if not return_logits:\n            logits = None\n\n        return logits, loss",
+   "219": "    B = 32\n    T = 1024\n    total_batch_size = 524288\n    num_iterations = 19560\n    learning_rate = 6e-4\n    warmup_iters = 700\n    weight_decay = 0.1\n    grad_clip = 1.0\n    val_loss_every = 250\n    val_max_steps = 20",
+   "269": "    def get_lr(it):\n        assert it \u003c= num_iterations\n        if it \u003c warmup_iters:\n            return learning_rate * (it+1) / warmup_iters\n        decay_ratio = (it - warmup_iters) / (num_iterations - warmup_iters)\n        assert 0 \u003c= decay_ratio \u003c= 1\n        coeff = 0.5 * (1.0 + math.cos(math.pi * decay_ratio))\n        return learning_rate * (0.1 + coeff * 0.9)"
+  }
+ },
+ "002": {
+  "path": "record_002_adamw_rotary_lr/source/train_gpt2.py",
+  "snippets": {
+   "19": "class Rotary(torch.nn.Module):\n    def __init__(self, dim, base=10000):\n        super().__init__()\n        inv_freq = 1.0 / (base ** (torch.arange(0, dim, 2).float() / dim))\n        self.register_buffer(\"inv_freq\", inv_freq)\n        self.seq_len_cached = None\n        self.cos_cached = None\n        self.sin_cached = None\n\n    def forward(self, x):\n        seq_len = x.shape[1]\n        if seq_len != self.seq_len_cached:\n            self.seq_len_cached = seq_len\n            t = torch.arange(seq_len, device=x.device).type_as(self.inv_freq)\n            freqs = torch.outer(t, self.inv_freq).to(x.device)\n            self.cos_cached = freqs.cos()\n            self.sin_cached = freqs.sin()\n        return self.cos_cached[None, :, None, :], self.sin_cached[None, :, None, :]\n\ndef apply_rotary_emb(x, cos, sin):\n    assert x.ndim == 4\n    d = x.shape[3]//2\n    x1 = x[..., :d]\n    x2 = x[..., d:]\n    y1 = x1 * cos + x2 * sin\n    y2 = x1 * (-sin) + x2 * cos\n    return torch.cat([y1, y2], 3)\n\ndef rmsnorm(x0, eps=1e-6):\n    x = x0.float()\n    x = x * torch.rsqrt(x.pow(2).mean(-1, keepdim=True) + eps)\n    return x.type_as(x0)\n\nclass CausalSelfAttention(nn.Module):\n\n    def __init__(self, config):\n        super().__init__()\n        self.n_head = config.n_head\n        self.n_embd = config.n_embd\n        self.head_dim = self.n_embd // self.n_head\n        assert self.n_embd % self.n_head == 0\n        self.c_attn = nn.Linear(self.n_embd, 3 * self.n_embd, bias=False)\n        self.c_proj = nn.Linear(self.n_embd, self.n_embd, bias=False)\n        self.rotary = Rotary(self.head_dim)\n\n    def forward(self, x):\n        B, T, C = x.size()\n        qkv = self.c_attn(x)\n        q, k, v = qkv.split(self.n_embd, dim=2)\n        k = k.view(B, T, self.n_head, self.head_dim)\n        q = q.view(B, T, self.n_head, self.head_dim)\n        v = v.view(B, T, self.n_head, self.head_dim)\n        cos, sin = self.rotary(q)\n        q = apply_rotary_emb(q, cos, sin)\n        k = apply_rotary_emb(k, cos, sin)\n        y = F.scaled_dot_product_attention(q.transpose(1, 2), k.transpose(1, 2), v.transpose(1, 2), is_causal=True)\n        y = y.transpose(1, 2).contiguous().view(B, T, C)\n        y = self.c_proj(y)\n        return y\n\nclass MLP(nn.Module):\n\n    def __init__(self, config):\n        super().__init__()\n        self.c_fc    = nn.Linear(config.n_embd, 4 * config.n_embd, bias=False)\n        self.c_proj  = nn.Linear(4 * config.n_embd, config.n_embd, bias=False)\n\n    def forward(self, x):\n        x = self.c_fc(x)\n        x = F.gelu(x)\n        x = self.c_proj(x)\n        return x\n\nclass Block(nn.Module):\n\n    def __init__(self, config):\n        super().__init__()\n        self.attn = CausalSelfAttention(config)\n        self.mlp = MLP(config)\n        self.attn_scale = (1 / math.sqrt(2 * config.n_layer))\n\n    def forward(self, x):\n        x = x + self.attn_scale * self.attn(rmsnorm(x))\n        x = x + self.mlp(rmsnorm(x))\n        return x\n\n@dataclass\nclass GPTConfig:\n    block_size: int = 1024\n    vocab_size: int = 50257\n    n_layer: int = 12\n    n_head: int = 12\n    n_embd: int = 768\n\nclass GPT(nn.Module):\n\n    def __init__(self, config):\n        super().__init__()\n        self.config = config\n        self.transformer = nn.ModuleDict(dict(\n            wte = nn.Embedding(config.vocab_size, config.n_embd),\n            h = nn.ModuleList([Block(config) for _ in range(config.n_layer)]),\n        ))\n        self.lm_head = nn.Linear(config.n_embd, config.vocab_size, bias=False)\n        self.transformer.wte.weight = self.lm_head.weight\n\n    def forward(self, idx, targets=None, return_logits=True):\n        b, t = idx.size()\n        assert t \u003c= self.config.block_size, f\"Cannot forward sequence of length {t}, block size is only {self.config.block_size}\"\n        x = self.transformer.wte(idx)\n        for block in self.transformer.h:\n            x = block(x)\n        x = rmsnorm(x)\n        if targets is not None:\n            logits = self.lm_head(x)\n            loss = F.cross_entropy(logits.view(-1, logits.size(-1)), targets.view(-1), ignore_index=-1)\n        else:\n            logits = self.lm_head(x[:, [-1], :])\n            loss = None\n        if not return_logits:\n            logits = None\n        return logits, loss\n",
+   "277": "    def get_lr(it):\n        assert it \u003c= args.num_iterations\n        if it \u003c args.warmup_iters:\n            return args.learning_rate * (it+1) / args.warmup_iters\n        elif it \u003c args.num_iterations - args.warmdown_iters:\n            return args.learning_rate\n        else:\n            decay_ratio = (args.num_iterations - it) / args.warmdown_iters\n            return args.learning_rate * decay_ratio"
+  }
+ },
+ "004": {
+  "path": "record_004_muon_improvements/source/train_gpt2.py",
+  "snippets": {
+   "26": "def zeropower_via_svd(G, steps=None):\n    U, S, V = G.svd()\n    return U @ V.T\n\ndef zeropower_via_newtonschulz5(G, steps=10, eps=1e-7):\n    assert len(G.shape) == 2\n    a, b, c = (3.4445, -4.7750,  2.0315)\n    X = G.bfloat16() / (G.norm() + eps)\n    if G.size(0) > G.size(1):\n        X = X.T\n    for _ in range(steps):\n        A = X @ X.T\n        B = A @ X\n        X = a * X + b * B + c * A @ B\n    if G.size(0) > G.size(1):\n        X = X.T\n    return X.to(G.dtype)\n\nzeropower_backends = dict(svd=zeropower_via_svd, newtonschulz5=zeropower_via_newtonschulz5)\n\nclass Muon(torch.optim.Optimizer):\n    def __init__(self, params, lr=3e-4, momentum=0.95, nesterov=True, backend='newtonschulz5', backend_steps=5):\n        defaults = dict(lr=lr, momentum=momentum, nesterov=nesterov, backend=backend, backend_steps=backend_steps)\n        super().__init__(params, defaults)\n\n    def step(self):\n        for group in self.param_groups:\n            lr = group['lr']\n            momentum = group['momentum']\n            zeropower_backend = zeropower_backends[group['backend']]\n            for p in group['params']:\n                g = p.grad\n                if g is None:\n                    continue\n                state = self.state[p]\n                if 'momentum_buffer' not in state:\n                    state['momentum_buffer'] = torch.zeros_like(g)\n                buf = state['momentum_buffer']\n                buf.mul_(momentum).add_(g)\n                if group['nesterov']:\n                    g = g.add(buf, alpha=momentum)\n                if g.size(0) == 3 * g.size(1):\n                    g = torch.cat([zeropower_backend(g1, steps=group['backend_steps']) for g1 in g.split(g.size(1))])\n                    scale = g.size(1)**0.5\n                else:\n                    g = zeropower_backend(g, steps=group['backend_steps'])\n                    scale = max(g.size(0), g.size(1))**0.5\n                p.data.add_(g, alpha=-lr * scale)\n\n# -----------------------------------------------------------------------------\n# PyTorch nn.Module definitions for the GPT-2 model\n\nclass Rotary(torch.nn.Module):\n    def __init__(self, dim, base=10000):\n        super().__init__()\n        self.inv_freq = 1.0 / (base ** (torch.arange(0, dim, 2).float() / dim))\n        self.seq_len_cached = None\n        self.cos_cached = None\n        self.sin_cached = None\n\n    def forward(self, x):\n        seq_len = x.shape[1]\n        if seq_len != self.seq_len_cached:\n            self.seq_len_cached = seq_len\n            t = torch.arange(seq_len, device=x.device).type_as(self.inv_freq)\n            freqs = torch.outer(t, self.inv_freq).to(x.device)\n            self.cos_cached = freqs.cos().bfloat16()\n            self.sin_cached = freqs.sin().bfloat16()\n        return self.cos_cached[None, :, None, :], self.sin_cached[None, :, None, :]\n\ndef apply_rotary_emb(x, cos, sin):\n    assert x.ndim == 4\n    d = x.shape[3]//2\n    x1 = x[..., :d]\n    x2 = x[..., d:]\n    y1 = x1 * cos + x2 * sin\n    y2 = x1 * (-sin) + x2 * cos\n    return torch.cat([y1, y2], 3).type_as(x)\n\ndef rmsnorm(x0, eps=1e-6):\n    x = x0.float()\n    x = x * torch.rsqrt(x.pow(2).mean(-1, keepdim=True) + eps)\n    return x.type_as(x0)\n\nclass CausalSelfAttention(nn.Module):\n    def __init__(self, config):\n        super().__init__()\n        self.n_head = config.n_head\n        self.n_embd = config.n_embd\n        self.head_dim = self.n_embd // self.n_head\n        assert self.n_embd % self.n_head == 0\n        self.c_attn = nn.Linear(self.n_embd, 3 * self.n_embd, bias=False)\n        self.c_proj = nn.Linear(self.n_embd, self.n_embd, bias=False)\n        self.rotary = Rotary(self.head_dim)\n\n    def forward(self, x):\n        B, T, C = x.size()\n        qkv = self.c_attn(x)\n        q, k, v = qkv.split(self.n_embd, dim=2)\n        k = k.view(B, T, self.n_head, self.head_dim)\n        q = q.view(B, T, self.n_head, self.head_dim)\n        v = v.view(B, T, self.n_head, self.head_dim)\n        cos, sin = self.rotary(q)\n        q = apply_rotary_emb(q, cos, sin)\n        k = apply_rotary_emb(k, cos, sin)\n        y = F.scaled_dot_product_attention(q.transpose(1, 2), k.transpose(1, 2), v.transpose(1, 2), is_causal=True)\n        y = y.transpose(1, 2).contiguous().view(B, T, C)\n        y = self.c_proj(y)\n        return y\n\nclass MLP(nn.Module):\n    def __init__(self, config):\n        super().__init__()\n        self.c_fc    = nn.Linear(config.n_embd, 4 * config.n_embd, bias=False)\n        self.c_proj  = nn.Linear(4 * config.n_embd, config.n_embd, bias=False)\n\n    def forward(self, x):\n        x = self.c_fc(x)\n        x = F.gelu(x)\n        x = self.c_proj(x)\n        return x\n\nclass Block(nn.Module):\n    def __init__(self, config):\n        super().__init__()\n        self.attn = CausalSelfAttention(config)\n        self.mlp = MLP(config)\n        self.attn_scale = (1 / (2 * config.n_layer)**0.5)\n\n    def forward(self, x):\n        x = x + self.attn_scale * self.attn(rmsnorm(x))\n        x = x + self.mlp(rmsnorm(x))\n        return x\n\n# -----------------------------------------------------------------------------\n# The main GPT-2 model\n\n@dataclass\nclass GPTConfig:\n    vocab_size : int = 50257\n    n_layer : int = 12\n    n_head : int = 12\n    n_embd : int = 768\n\nclass GPT(nn.Module):\n    def __init__(self, config):\n        super().__init__()\n        self.config = config\n        self.transformer = nn.ModuleDict(dict(\n            wte = nn.Embedding(config.vocab_size, config.n_embd),\n            h = nn.ModuleList([Block(config) for _ in range(config.n_layer)]),\n        ))\n        self.lm_head = nn.Linear(config.n_embd, config.vocab_size, bias=False)\n        self.transformer.wte.weight = self.lm_head.weight\n\n    def forward(self, idx, targets=None, return_logits=True):\n        b, t = idx.size()\n        x = self.transformer.wte(idx)\n        for block in self.transformer.h:\n            x = block(x)\n        x = rmsnorm(x)\n        if targets is not None:\n            logits = self.lm_head(x)\n            logits = logits.float()\n            loss = F.cross_entropy(logits.view(-1, logits.size(-1)), targets.view(-1), ignore_index=-1)\n        else:\n            logits = self.lm_head(x[:, [-1], :])\n            logits = logits.float()\n            loss = None\n        if not return_logits:\n            logits = None\n        return logits, loss",
+   "315": "optimizer1 = torch.optim.AdamW(raw_model.lm_head.parameters(), lr=args.learning_rate, betas=(0.9, 0.95),\n                               weight_decay=args.weight_decay)\noptimizer2 = Muon(raw_model.transformer.h.parameters(), lr=0.1*args.learning_rate, momentum=0.95)\noptimizers = [optimizer1, optimizer2]"
+  }
+ },
+ "009": {
+  "path": "record_009_shortcuts_tweaks/source/train_gpt.py",
+  "snippets": {
+   "86": "class Rotary(torch.nn.Module):\n    def __init__(self, dim, base=10000):\n        super().__init__()\n        self.inv_freq = 1.0 / (base ** (torch.arange(0, dim, 2).float() / dim))\n        self.seq_len_cached = None\n        self.cos_cached = None\n        self.sin_cached = None\n\n    def forward(self, x):\n        seq_len = x.shape[1]\n        if seq_len != self.seq_len_cached:\n            self.seq_len_cached = seq_len\n            t = torch.arange(seq_len, device=x.device).type_as(self.inv_freq)\n            freqs = torch.outer(t, self.inv_freq).to(x.device)\n            self.cos_cached = freqs.cos().bfloat16()\n            self.sin_cached = freqs.sin().bfloat16()\n        return self.cos_cached[None, :, None, :], self.sin_cached[None, :, None, :]\n\ndef apply_rotary_emb(x, cos, sin):\n    assert x.ndim == 4\n    d = x.shape[3]//2\n    x1 = x[..., :d]\n    x2 = x[..., d:]\n    y1 = x1 * cos + x2 * sin\n    y2 = x1 * (-sin) + x2 * cos\n    return torch.cat([y1, y2], 3).type_as(x)\n\nclass CausalSelfAttention(nn.Module):\n    def __init__(self, config):\n        super().__init__()\n        self.n_head = config.n_head\n        self.n_embd = config.n_embd\n        self.head_dim = self.n_embd // self.n_head\n        assert self.n_embd % self.n_head == 0\n        self.c_q = nn.Linear(self.n_embd, self.n_embd, bias=False)\n        self.c_k = nn.Linear(self.n_embd, self.n_embd, bias=False)\n        self.c_v = nn.Linear(self.n_embd, self.n_embd, bias=False)\n        self.c_proj = nn.Linear(self.n_embd, self.n_embd, bias=False)\n        self.c_proj.weight.data.zero_()\n        self.rotary = Rotary(self.head_dim)\n        self.lamb = nn.Parameter(torch.tensor(0.5))\n\n    def forward(self, x, v1=None):\n        B, T, C = x.size()\n        q = self.c_q(x).view(B, T, self.n_head, self.head_dim)\n        k = self.c_k(x).view(B, T, self.n_head, self.head_dim)\n        v = self.c_v(x).view(B, T, self.n_head, self.head_dim)\n        if v1 is None:\n            v1 = v\n        v = (1 - self.lamb) * v + self.lamb * v1.view_as(v)\n        cos, sin = self.rotary(q)\n        q, k = F.rms_norm(q, (q.size(-1),)), F.rms_norm(k, (k.size(-1),))\n        q, k = apply_rotary_emb(q, cos, sin), apply_rotary_emb(k, cos, sin)\n        # Use npu_fusion_attention instead of F.scaled_dot_product_attention\n        scale = 1.0 / math.sqrt(self.head_dim)\n        # npu_fusion_attention expects BNSD layout\n        q_npu = q.transpose(1, 2).contiguous()  # [B, n_head, T, head_dim]\n        k_npu = k.transpose(1, 2).contiguous()\n        v_npu = v.transpose(1, 2).contiguous()\n        y = torch_npu.npu_fusion_attention(\n            q_npu, k_npu, v_npu,\n            head_num=self.n_head,\n            input_layout=\"BNSD\",\n            scale=scale,\n            pre_tockens=T,\n            next_tockens=0,\n            sparse_mode=0,\n            atten_mask=self._get_causal_mask(T, x.device),\n        )[0]\n        y = y.transpose(1, 2).contiguous().view_as(x)\n        y = self.c_proj(y)\n        return y, v1\n\n    _mask_cache = {}\n\n    @classmethod\n    def _get_causal_mask(cls, size, device):\n        if size not in cls._mask_cache:\n            mask = torch.ones(size, size, dtype=torch.bool, device=device).triu(diagonal=1)\n            cls._mask_cache[size] = mask\n        return cls._mask_cache[size]\n\nclass MLP(nn.Module):\n    def __init__(self, config):\n        super().__init__()\n        self.c_fc    = nn.Linear(config.n_embd, 4 * config.n_embd, bias=False)\n        self.c_proj  = nn.Linear(4 * config.n_embd, config.n_embd, bias=False)\n        self.c_proj.weight.data.zero_()\n\n    def forward(self, x):\n        x = self.c_fc(x)\n        x = F.relu(x).square()\n        x = self.c_proj(x)\n        return x\n\nclass Block(nn.Module):\n    def __init__(self, config):\n        super().__init__()\n        self.attn = CausalSelfAttention(config)\n        self.mlp = MLP(config)\n        self.lambdas = nn.Parameter(torch.tensor([1., 0.]))\n\n    def forward(self, x, v1, x0):\n        x = self.lambdas[0] * x + self.lambdas[1] * x0\n        x1, v1 = self.attn(F.rms_norm(x, (x.size(-1),)), v1)\n        x = x + x1\n        x = x + self.mlp(F.rms_norm(x, (x.size(-1),)))\n        return x, v1\n\n# -----------------------------------------------------------------------------\n# The main GPT-2 model\n\n@dataclass\nclass GPTConfig:\n    vocab_size : int = 50304\n    n_layer : int = 12\n    n_head : int = 6\n    n_embd : int = 768\n\nclass GPT(nn.Module):\n    def __init__(self, config):\n        super().__init__()\n        self.config = config\n        self.transformer = nn.ModuleDict(dict(\n            wte = nn.Embedding(config.vocab_size, config.n_embd),\n            h = nn.ModuleList([Block(config) for _ in range(config.n_layer)]),\n        ))\n        self.lm_head = nn.Linear(config.n_embd, config.vocab_size, bias=False)\n        self.lm_head.weight.data.zero_()\n\n    def forward(self, idx, targets=None, return_logits=True):\n        x = self.transformer.wte(idx)\n        x = F.rms_norm(x, (x.size(-1),))\n        x0 = x\n        v1 = None\n        for block in self.transformer.h:\n            x, v1 = block(x, v1, x0)\n        x = F.rms_norm(x, (x.size(-1),))\n\n        if targets is not None:\n            logits = self.lm_head(x)\n            logits = 30 * torch.tanh(logits / 30)\n            logits = logits.float()\n            loss = F.cross_entropy(logits.view(-1, logits.size(-1)), targets.view(-1), ignore_index=-1)\n        else:\n            logits = self.lm_head(x[:, [-1], :])\n            logits = 30 * torch.tanh(logits / 30)\n            logits = logits.float()\n            loss = None\n\n        if not return_logits:\n            logits = None\n        return logits, loss",
+   "449": "    # momentum warmup for Muon\n    frac = min(step/500, 1)\n    optimizer3.param_groups[0]['momentum'] = (1 - frac) * 0.85 + frac * 0.95"
+  }
+ },
+ "010o": {
+  "path": "record_010_cast_bf16_optimized/source/train_gpt_s2r10_softcap_reciprocal.py",
+  "snippets": {
+   "144": "class Rotary(torch.nn.Module):\n    def __init__(self, dim, base=10000):\n        super().__init__()\n        self.inv_freq = 1.0 / (base ** (torch.arange(0, dim, 2).float() / dim))\n        self.seq_len_cached = None\n        self.cos_cached = None\n        self.sin_cached = None\n\n    def forward(self, x):\n        seq_len = x.shape[1]\n        if seq_len != self.seq_len_cached:\n            self.seq_len_cached = seq_len\n            t = torch.arange(seq_len, device=x.device).type_as(self.inv_freq)\n            freqs = torch.outer(t, self.inv_freq).to(x.device)\n            self.cos_cached = freqs.cos().bfloat16()\n            self.sin_cached = freqs.sin().bfloat16()\n        return self.cos_cached[None, :, None, :], self.sin_cached[None, :, None, :]\n\ndef apply_rotary_emb(x, cos, sin):\n    assert x.ndim == 4\n    d = x.shape[3]//2\n    x1 = x[..., :d]\n    x2 = x[..., d:]\n    y1 = x1 * cos + x2 * sin\n    y2 = x1 * (-sin) + x2 * cos\n    return torch.cat([y1, y2], 3).type_as(x)\n\nclass CastedLinear(nn.Linear):\n    def __init__(self, *args, **kwargs):\n        super().__init__(*args, **kwargs)\n    def forward(self, x):\n        return F.linear(x, self.weight.to(x.dtype))\n\nclass CausalSelfAttention(nn.Module):\n    _causal_mask_cache = {}\n\n    def __init__(self, config):\n        super().__init__()\n        self.n_head = config.n_head\n        self.n_embd = config.n_embd\n        self.head_dim = self.n_embd // self.n_head\n        assert self.n_embd % self.n_head == 0\n        self.c_q = CastedLinear(self.n_embd, self.n_embd, bias=False)\n        self.c_k = CastedLinear(self.n_embd, self.n_embd, bias=False)\n        self.c_v = CastedLinear(self.n_embd, self.n_embd, bias=False)\n        self.c_proj = CastedLinear(self.n_embd, self.n_embd, bias=False)\n        self.c_proj.weight.data.zero_()\n        self.rotary = Rotary(self.head_dim)\n        self.register_buffer(\n            \"qk_norm_gamma\",\n            torch.ones(self.head_dim, dtype=torch.bfloat16),\n            persistent=False,\n        )\n        self.lamb = nn.Parameter(torch.tensor(0.5))\n\n    @classmethod\n    def _get_causal_mask(cls, size, device):\n        if size not in cls._causal_mask_cache:\n            row = torch.arange(size, device=device).unsqueeze(1)\n            col = torch.arange(size, device=device).unsqueeze(0)\n            cls._causal_mask_cache[size] = (col > row).bool()\n        return cls._causal_mask_cache[size]\n\n    def forward(self, x, v1=None):\n        B, T, C = x.size()\n        q = self.c_q(x).view(B, T, self.n_head, self.head_dim)\n        k = self.c_k(x).view(B, T, self.n_head, self.head_dim)\n        v = self.c_v(x).view(B, T, self.n_head, self.head_dim)\n        if v1 is None:\n            v1 = v\n        v = (1 - self.lamb) * v + self.lamb * v1.view_as(v)\n        cos, sin = self.rotary(q)\n        q = torch_npu.npu_rms_norm(\n            q, self.qk_norm_gamma, epsilon=torch.finfo(torch.bfloat16).eps\n        )[0]\n        k = torch_npu.npu_rms_norm(\n            k, self.qk_norm_gamma, epsilon=torch.finfo(torch.bfloat16).eps\n        )[0]\n        cos_full = torch.cat((cos, cos), dim=-1)\n        neg_sin_full = torch.cat((-sin, -sin), dim=-1)\n        q = torch_npu.npu_rotary_mul(q, cos_full, neg_sin_full)\n        k = torch_npu.npu_rotary_mul(k, cos_full, neg_sin_full)\n        scale = 1.0 / (self.head_dim ** 0.5)\n        causal_mask = self._get_causal_mask(T, x.device)\n        y = torch_npu.npu_fusion_attention(\n            q, k, v,\n            head_num=self.n_head,\n            input_layout=\"BSND\",\n            scale=scale,\n            pre_tockens=T,\n            next_tockens=0,\n            sparse_mode=0,\n            atten_mask=causal_mask,\n        )[0].view_as(x)\n        y = self.c_proj(y)\n        return y, v1\n\ndef mlp_activation(x):\n    y = F.relu(x)\n    return y * y\n\ncompiled_mlp_activation = torch.compile(mlp_activation, backend=\"npu\", dynamic=False)\n\nclass MLP(nn.Module):\n    def __init__(self, config):\n        super().__init__()\n        self.c_fc    = CastedLinear(config.n_embd, 4 * config.n_embd, bias=False)\n        self.c_proj  = CastedLinear(4 * config.n_embd, config.n_embd, bias=False)\n        self.c_proj.weight.data.zero_()\n\n    def forward(self, x):\n        x = self.c_fc(x)\n        x = compiled_mlp_activation(x)\n        x = self.c_proj(x)\n        return x\n\ndef residual_mix_norm(x, x0, lambdas):\n    mixed = lambdas[0] * x + lambdas[1] * x0\n    return F.rms_norm(mixed, (mixed.size(-1),)), mixed\n\ndef residual_add_norm(x, residual):\n    summed = x + residual\n    return F.rms_norm(summed, (summed.size(-1),)), summed\n\ncompiled_residual_mix_norm = torch.compile(\n    residual_mix_norm, backend=\"npu\", dynamic=False\n)\ncompiled_residual_add_norm = torch.compile(\n    residual_add_norm, backend=\"npu\", dynamic=False\n)\n\n\n_rms_gamma_cache = {}\n\n\ndef unit_rms_gamma(x):\n    key = (x.device.index, x.dtype, x.size(-1))\n    gamma = _rms_gamma_cache.get(key)\n    if gamma is None:\n        gamma = torch.ones(x.size(-1), device=x.device, dtype=x.dtype)\n        _rms_gamma_cache[key] = gamma\n    return gamma\n\n\nclass NpuRMSNorm(torch.autograd.Function):\n    @staticmethod\n    def forward(ctx, x):\n        gamma = unit_rms_gamma(x)\n        normalized, rstd = torch_npu.npu_rms_norm(\n            x, gamma, epsilon=torch.finfo(torch.bfloat16).eps\n        )\n        ctx.save_for_backward(x, rstd, gamma)\n        return normalized\n\n    @staticmethod\n    def backward(ctx, grad_norm):\n        x, rstd, gamma = ctx.saved_tensors\n        grad, _ = torch_npu.npu_rms_norm_backward(\n            grad_norm, x, gamma, rstd\n        )\n        return grad\n\n\nclass NpuResidualAddNorm(torch.autograd.Function):\n    @staticmethod\n    def forward(ctx, x, residual):\n        gamma = unit_rms_gamma(x)\n        normalized, rstd, summed = torch_npu.npu_add_rms_norm(\n            x, residual, gamma, epsilon=torch.finfo(torch.bfloat16).eps\n        )\n        ctx.save_for_backward(summed, rstd, gamma)\n        return normalized, summed\n\n    @staticmethod\n    def backward(ctx, grad_norm, grad_sum):\n        summed, rstd, gamma = ctx.saved_tensors\n        grad, _ = torch_npu.npu_rms_norm_backward(\n            grad_norm, summed, gamma, rstd\n        )\n        grad = grad + grad_sum\n        return grad, grad\n\n\ndef npu_residual_mix_backward(\n    grad_norm, grad_sum, mixed, rstd, gamma, x, x0, lambdas\n):\n    grad, _ = torch_npu.npu_rms_norm_backward(\n        grad_norm, mixed, gamma, rstd\n    )\n    grad = grad + grad_sum\n    grad_x = (grad * lambdas[0]).to(x.dtype)\n    grad_x0 = (grad * lambdas[1]).to(x0.dtype)\n    grad_lambdas = torch.stack(\n        ((grad * x).sum(), (grad * x0).sum())\n    ).float()\n    return grad_x, grad_x0, grad_lambdas\n\n\ncompiled_npu_residual_mix_backward = torch.compile(\n    npu_residual_mix_backward, backend=\"npu\", dynamic=False\n)\n\n\nclass NpuResidualMixNorm(torch.autograd.Function):\n    @staticmethod\n    def forward(ctx, x, x0, lambdas):\n        gamma = unit_rms_gamma(x)\n        left = lambdas[0] * x\n        right = lambdas[1] * x0\n        normalized, rstd, mixed = torch_npu.npu_add_rms_norm(\n            left, right, gamma, epsilon=torch.finfo(torch.bfloat16).eps\n        )\n        ctx.save_for_backward(mixed, rstd, gamma, x, x0, lambdas)\n        return normalized, mixed\n\n    @staticmethod\n    def backward(ctx, grad_norm, grad_sum):\n        mixed, rstd, gamma, x, x0, lambdas = ctx.saved_tensors\n        return compiled_npu_residual_mix_backward(\n            grad_norm, grad_sum, mixed, rstd, gamma, x, x0, lambdas\n        )\n\nclass Block(nn.Module):\n    def __init__(self, config):\n        super().__init__()\n        self.attn = CausalSelfAttention(config)\n        self.mlp = MLP(config)\n        self.lambdas = nn.Parameter(torch.tensor([1., 0.]))\n\n    def forward(self, x, v1, x0):\n        attn_input, x = NpuResidualMixNorm.apply(x, x0, self.lambdas)\n        x1, v1 = self.attn(attn_input, v1)\n        mlp_input, x = NpuResidualAddNorm.apply(x, x1)\n        x = x + self.mlp(mlp_input)\n        return x, v1\n\n# -----------------------------------------------------------------------------\n# The main GPT-2 model\n\n@dataclass\nclass GPTConfig:\n    vocab_size : int = 50304\n    n_layer : int = 12\n    n_head : int = 6\n    n_embd : int = 768\n\ndef softcap_logits(logits):\n    return (30 * torch.tanh(logits * (1.0 / 30.0))).float()\n\ncompiled_softcap_logits = torch.compile(softcap_logits, backend=\"npu\", dynamic=False)\n\nclass GPT(nn.Module):\n    def __init__(self, config):\n        super().__init__()\n        self.config = config\n        self.transformer = nn.ModuleDict(dict(\n            wte = nn.Embedding(config.vocab_size, config.n_embd),\n            h = nn.ModuleList([Block(config) for _ in range(config.n_layer)]),\n        ))\n        self.lm_head = CastedLinear(config.n_embd, config.vocab_size, bias=False)\n        self.lm_head.weight.data.zero_()\n\n    def forward(self, idx, target):\n        x = self.transformer.wte(idx)\n        x = NpuRMSNorm.apply(x)\n        x0 = x\n        v1 = None\n        for block in self.transformer.h:\n            x, v1 = block(x, v1, x0)\n        x = NpuRMSNorm.apply(x)\n        logits = self.lm_head(x)\n        logits = compiled_softcap_logits(logits)\n        loss = torch_npu.npu_cross_entropy_loss(\n            logits.view(-1, logits.size(-1)), target.view(-1)\n        )[0].squeeze()\n        return loss.float()\n\n# -----------------------------------------------------------------------------\n# Distributed Data Loader"
+  }
+ },
+ "017": {
+  "path": "record_017_sparsify_embeds/source/train_gpt.py",
+  "snippets": {
+   "98": "def norm(x):\n    return F.rms_norm(x, (x.size(-1),))\n\nclass CastedLinear(nn.Linear):\n    def __init__(self, in_features, out_features):\n        super().__init__(in_features, out_features, bias=False)\n\n    def forward(self, x):\n        return F.linear(x, self.weight.type_as(x))\n\nclass Rotary(nn.Module):\n    def __init__(self, dim, max_seq_len=65536):\n        super().__init__()\n        inv_freq = (1 / 1024) ** torch.linspace(0.0, 1.0, steps=dim // 4, dtype=torch.float32)\n        inv_freq = torch.cat([inv_freq, inv_freq.new_zeros(dim // 4)])\n        t = torch.arange(max_seq_len, dtype=torch.float32)\n        theta = torch.einsum(\"i, j -> ij\", t, inv_freq)\n        self.register_buffer('cos', theta.cos(), persistent=False)\n        self.register_buffer('sin', theta.sin(), persistent=False)\n\n    def forward(self, x: Tensor):\n        cos = self.cos[None, :x.size(-3), None, :]\n        sin = self.sin[None, :x.size(-3), None, :]\n        x1, x2 = x.to(dtype=torch.float32).chunk(2, dim=-1)\n        y1 = x1 * cos + x2 * sin\n        y2 = x1 * (-sin) + x2 * cos\n        return torch.cat((y1, y2), 3).type_as(x)\n\nclass CausalSelfAttention(nn.Module):\n    _shared_mask_cache: dict = {}\n\n    def __init__(self, dim: int, num_heads: int):\n        super().__init__()\n        assert dim % num_heads == 0\n        self.num_heads = num_heads\n        self.head_dim = dim // num_heads\n        self.c_q = CastedLinear(dim, dim)\n        self.c_k = CastedLinear(dim, dim)\n        self.c_v = CastedLinear(dim, dim)\n        self.lambdas = nn.Parameter(torch.tensor([0.5, 0.5]))\n        self.rotary = Rotary(dim // num_heads)\n        self.c_proj = CastedLinear(dim, dim)\n        self.c_proj.weight.data.zero_()\n\n    @classmethod\n    def _get_window_causal_mask(cls, size: int, window: int, device: torch.device) -> Tensor:\n        key = (size, window)\n        if key not in cls._shared_mask_cache:\n            row = torch.arange(size, device=device).unsqueeze(1)\n            col = torch.arange(size, device=device).unsqueeze(0)\n            cls._shared_mask_cache[key] = (col > row) | (col \u003c row - window + 1)\n        return cls._shared_mask_cache[key]\n\n    @classmethod\n    def clear_mask_cache(cls, keep_sizes: \"set[int] | None\" = None):\n        if keep_sizes is None:\n            cls._shared_mask_cache.clear()\n        else:\n            cls._shared_mask_cache = {k: v for k, v in cls._shared_mask_cache.items() if k[0] in keep_sizes}\n\n    @staticmethod\n    def _extract_actual_seqlens(seqlens: Tensor, total_tokens: int) -> \"list[int]\":\n        cum = seqlens[1:]\n        real_mask = torch.ones(cum.numel(), dtype=torch.bool, device=cum.device)\n        real_mask[1:] = cum[1:] > cum[:-1]\n        actual_cum = cum[real_mask]\n        actual_cum = actual_cum[actual_cum > 0]\n        result = actual_cum.tolist()\n        if not result or result[-1] != total_tokens:\n            result.append(total_tokens)\n        return result\n\n    def forward(self, x: Tensor, vi: \"Tensor | None\", seqlens: Tensor, bm_size: int):\n        B, T = x.size(0), x.size(1)\n        assert B == 1, \"varlen sequences requires B == 1\"\n        q = self.c_q(x).view(B, T, self.num_heads, -1)\n        k = self.c_k(x).view(B, T, self.num_heads, -1)\n        v = self.c_v(x).view(B, T, self.num_heads, -1)\n        if vi is None:\n            v = self.lambdas[0] * v\n        else:\n            v = self.lambdas[0] * v + self.lambdas[1] * vi.view_as(v)\n        q, k = norm(q), norm(k)\n        q, k = self.rotary(q), self.rotary(k)\n\n        actual_seq_qlen = self._extract_actual_seqlens(seqlens, T)\n        prev_bounds = [0] + actual_seq_qlen[:-1]\n        max_doc_len = max(a - p for a, p in zip(actual_seq_qlen, prev_bounds))\n        attn_mask = self._get_window_causal_mask(max_doc_len, bm_size, x.device)\n\n        scale = self.head_dim ** -0.5\n        y = torch_npu.npu_fusion_attention(\n            q.squeeze(0), k.squeeze(0), v.squeeze(0),\n            head_num=self.num_heads,\n            input_layout=\"TND\",\n            scale=scale,\n            atten_mask=attn_mask,\n            sparse_mode=0,\n            actual_seq_qlen=actual_seq_qlen,\n            actual_seq_kvlen=actual_seq_qlen,\n        )[0].unsqueeze(0)\n\n        y = y.contiguous().view_as(x)\n        y = self.c_proj(y)\n        return y\n\nclass MLP(nn.Module):\n    def __init__(self, dim):\n        super().__init__()\n        self.c_fc   = CastedLinear(dim, 4 * dim)\n        self.c_proj = CastedLinear(4 * dim, dim)\n        self.c_proj.weight.data.zero_()\n\n    def forward(self, x):\n        x = self.c_fc(x)\n        x = F.relu(x).square()\n        x = self.c_proj(x)\n        return x\n\nclass Block(nn.Module):\n    def __init__(self, config: \"GPTConfig\", layer_idx: int):\n        super().__init__()\n        if layer_idx != 7:\n            self.attn = CausalSelfAttention(config.model_dim, config.num_heads)\n        self.mlp = MLP(config.model_dim)\n        self.lambdas = nn.Parameter(torch.tensor([1., 0.]))\n        self.layer_idx = layer_idx\n\n    def forward(self, x, vi, x0, seqlens, bm_size):\n        x = self.lambdas[0] * x + self.lambdas[1] * x0\n        if self.layer_idx != 7:\n            x = x + self.attn(norm(x), vi, seqlens, bm_size)\n        x = x + self.mlp(norm(x))\n        return x\n\nclass ValueEmbedding(nn.Module):\n    def __init__(self, config: \"GPTConfig\"):\n        super().__init__()\n        self.embed = nn.ModuleList([\n            nn.Embedding(config.vocab_size, config.model_dim)\n            for _ in range(3)\n        ])\n\n    def forward(self, inputs) -> \"list[Tensor | None]\":\n        ve = [emb(inputs) for emb in self.embed]\n        ve = [\n            ve[0], ve[1], ve[2],\n            None, None, None,\n            None, None, None,\n            ve[0], ve[1], ve[2],\n        ]\n        return ve\n\n@dataclass\nclass GPTConfig:\n    vocab_size : int = 50257\n    num_layers : int = 12\n    num_heads : int = 6\n    model_dim : int = 768\n    def vocab_size_next_multiple_of(self, n: int):\n        v = self.vocab_size\n        return next(x for x in range(v + n)[::n] if x >= v)\n\nclass GPT(nn.Module):\n    def __init__(self, config: GPTConfig):\n        super().__init__()\n        self.num_layers = config.num_layers\n        self.num_encoder_layers = config.num_layers // 2\n        self.num_decoder_layers = config.num_layers - self.num_encoder_layers\n        self.skip_weights = nn.Parameter(torch.ones(self.num_decoder_layers))\n        self.embed = nn.Embedding(config.vocab_size, config.model_dim)\n        self.blocks = nn.ModuleList([Block(config, layer_idx) for layer_idx in range(config.num_layers)])\n        self.value_embeds = ValueEmbedding(config)\n        self.lm_head = CastedLinear(config.model_dim, config.vocab_size_next_multiple_of(128))\n        self.lm_head.weight.data.zero_()\n\n    def forward(self, input_seq: Tensor, target_seq: Tensor, seqlens: Tensor, sliding_window_num_blocks: int):\n        BLOCK_SIZE = 128\n        assert input_seq.ndim == 1\n        T = input_seq.size(0)\n        bm_size = sliding_window_num_blocks * BLOCK_SIZE\n\n        x = self.embed(input_seq[None])\n        x = norm(x)\n        x0 = x\n        ve = self.value_embeds(input_seq)\n        ve_enc, ve_dec = ve[:self.num_encoder_layers], ve[self.num_encoder_layers:]\n\n        skip_connections = []\n        for i in range(self.num_encoder_layers):\n            x = self.blocks[i](x, ve_enc[i], x0, seqlens, bm_size)\n            skip_connections.append(x)\n        for i in range(self.num_decoder_layers):\n            x = x + self.skip_weights[i] * skip_connections.pop()\n            x = self.blocks[self.num_encoder_layers + i](x, ve_dec[i], x0, seqlens, bm_size)\n\n        x = norm(x)\n        if self.training:\n            logits = self.lm_head(x)\n            logits = 30 * torch.tanh(logits / 30)\n            logits = logits.float()\n            loss = F.cross_entropy(logits.view(-1, logits.size(-1)), target_seq.view(-1))\n        else:\n            chunk_size = 4096\n            x_2d = x.view(-1, x.size(-1))\n            total_loss = 0.0\n            num_tokens = x_2d.size(0)\n            for start in range(0, num_tokens, chunk_size):\n                end = min(start + chunk_size, num_tokens)\n                logits_chunk = self.lm_head(x_2d[start:end])\n                logits_chunk = 30 * torch.tanh(logits_chunk / 30)\n                logits_chunk = logits_chunk.float()\n                total_loss += F.cross_entropy(logits_chunk, target_seq.view(-1)[start:end], reduction=\"sum\").item()\n            loss = torch.tensor(total_loss / num_tokens, dtype=torch.float32, device=x.device)\n        return loss",
+   "473": "    train_batch_tokens : int = 8 * 64 * 1024\n    val_batch_tokens : int = 64 * 1024 * 16\n    val_tokens : int = 10485760\n    train_max_seq_len : int = 65536\n    num_iterations : int = 1490\n    warmup_iters : int = 0",
+   "601": "\n    frac_done = step / args.num_iterations\n    sw_num_blocks = int(((1 - frac_done) * 64 + frac_done * 1792 + 64) // 128)\n    sliding_window_num_blocks = sw_num_blocks\n"
+  }
+ },
+ "017o": {
+  "path": "record_017_sparsify_embeds_optimized/source/train_gpt.py",
+  "snippets": {
+   "98": "def compiled_softcap(logits):\n    return 30 * torch.tanh(logits / 30)\n\ncompiled_softcap = torch.compile(compiled_softcap, backend=\"npu\", dynamic=False)\n\n_RMS_GAMMA_CACHE = {}\ndef norm(x):\n    if not torch.is_grad_enabled():\n        return F.rms_norm(x, (x.size(-1),))\n    key = (x.device.index, x.dtype, x.size(-1))\n    gamma = _RMS_GAMMA_CACHE.get(key)\n    if gamma is None:\n        gamma = torch.ones(x.size(-1), device=x.device, dtype=x.dtype)\n        _RMS_GAMMA_CACHE[key] = gamma\n    return torch_npu.npu_rms_norm(x, gamma, epsilon=torch.finfo(x.dtype).eps)[0]\ndef relu_squared(x):\n    x = F.relu(x)\n    return x * x\n\nrelu_squared = torch.compile(relu_squared, backend=\"npu\", dynamic=False)\n\n\ndef weighted_sum(a, b, weights):\n    return weights[0] * a + weights[1] * b\n\nweighted_sum = torch.compile(weighted_sum, backend=\"npu\", dynamic=False)\n\ndef scaled_add(a, b, scale):\n    return a + scale * b\n\nscaled_add = torch.compile(scaled_add, backend=\"npu\", dynamic=False)\n\nclass CastedLinear(nn.Linear):\n    def __init__(self, in_features, out_features):\n        super().__init__(in_features, out_features, bias=False)\n\n    def forward(self, x):\n        return F.linear(x, self.weight.type_as(x))\n\nclass Rotary(nn.Module):\n    def __init__(self, dim, max_seq_len=65536):\n        super().__init__()\n        inv_freq = (1 / 1024) ** torch.linspace(0.0, 1.0, steps=dim // 4, dtype=torch.float32)\n        inv_freq = torch.cat([inv_freq, inv_freq.new_zeros(dim // 4)])\n        t = torch.arange(max_seq_len, dtype=torch.float32)\n        theta = torch.einsum(\"i, j -> ij\", t, inv_freq)\n        cos_half = theta.cos()\n        sin_half = theta.sin()\n        self.register_buffer(\n            'cos', torch.cat((cos_half, cos_half), dim=-1).to(torch.bfloat16), persistent=False\n        )\n        self.register_buffer(\n            'neg_sin', (-torch.cat((sin_half, sin_half), dim=-1)).to(torch.bfloat16), persistent=False\n        )\n\n    def forward(self, x: Tensor):\n        cos = self.cos[None, :x.size(-3), None, :]\n        neg_sin = self.neg_sin[None, :x.size(-3), None, :]\n        return torch_npu.npu_rotary_mul(x, cos, neg_sin)\n\nclass CausalSelfAttention(nn.Module):\n    _shared_mask_cache: dict = {}\n\n    def __init__(self, dim: int, num_heads: int):\n        super().__init__()\n        assert dim % num_heads == 0\n        self.num_heads = num_heads\n        self.head_dim = dim // num_heads\n        self.c_q = CastedLinear(dim, dim)\n        self.c_k = CastedLinear(dim, dim)\n        self.c_v = CastedLinear(dim, dim)\n        self.lambdas = nn.Parameter(torch.tensor([0.5, 0.5]))\n        self.rotary = Rotary(dim // num_heads)\n        self.c_proj = CastedLinear(dim, dim)\n        self.c_proj.weight.data.zero_()\n\n    @classmethod\n    def _get_window_causal_mask(cls, size: int, window: int, device: torch.device) -> Tensor:\n        key = ('compressed_causal_2048',)\n        if key not in cls._shared_mask_cache:\n            cls._shared_mask_cache[key] = torch.triu(\n                torch.ones((2048, 2048), dtype=torch.bool, device=device), diagonal=1\n            )\n        return cls._shared_mask_cache[key]\n\n    @classmethod\n    def clear_mask_cache(cls, keep_sizes: \"set[int] | None\" = None):\n        if keep_sizes is None:\n            cls._shared_mask_cache.clear()\n        else:\n            cls._shared_mask_cache = {k: v for k, v in cls._shared_mask_cache.items() if k[0] in keep_sizes}\n\n    @staticmethod\n    def _extract_actual_seqlens(seqlens: Tensor, total_tokens: int) -> \"list[int]\":\n        cum = seqlens[1:]\n        real_mask = torch.ones(cum.numel(), dtype=torch.bool, device=cum.device)\n        real_mask[1:] = cum[1:] > cum[:-1]\n        actual_cum = cum[real_mask]\n        actual_cum = actual_cum[actual_cum > 0]\n        result = actual_cum.tolist()\n        if not result or result[-1] != total_tokens:\n            result.append(total_tokens)\n        return result\n\n    def forward(self, x: Tensor, vi: \"Tensor | None\", actual_seq_qlen: \"list[int]\", attn_mask: Tensor, bm_size: int):\n        B, T = x.size(0), x.size(1)\n        assert B == 1, \"varlen sequences requires B == 1\"\n        q = self.c_q(x).view(B, T, self.num_heads, -1)\n        k = self.c_k(x).view(B, T, self.num_heads, -1)\n        v = self.c_v(x).view(B, T, self.num_heads, -1)\n        if vi is None:\n            v = self.lambdas[0] * v\n        else:\n            v = weighted_sum(v, vi.view_as(v), self.lambdas)\n        q, k = norm(q), norm(k)\n        q, k = self.rotary(q), self.rotary(k)\n\n\n        scale = self.head_dim ** -0.5\n        y = torch_npu.npu_fusion_attention(\n            q.squeeze(0), k.squeeze(0), v.squeeze(0),\n            head_num=self.num_heads,\n            input_layout=\"TND\",\n            scale=scale,\n            pre_tockens=bm_size - 1,\n            next_tockens=0,\n            atten_mask=attn_mask,\n            sparse_mode=4,\n            actual_seq_qlen=actual_seq_qlen,\n            actual_seq_kvlen=actual_seq_qlen,\n        )[0].unsqueeze(0)\n\n        y = y.contiguous().view_as(x)\n        y = self.c_proj(y)\n        return y\n\nclass MLP(nn.Module):\n    def __init__(self, dim):\n        super().__init__()\n        self.c_fc   = CastedLinear(dim, 4 * dim)\n        self.c_proj = CastedLinear(4 * dim, dim)\n        self.c_proj.weight.data.zero_()\n\n    def forward(self, x):\n        x = self.c_fc(x)\n        x = relu_squared(x)\n        x = self.c_proj(x)\n        return x\n\nclass Block(nn.Module):\n    def __init__(self, config: \"GPTConfig\", layer_idx: int):\n        super().__init__()\n        if layer_idx != 7:\n            self.attn = CausalSelfAttention(config.model_dim, config.num_heads)\n        self.mlp = MLP(config.model_dim)\n        self.lambdas = nn.Parameter(torch.tensor([1., 0.]))\n        self.layer_idx = layer_idx\n\n    def forward(self, x, vi, x0, actual_seq_qlen, attn_mask, bm_size):\n        x = weighted_sum(x, x0, self.lambdas)\n        if self.layer_idx != 7:\n            x = x + self.attn(norm(x), vi, actual_seq_qlen, attn_mask, bm_size)\n        x = x + self.mlp(norm(x))\n        return x\n\nclass ValueEmbedding(nn.Module):\n    def __init__(self, config: \"GPTConfig\"):\n        super().__init__()\n        self.embed = nn.ModuleList([\n            nn.Embedding(config.vocab_size, config.model_dim)\n            for _ in range(3)\n        ])\n\n    def forward(self, inputs) -> \"list[Tensor | None]\":\n        ve = [emb(inputs) for emb in self.embed]\n        ve = [\n            ve[0], ve[1], ve[2],\n            None, None, None,\n            None, None, None,\n            ve[0], ve[1], ve[2],\n        ]\n        return ve\n\n@dataclass\nclass GPTConfig:\n    vocab_size : int = 50257\n    num_layers : int = 12\n    num_heads : int = 6\n    model_dim : int = 768\n    def vocab_size_next_multiple_of(self, n: int):\n        v = self.vocab_size\n        return next(x for x in range(v + n)[::n] if x >= v)\n\nclass GPT(nn.Module):\n    def __init__(self, config: GPTConfig):\n        super().__init__()\n        self.num_layers = config.num_layers\n        self.num_encoder_layers = config.num_layers // 2\n        self.num_decoder_layers = config.num_layers - self.num_encoder_layers\n        self.skip_weights = nn.Parameter(torch.ones(self.num_decoder_layers))\n        self.embed = nn.Embedding(config.vocab_size, config.model_dim)\n        self.blocks = nn.ModuleList([Block(config, layer_idx) for layer_idx in range(config.num_layers)])\n        self.value_embeds = ValueEmbedding(config)\n        self.lm_head = CastedLinear(config.model_dim, config.vocab_size_next_multiple_of(128))\n        self.lm_head.weight.data.zero_()\n\n    def forward(self, input_seq: Tensor, target_seq: Tensor, seqlens: Tensor, sliding_window_num_blocks: int):\n        BLOCK_SIZE = 128\n        assert input_seq.ndim == 1\n        T = input_seq.size(0)\n        bm_size = sliding_window_num_blocks * BLOCK_SIZE\n\n        x = self.embed(input_seq[None])\n        x = norm(x)\n        x0 = x\n        ve = self.value_embeds(input_seq)\n        ve_enc, ve_dec = ve[:self.num_encoder_layers], ve[self.num_encoder_layers:]\n\n        actual_seq_qlen = seqlens\n        prev_bounds = [0] + actual_seq_qlen[:-1]\n        max_doc_len = max(a - p for a, p in zip(actual_seq_qlen, prev_bounds))\n        attn_mask = CausalSelfAttention._get_window_causal_mask(max_doc_len, bm_size, x.device)\n\n        skip_connections = []\n        for i in range(self.num_encoder_layers):\n            x = self.blocks[i](x, ve_enc[i], x0, actual_seq_qlen, attn_mask, bm_size)\n            skip_connections.append(x)\n        for i in range(self.num_decoder_layers):\n            x = scaled_add(x, skip_connections.pop(), self.skip_weights[i])\n            x = self.blocks[self.num_encoder_layers + i](x, ve_dec[i], x0, actual_seq_qlen, attn_mask, bm_size)\n\n        x = norm(x)\n        if self.training:\n            logits = self.lm_head(x)\n            logits = compiled_softcap(logits)\n            logits = logits.float()\n            loss = torch_npu.npu_cross_entropy_loss(logits.view(-1, logits.size(-1)), target_seq.view(-1))[0].squeeze()\n        else:\n            chunk_size = 4096\n            x_2d = x.view(-1, x.size(-1))\n            total_loss = 0.0\n            num_tokens = x_2d.size(0)\n            for start in range(0, num_tokens, chunk_size):\n                end = min(start + chunk_size, num_tokens)\n                logits_chunk = self.lm_head(x_2d[start:end])\n                logits_chunk = 30 * torch.tanh(logits_chunk / 30)\n                logits_chunk = logits_chunk.float()\n                total_loss += F.cross_entropy(logits_chunk, target_seq.view(-1)[start:end], reduction=\"sum\").item()\n            loss = torch.tensor(total_loss / num_tokens, dtype=torch.float32, device=x.device)\n        return loss",
+   "603": "model = DDP(model, device_ids=[local_rank], broadcast_buffers=False, gradient_as_bucket_view=True, static_graph=True)"
+  }
+ },
+ "027": {
+  "path": "record_027_triton_muon/source/train_gpt.py",
+  "snippets": {
+   "24": "# -----------------------------------------------------------------------------\n# NPU replacements for GPU-only Record 27 operators\n\n# The upstream record uses CUDA FP8 scaled_mm for the lm_head and two Triton\n# symmetric-matmul kernels inside Newton-Schulz. torch_npu does not expose those\n# exact kernels. The port keeps the same algebra with bf16/torch matmul kernels;\n# this is a semantic fallback documented in source_audit.md.\n\ndef ns_line_1(A: torch.Tensor, out: torch.Tensor):\n    \"\"\"Compute C = A @ A.mT using NPU-supported torch matmul.\"\"\"\n    torch.matmul(A, A.mT, out=out)\n    return out\n\ndef ns_line_2(A: torch.Tensor, alpha: float, beta: float, out: torch.Tensor):\n    \"\"\"Compute C = alpha * A @ A + beta * A for symmetric A.\"\"\"\n    if A.ndim > 2:\n        torch.baddbmm(A, A, A, beta=beta, alpha=alpha, out=out)\n    else:\n        torch.addmm(A, A, A, beta=beta, alpha=alpha, out=out)\n    return out\n\ndef newton_schulz_npu(G: torch.Tensor):\n    a, b, c = (3.4445, -4.7750, 2.0315)\n    X = G.bfloat16()\n    if G.size(-2) > G.size(-1):\n        X = X.mT\n\n    # Ensure spectral norm is at most 1\n    X = X / (X.norm(dim=(-2, -1), keepdim=True) + 1e-7)\n\n    # Allocate buffers. Shapes match the Triton implementation exactly.\n    X = X.contiguous()\n    A = torch.empty((*X.shape[:-1], X.size(-2)), device=X.device, dtype=X.dtype)\n    B = torch.empty_like(A)\n    C = torch.empty_like(X)\n\n    ns_line_3 = torch.baddbmm if X.ndim > 2 else torch.addmm\n\n    for _ in range(5):\n        ns_line_1(X, out=A)  # A = X @ X.mT\n        ns_line_2(A, alpha=c, beta=b, out=B)  # B = b * A + c * A @ A\n        ns_line_3(X, B, X, beta=a, out=C)  # C = a * X + B @ X\n        X, C = C, X\n\n    if G.size(-2) > G.size(-1):\n        X = X.mT\n    return X\n\n# -----------------------------------------------------------------------------\n# Muon optimizer\n",
+   "160": "        world_size = dist.get_world_size()\n        reduce_scatter_futures: list[torch.Future] = []\n        all_gather_futures: list[torch.Future] = []\n        grad_slices = []\n        for group in self.param_groups:\n            params: list[Tensor] = group[\"params\"]\n            grad = torch.empty_like(params[-1])\n            for base_i in range(len(params)):\n                grad = params[base_i].grad\n                rank_size = grad.shape[0] // world_size\n                grad_slice = torch.empty_like(grad[:rank_size])\n                reduce_scatter_futures.append(dist.reduce_scatter_tensor(grad_slice, grad, op=dist.ReduceOp.AVG, async_op=True).get_future())\n                grad_slices.append(grad_slice)\n\n        idx = 0",
+   "209": "                step_size = lr * (torch.sqrt(bias2) / bias1)\n                update = exp_avg.div(denom).mul_(step_size)\n                p_slice.add_(other=update, alpha=-1.0)\n                idx += 1\n                all_gather_futures.append(dist.all_gather_into_tensor(p, p_slice, async_op=True).get_future())\n        torch.futures.collect_all(all_gather_futures).wait()\n\n# -----------------------------------------------------------------------------\n# PyTorch nn.Module definitions for the model\n\ndef norm(x: Tensor):\n    return F.rms_norm(x, (x.size(-1),))\n\nclass CastedLinear(nn.Linear):",
+   "240": "class Rotary(nn.Module):\n    def __init__(self, dim: int, max_seq_len: int):\n        super().__init__()\n        # half-truncate RoPE by @YouJiacheng (w/ base freq tuning)\n        angular_freq = (1 / 1024) ** torch.linspace(0, 1, steps=dim//4, dtype=torch.float32)\n        angular_freq = torch.cat([angular_freq, angular_freq.new_zeros(dim//4)])\n        t = torch.arange(max_seq_len, dtype=torch.float32)\n        theta = torch.einsum(\"i,j -> ij\", t, angular_freq)\n        self.cos = nn.Buffer(theta.cos(), persistent=False)\n        self.sin = nn.Buffer(theta.sin(), persistent=False)\n\n    def forward(self, x_BTHD: Tensor):\n        assert self.cos.size(0) >= x_BTHD.size(-3)\n        cos, sin = self.cos[None, :x_BTHD.size(-3), None, :], self.sin[None, :x_BTHD.size(-3), None, :]\n        x1, x2 = x_BTHD.to(dtype=torch.float32).chunk(2, dim=-1)\n        y1 = x1 * cos + x2 * sin\n        y2 = x1 * (-sin) + x2 * cos\n        return torch.cat((y1, y2), 3).type_as(x_BTHD)\n\nclass CausalSelfAttention(nn.Module):\n    _causal_mask_cache: dict[tuple[str, torch.dtype], Tensor] = {}\n\n    def __init__(self, dim: int, num_heads: int, max_seq_len: int, head_dim=128):\n        super().__init__()\n        self.num_heads = num_heads\n        self.head_dim = head_dim\n        hdim = num_heads * head_dim\n        assert hdim == dim, \"num_heads * head_dim must equal model_dim\"\n        std = 0.5 * (dim ** -0.5)\n        bound = (3 ** 0.5) * std\n        # Preserve Record 27 merged QKVO parameterization.\n        self.qkvo_w = nn.Parameter(torch.empty(4, hdim, dim))\n        with torch.no_grad():\n            self.qkvo_w[:3].uniform_(-bound, bound)\n            self.qkvo_w[3].zero_()\n        self.rotary = Rotary(head_dim, max_seq_len)\n        self.attn_scale = 0.12\n\n    @classmethod\n    def compressed_causal_mask(cls, device: torch.device, dtype: torch.dtype = torch.bool) -> Tensor:\n        # npu_fusion_attention sparse modes use a compressed 2048x2048 causal mask.\n        key = (str(device), dtype)\n        if key not in cls._causal_mask_cache:\n            cls._causal_mask_cache[key] = torch.triu(\n                torch.ones((2048, 2048), device=device, dtype=torch.bool), diagonal=1\n            ).to(dtype)\n        return cls._causal_mask_cache[key]\n\n    def forward(self, x: Tensor, ve: Tensor | None, lambdas: Tensor, actual_seq_qlen: list[int], window_num_blocks: int):\n        B, T = x.size(0), x.size(1)\n        assert B == 1, \"Must use batch size = 1 for NPU TND attention\"\n        q, k, v = F.linear(x, self.qkvo_w[:3].flatten(end_dim=1).type_as(x)).view(B, T, 3 * self.num_heads, self.head_dim).chunk(3, dim=-2)\n        q, k = norm(q), norm(k)\n        q, k = self.rotary(q), self.rotary(k)\n        if ve is not None:\n            v = lambdas[0] * v + lambdas[1] * ve.view_as(v)\n        else:\n            v = lambdas[0] * v\n\n        # Record 27's FlexAttention mask is document-causal with block-wise long/short\n        # sliding windows. Splitting TND attention by document preserves document\n        # boundaries. sparse_mode=4 supplies the causal sliding band; the window is\n        # token-granular rather than FlexAttention's block-granular window.\n        window_tokens = max(int(window_num_blocks) * 128, 1)\n        y = torch_npu.npu_fusion_attention(\n            q.squeeze(0), k.squeeze(0), v.squeeze(0),\n            head_num=self.num_heads,\n            input_layout=\"TND\",\n            scale=self.attn_scale,\n            atten_mask=self.compressed_causal_mask(x.device),\n            sparse_mode=4,\n            pre_tockens=max(window_tokens - 1, 0),\n            next_tockens=0,\n            actual_seq_qlen=actual_seq_qlen,\n            actual_seq_kvlen=actual_seq_qlen,\n        )[0].unsqueeze(0)\n\n        y = y.contiguous().view(B, T, self.num_heads * self.head_dim)\n        y = F.linear(y, self.qkvo_w[3].type_as(y))\n        return y\n\nclass MLP(nn.Module):\n    def __init__(self, dim: int):\n        super().__init__()\n        hdim = 4 * dim\n        # make both matrices have the same shape because optimizer sorts params by shape\n        # 2 matrices x 12 layers = 24 total, which is divisible by 8 GPU world size\n        self.c_fc = nn.Parameter(torch.empty(dim, hdim))\n        self.c_proj = nn.Parameter(torch.empty(dim, hdim))\n        std = 0.5 * (dim ** -0.5)\n        bound = (3 ** 0.5) * std # improved init scale by @YouJiacheng\n        with torch.no_grad():\n            self.c_fc.uniform_(-bound, bound)\n            self.c_proj.zero_() # zero init suggested by @Grad62304977\n\n    def forward(self, x: Tensor):\n        x = F.linear(x, self.c_fc.T.type_as(x))\n        x = F.relu(x).square() # https://arxiv.org/abs/2109.08668v2; ~1-2% better than GELU; suggested by @SKYLINEZ007 and @Grad62304977\n        x = F.linear(x, self.c_proj.type_as(x))\n        return x\n\nclass Block(nn.Module):\n    def __init__(self, dim: int, num_heads: int, max_seq_len: int, layer_idx: int):\n        super().__init__()\n        # skip attention of blocks.7 (the 8th layer) by @YouJiacheng\n        self.attn = CausalSelfAttention(dim, num_heads, max_seq_len) if layer_idx != 7 else None\n        self.mlp = MLP(dim)\n\n    def forward(self, x: Tensor, ve: Tensor | None, x0: Tensor, lambdas: Tensor, sa_lambdas: Tensor, actual_seq_qlen: list[int], window_num_blocks: int):\n        x = lambdas[0] * x + lambdas[1] * x0\n        if self.attn is not None:\n            x = x + self.attn(norm(x), ve, sa_lambdas, actual_seq_qlen, window_num_blocks)\n        x = x + self.mlp(norm(x))\n        return x\n",
+   "361": "class GPT(nn.Module):\n    def __init__(self, vocab_size: int, num_layers: int, num_heads: int, model_dim: int, max_seq_len: int):\n        super().__init__()\n        vocab_size = next_multiple_of_n(vocab_size, n=128)\n        self.embed = nn.Embedding(vocab_size, model_dim)\n        self.value_embeds = nn.ModuleList([nn.Embedding(vocab_size, model_dim) for _ in range(3)])\n        self.blocks = nn.ModuleList([Block(model_dim, num_heads, max_seq_len, i) for i in range(num_layers)])\n        use_fp8 = False  # CUDA FP8 scaled_mm is not available on NPU.\n        self.lm_head = CastedLinear(model_dim, vocab_size, use_fp8=use_fp8, x_s=(model_dim**0.5)/448, w_s=24/448, grad_s=1/448)\n        self.lm_head.weight.detach().zero_()\n        assert num_layers % 2 == 0\n        pad = (-num_layers * 5) % dist.get_world_size()\n        self.scalars = nn.Parameter(torch.cat([\n            torch.ones(num_layers),\n            *[torch.tensor([1.0, 0.0]) for _ in range(num_layers)],\n            *[torch.tensor([0.5, 0.5]) for _ in range(num_layers)],\n            torch.ones(pad),\n        ]))\n        for param in self.embed.parameters():\n            param.lr_mul = 75.\n        for param in self.value_embeds.parameters():\n            param.lr_mul = 75.\n        self.lm_head.weight.lr_mul = 27.5\n        self.scalars.lr_mul = 5.0\n\n    @staticmethod",
+   "401": "    def forward(self, input_seq: Tensor, target_seq: Tensor, sliding_window_num_blocks: int):\n        assert input_seq.ndim == 1\n\n        ve = [value_embed(input_seq) for value_embed in self.value_embeds]\n        ve = [ve[0], ve[1], ve[2]] + [None] * (len(self.blocks) - 6) + [ve[0], ve[1], ve[2]]\n        assert len(ve) == len(self.blocks)\n\n        actual_seq_qlen = self.document_cu_seqlens(input_seq)\n        long_blocks = int(sliding_window_num_blocks)\n        # NPU sparse_mode=4 backward rejects pre_tockens=0 in the unpadded\n        # varlen path, so the NPU fallback clamps the half-window to one block.\n        short_blocks = max(long_blocks // 2, 1)\n        block_windows = [long_blocks, short_blocks, short_blocks, short_blocks, long_blocks, short_blocks, short_blocks, long_blocks, short_blocks, short_blocks, short_blocks, long_blocks]\n        assert len(block_windows) == len(self.blocks)\n\n        x = x0 = norm(self.embed(input_seq)[None])\n\n        skip_connections = []\n        skip_weights = self.scalars[:(len(self.blocks) // 2)]\n        lambdas = self.scalars[1 * len(self.blocks): 3 * len(self.blocks)].view(-1, 2)\n        sa_lambdas = self.scalars[3 * len(self.blocks): 5 * len(self.blocks)].view(-1, 2)\n\n        n = len(self.blocks) // 2\n\n        for i in range(len(self.blocks)):\n            if i >= n:\n                x = x + skip_weights[i - n] * skip_connections.pop()\n            block = self.blocks[i]\n            if self.training:\n                x = checkpoint(\n                    block,\n                    x,\n                    ve[i],\n                    x0,\n                    lambdas[i],\n                    sa_lambdas[i],\n                    actual_seq_qlen,\n                    block_windows[i],\n                    use_reentrant=False,\n                )\n            else:\n                x = block(x, ve[i], x0, lambdas[i], sa_lambdas[i], actual_seq_qlen, block_windows[i])\n            if i \u003c n:\n                skip_connections.append(x)\n\n        x = norm(x)\n        if self.training:\n            logits = self.lm_head(x).float()\n            logits = 30 * torch.sigmoid(logits / (7.5 * x.size(-1)**0.5))\n            return F.cross_entropy(logits.view(-1, logits.size(-1)), target_seq, reduction=\"sum\")\n\n        # Validation only needs the scalar mean loss. Chunking preserves the\n        # result while avoiding a full seq_len x vocab logits allocation on NPU.\n        x_2d = x.view(-1, x.size(-1))\n        total_loss = 0.0\n        chunk_size = 4096\n        for start in range(0, x_2d.size(0), chunk_size):\n            end = min(start + chunk_size, x_2d.size(0))\n            logits = self.lm_head(x_2d[start:end]).float()\n            logits = 30 * torch.sigmoid(logits / (7.5 * x.size(-1)**0.5))\n            total_loss += F.cross_entropy(logits, target_seq[start:end], reduction=\"sum\").item()\n        return torch.tensor(total_loss / target_seq.numel(), dtype=torch.float32, device=x.device)",
+   "494": "def distributed_data_generator(filename_pattern: str, seq_len: int, grad_accum_steps: int, align_to_bos: bool):\n    rank = dist.get_rank()\n    world_size = dist.get_world_size()\n    batch_size = seq_len * world_size\n    files = [Path(file) for file in sorted(glob.glob(filename_pattern))]\n    file_iter = iter(files) # use itertools.cycle(files) instead if you want to do multi-epoch training\n    tokens, pos = _load_data_shard(next(file_iter)), 0\n    while True:\n        token_window = grad_accum_steps * (2 * batch_size if align_to_bos else batch_size) # provide buffer to handle samples up to length seq_len\n        if pos + token_window + 1 >= len(tokens):\n            tokens = _load_data_shard(next(file_iter))\n            pos = 0\n        for _ in range(grad_accum_steps):\n            if align_to_bos:\n                batch_starts, tokens_consumed = find_batch_starts(tokens, pos, seq_len, token_window)\n                start_idx = batch_starts[rank]\n            else:\n                tokens_consumed = batch_size\n                start_idx = pos + rank * seq_len\n            buf = tokens[start_idx:][:seq_len + 1]\n            inputs = buf[:-1].to(device=\"npu\", dtype=torch.int32, non_blocking=True) # no sync on host side;\n            targets = buf[1:].to(device=\"npu\", dtype=torch.int64, non_blocking=True) # H2D in another stream isn't helpful.",
+   "528": "    val_tokens = 10485760 # how many tokens of validation data? it's important to keep this fixed for consistent comparisons\n    # The GPU source uses 8 ranks with 48K train and 256K validation tokens per\n    # rank. The benchmark requires 16 ranks, so the NPU port halves per-rank\n    # lengths to preserve the global train/validation token counts.\n    train_seq_len = 24*1024\n    val_seq_len = 2*64*1024\n    # optimization\n    num_iterations = 1750 # number of iterations to run",
+   "643": "train_loader = distributed_data_generator(args.train_files, args.train_seq_len, grad_accum_steps, align_to_bos=True)"
+  }
+ },
+ "037": {
+  "path": "record_037_bf16_ce/source/train_gpt.py",
+  "snippets": {
+   "267": "def norm(x: Tensor):\n    return F.rms_norm(x, (x.size(-1),))\n",
+   "284": "class Yarn(nn.Module):\n    def __init__(self, head_dim, max_seq_len):\n        super().__init__()\n        self.head_dim = head_dim\n        self.max_seq_len = max_seq_len\n        self.reset()\n\n    def reset(self):\n        angular_freq = (1 / 1024) ** torch.linspace(0, 1, steps=self.head_dim//4, dtype=torch.float32, device=device)\n        angular_freq = torch.cat([angular_freq, angular_freq.new_zeros(self.head_dim//4)])\n        t = torch.arange(self.max_seq_len, dtype=torch.float32, device=device)\n        theta = torch.outer(t, angular_freq)\n        self.cos = nn.Buffer(theta.cos().to(torch.bfloat16), persistent=False)\n        self.sin = nn.Buffer(theta.sin().to(torch.bfloat16), persistent=False)\n        self.angular_freq = angular_freq\n        self.attn_scale = 0.1\n\n    def apply(self, old_window: int, new_window: int, alpha: int=1, beta: int=32):\n        rotations = args.block_size * old_window * self.angular_freq / (2 * torch.pi)\n        scaling_factor = old_window / new_window\n        interpolation_weight = torch.clamp((rotations - alpha) / (beta - alpha), 0, 1)\n        self.angular_freq *= scaling_factor + interpolation_weight * (1 - scaling_factor)\n        t = torch.arange(self.max_seq_len, dtype=torch.float32, device=self.angular_freq.device)\n        theta = torch.outer(t, self.angular_freq)\n        self.cos.copy_(theta.cos())\n        self.sin.copy_(theta.sin())\n        self.attn_scale *= 0.2 * math.log(new_window / old_window) + 1\n\ndef rotary(x_BTHD: Tensor, cos: Tensor, sin: Tensor):\n    assert cos.size(0) >= x_BTHD.size(-3)\n    cos, sin = (\n        cos[None, : x_BTHD.size(-3), None, :],\n        sin[None, : x_BTHD.size(-3), None, :],\n    )\n    x1, x2 = x_BTHD.chunk(2, dim=-1)\n    y1 = x1 * cos + x2 * sin\n    y2 = x1 * (-sin) + x2 * cos\n    return torch.cat((y1, y2), 3)",
+   "333": "class CausalSelfAttention(nn.Module):\n    _shared_mask_cache: dict = {}\n\n    def __init__(self, dim: int, head_dim: int, num_heads: int):\n        super().__init__()\n        self.num_heads = num_heads\n        self.head_dim = head_dim\n        self.dim = dim\n        self.hdim = num_heads * head_dim\n        assert self.hdim == self.dim\n        std = 0.5 * (self.dim ** -0.5)\n        bound = (3 ** 0.5) * std\n        self.qkvo_w = nn.Parameter(torch.empty(self.hdim, self.dim*4))\n        self.qkvo_w.module = 'attn'\n        with torch.no_grad():\n            self.qkvo_w.view(4, self.hdim, self.dim)[:3].uniform_(-bound, bound)\n            self.qkvo_w.view(4, self.hdim, self.dim)[3].zero_()\n        self.attn_gate = CastedLinear(12, num_heads)\n        self.attn_gate.weight.module = 'attn_gate'\n        self.attn_gate.weight.detach().zero_()\n\n    @classmethod\n    def _get_window_causal_mask(cls, size: int, window: int, device: torch.device) -> Tensor:\n        key = (size, window)\n        if key not in cls._shared_mask_cache:\n            row = torch.arange(size, device=device).unsqueeze(1)\n            col = torch.arange(size, device=device).unsqueeze(0)\n            cls._shared_mask_cache[key] = (col > row) | (col \u003c row - window + 1)\n        return cls._shared_mask_cache[key]\n\n    @classmethod\n    def clear_mask_cache(cls, keep_sizes=None):\n        if keep_sizes is None:\n            cls._shared_mask_cache.clear()\n        else:\n            cls._shared_mask_cache = {k: v for k, v in cls._shared_mask_cache.items() if k[0] in keep_sizes}\n\n    @staticmethod\n    def _extract_actual_seqlens(seqlens: Tensor, total_tokens: int):\n        cum = seqlens[1:]\n        real_mask = torch.ones(cum.numel(), dtype=torch.bool, device=cum.device)\n        real_mask[1:] = cum[1:] > cum[:-1]\n        actual_cum = cum[real_mask]\n        actual_cum = actual_cum[actual_cum > 0]\n        result = actual_cum.tolist()\n        if not result or result[-1] != total_tokens:\n            result.append(total_tokens)\n        return result\n\n    def forward(self, x: Tensor, attn_args: AttnArgs):\n        B, T = x.size(0), x.size(1)\n        assert B == 1\n        assert T % 16 == 0\n        cos, sin = attn_args.cos, attn_args.sin\n        ve, sa_lambdas = attn_args.ve, attn_args.sa_lambdas\n        seqlens, attn_scale, bm_size = attn_args.seqlens, attn_args.attn_scale, attn_args.bm_size\n\n        q, k, v = F.linear(x, self.qkvo_w.view(4, self.hdim, self.dim)[:3].flatten(end_dim=1).type_as(x)).view(B, T, 3 * self.num_heads, self.head_dim).chunk(3, dim=-2)\n        q, k = norm(q), norm(k)\n        q, k = rotary(q, cos, sin), rotary(k, cos, sin)\n        if ve is not None:\n            v = sa_lambdas[0] * v + sa_lambdas[1] * ve.view_as(v)\n        else:\n            v = sa_lambdas[0] * v\n\n        max_len = args.train_max_seq_len if self.training else (args.val_batch_size // (grad_accum_steps * world_size))\n\n        actual_seq_qlen = self._extract_actual_seqlens(seqlens, T)\n        prev_bounds = [0] + actual_seq_qlen[:-1]\n        max_doc_len = max(a - p for a, p in zip(actual_seq_qlen, prev_bounds))\n        attn_mask = self._get_window_causal_mask(max_doc_len, bm_size, x.device)\n\n        y = torch_npu.npu_fusion_attention(\n            q.squeeze(0), k.squeeze(0), v.squeeze(0),\n            head_num=self.num_heads,\n            input_layout=\"TND\",\n            scale=attn_scale,\n            atten_mask=attn_mask,\n            sparse_mode=0,\n            actual_seq_qlen=actual_seq_qlen,\n            actual_seq_kvlen=actual_seq_qlen,\n        )[0].unsqueeze(0)\n\n        y = y.view(B, T, self.num_heads, self.head_dim)\n        y = y * torch.sigmoid(self.attn_gate(x[..., :self.attn_gate.weight.size(-1)])).view(B, T, self.num_heads, 1)\n        y = y.contiguous().view(B, T, self.num_heads * self.head_dim)\n        y = F.linear(y, self.qkvo_w.view(4, self.hdim, self.dim)[3].type_as(y))\n        return y\n\nclass MLP(nn.Module):\n    def __init__(self, dim: int):\n        super().__init__()\n        hdim = 4 * dim\n        self.c_fc = nn.Parameter(torch.empty(dim, hdim))\n        self.c_proj = nn.Parameter(torch.empty(dim, hdim))\n        self.c_fc.module = 'mlp'\n        self.c_proj.module = 'mlp'\n        std = 0.5 * (dim ** -0.5)\n        bound = (3 ** 0.5) * std\n        with torch.no_grad():\n            self.c_fc.uniform_(-bound, bound)\n            self.c_proj.zero_()\n\n    def forward(self, x: Tensor):\n        x = F.linear(x, self.c_fc.T.type_as(x))\n        x = F.relu(x).square()\n        x = F.linear(x, self.c_proj.type_as(x))\n        return x\n\nclass Block(nn.Module):\n    def __init__(self, dim: int, head_dim: int, num_heads: int, layer_idx: int):\n        super().__init__()\n        self.attn = CausalSelfAttention(dim, head_dim, num_heads) if layer_idx not in [0, 7] else None\n        self.mlp = MLP(dim) if layer_idx != 0 else None\n\n    def forward(self, x: Tensor, x0: Tensor, lambdas: Tensor, attn_args: AttnArgs):\n        x = lambdas[0] * x + lambdas[1] * x0\n        if self.attn is not None:\n            x = x + self.attn(norm(x), attn_args)\n        if self.mlp is not None:\n            x = x + self.mlp(norm(x))\n        return x\ndef next_multiple_of_n(v, *, n: int):\n    return next(x for x in range(n, int(v) + 1 + n, n) if x >= v)\n\nclass GPT(nn.Module):\n    def __init__(self, vocab_size: int, num_layers: int, num_heads: int, head_dim: int, model_dim: int, max_seq_len: int):\n        super().__init__()\n        vocab_size = next_multiple_of_n(vocab_size, n=128)\n        self.embed = nn.Embedding(vocab_size, model_dim)\n        self.smear_gate = CastedLinear(12, 1)\n        self.smear_gate.weight.detach().zero_()\n        self.smear_gate.weight.module = 'smear_gate'\n        self.value_embeds = nn.ModuleList([nn.Embedding(vocab_size, model_dim) for _ in range(3)])\n        self.blocks = nn.ModuleList([Block(model_dim, head_dim, num_heads, i) for i in range(num_layers)])\n        self.yarn = Yarn(head_dim, max_seq_len)\n        self.lm_head = CastedLinear(model_dim, vocab_size, use_fp8=False, x_s=(model_dim**0.5)/448, w_s=2**-9, grad_s=1/448)\n        self.lm_head.weight.detach().zero_()\n        assert num_layers % 2 == 0\n        pad = (-num_layers * 6) % dist.get_world_size()\n        self.scalars = nn.Parameter(\n            torch.cat([\n                -1.5 * torch.ones(num_layers),\n                *[torch.tensor([1.0, 0.0]) for _ in range(num_layers)],\n                *[torch.tensor([0.5, 0.5]) for _ in range(num_layers)],\n                torch.zeros(num_layers),\n                torch.ones(pad),\n            ])\n        )\n        for param in self.embed.parameters():\n            param.lr_mul = 75.\n        for param in self.value_embeds.parameters():\n            param.lr_mul = 75.\n        self.lm_head.weight.lr_mul = 1.0\n        self.scalars.lr_mul = 5.0",
+   "490": "        assert input_seq.ndim == 1\n\n        ve = [value_embed(input_seq) for value_embed in self.value_embeds]\n        ve = [None, ve[1], ve[2]] + [None] * (len(self.blocks) - 6) + [ve[0], ve[1], ve[2]]\n        assert len(ve) == len(self.blocks)\n\n        short_bm = ws_short * args.block_size\n        long_bm = ws_long * args.block_size\n        bm_sizes = [None, short_bm, short_bm, short_bm, long_bm, short_bm, short_bm, None, short_bm, short_bm, short_bm, long_bm]\n        assert len(bm_sizes) == len(self.blocks)\n\n        x = self.embed(input_seq)\n\n        smear_lambda = self.scalars[5 * len(self.blocks)]\n        smear_gate_out = smear_lambda * torch.sigmoid(self.smear_gate(x[1:, :self.smear_gate.weight.size(-1)]))\n        x = torch.cat([x[:1], x[1:] + smear_gate_out * x[:-1]])\n        x = x0 = norm(x[None])\n\n        skip_connections = []\n        skip_weights = self.scalars[:(len(self.blocks) // 2)]\n        lambdas = self.scalars[1 * len(self.blocks): 3 * len(self.blocks)].view(-1, 2)\n        sa_lambdas = self.scalars[3 * len(self.blocks): 5 * len(self.blocks)].view(-1, 2)\n\n        n = len(self.blocks) // 2\n\n        for i in range(1, len(self.blocks)):\n            attn_args = AttnArgs(\n                ve=ve[i], sa_lambdas=sa_lambdas[i], seqlens=seqlens,\n                bm_size=bm_sizes[i], cos=self.yarn.cos, sin=self.yarn.sin,\n                attn_scale=self.yarn.attn_scale\n            )\n            if i >= n and i \u003c 11:\n                gate = torch.sigmoid(skip_weights[i - n])\n                x = x + gate * skip_connections.pop()\n            x = self.blocks[i](x, x0, lambdas[i], attn_args)\n            if i \u003c n:\n                skip_connections.append(x)\n\n        x = norm(x)\n        logits = self.lm_head(x)\n        logits = torch.sigmoid(logits / logits.new_tensor(7.5)) * logits.new_tensor(30.0)\n        logits_for_loss = logits.float() if not self.training else logits\n        if self.training:\n            loss = F.cross_entropy(\n                logits_for_loss.view(-1, logits_for_loss.size(-1)),\n                target_seq,\n                reduction=\"sum\",\n            )\n        else:\n            chunk_size = 4096\n            x_2d = logits_for_loss.view(-1, logits_for_loss.size(-1))\n            total_loss = 0.0\n            num_tokens = x_2d.size(0)\n            for start in range(0, num_tokens, chunk_size):\n                end = min(start + chunk_size, num_tokens)\n                total_loss += F.cross_entropy(x_2d[start:end], target_seq[start:end], reduction=\"sum\").item()\n            loss = logits.new_tensor(total_loss / num_tokens)\n        return loss",
+   "709": "    val_tokens: int = 10485760\n    train_batch_size: int = 2048 * 24 * 8\n    train_max_seq_len: int = 128 * 16\n    val_batch_size: int = 4 * 64 * 1024 * 8\n    num_iterations: int = 1640\n    iteration_extension: int = 40\n    cooldown_frac: float = 0.5\n    run_id: str = f\"{uuid.uuid4()}\"\n    val_loss_every: int = 125\n    save_checkpoint: bool = False\n    block_size: int = 128\n    ws_schedule: tuple = (3, 7, 11)\n    ws_validate: int = 13\n    ws_long_validate: int = 20"
+  }
+ },
+ "050o": {
+  "path": "record_050_cautious_wd_adam_optimized/source/train_gpy.py",
+  "snippets": {
+   "36": "\nclass FusedSoftcapCrossEntropy(torch.autograd.Function):\n    @staticmethod\n    def forward(ctx, logits, target):\n        loss, log_prob, sigmoid_saved = torch.ops.codex_ops.fused_softcap_ce_fwd(\n            logits, target, _SOFTCAP_SCALE, _SOFTCAP_CAP\n        )\n        ctx.save_for_backward(sigmoid_saved, log_prob, target)\n        return loss\n\n    @staticmethod\n    def backward(ctx, grad_loss):\n        sigmoid_saved, log_prob, target = ctx.saved_tensors\n        grad_logits = torch.ops.codex_ops.fused_softcap_ce_bwd(\n            grad_loss.contiguous(), sigmoid_saved, log_prob, target,\n            _SOFTCAP_SCALE, _SOFTCAP_CAP,\n        )\n        return grad_logits, None\n\nimport torch.distributed as dist",
+   "537": "def norm(x: Tensor):\n    dim = x.size(-1)\n    key = (dim, x.dtype, x.device)\n    if key not in _rms_norm_gamma_cache:\n        _rms_norm_gamma_cache[key] = torch.ones(dim, dtype=x.dtype, device=x.device)\n    return torch_npu.npu_rms_norm(x, _rms_norm_gamma_cache[key], epsilon=1e-6)[0]\n\n\nclass FusedResidualScale(torch.autograd.Function):\n    \"\"\"Fuse: output = a * x + b * x0 (3 ops → 1 Python dispatch)\"\"\"",
+   "684": "def rotary(x_BTHD: Tensor, cos_full: Tensor, neg_sin_full: Tensor):\n    T = x_BTHD.size(-3)\n    r1 = cos_full[None, :T, None, :]\n    r2 = neg_sin_full[None, :T, None, :]\n    return torch_npu.npu_rotary_mul(x_BTHD, r1, r2)\n\n@dataclass",
+   "703": "class CausalSelfAttention(nn.Module):\n    def __init__(self, dim: int, head_dim: int, num_heads: int):\n        super().__init__()\n        self.num_heads = num_heads\n        self.head_dim = head_dim\n        self.dim = dim\n        self.hdim = num_heads * head_dim\n        assert self.hdim == self.dim, \"num_heads * head_dim must equal model_dim\"\n        std = 0.5 * (self.dim ** -0.5)\n        bound = (3 ** 0.5) * std\n        self.qkvo_w = nn.Parameter(torch.empty(self.dim * 4, self.hdim))\n        self.qkvo_w.label = 'attn'\n        with torch.no_grad():\n            self.qkvo_w[:self.dim * 3].uniform_(-bound, bound)\n            self.qkvo_w[self.dim * 3:].zero_()\n        self.attn_gate = CastedLinear(12, num_heads)\n        self.attn_gate.weight.label = 'attn_gate'\n\n    _shared_mask_cache: dict = {}\n\n    @classmethod\n    def _get_window_causal_mask(cls, size: int, window: int, device: torch.device) -> Tensor:\n        key = (size, window)\n        if key not in cls._shared_mask_cache:\n            row = torch.arange(size, device=device).unsqueeze(1)\n            col = torch.arange(size, device=device).unsqueeze(0)\n            cls._shared_mask_cache[key] = (col > row) | (col \u003c row - window + 1)\n        return cls._shared_mask_cache[key]\n\n    @classmethod\n    def clear_mask_cache(cls, keep_sizes: set[int] | None = None):\n        if keep_sizes is None:\n            cls._shared_mask_cache.clear()\n        else:\n            cls._shared_mask_cache = {k: v for k, v in cls._shared_mask_cache.items() if k[0] in keep_sizes}",
+   "750": "\n    def forward(self, x: Tensor, attn_args: AttnArgs):\n        B, T = x.size(0), x.size(1)\n        assert B == 1, \"varlen sequences requires B == 1\"\n        assert T % 16 == 0\n        cos_full, neg_sin_full = attn_args.cos_full, attn_args.neg_sin_full\n        ve, sa_lambdas, key_shift = attn_args.ve, attn_args.sa_lambdas, attn_args.key_shift\n        seqlens, attn_scale, bm_size = attn_args.seqlens, attn_args.attn_scale, attn_args.bm_size\n\n        q, k, v = fused_scaled_linear(x, self.qkvo_w[:self.dim * 3], sa_lambdas[0]).view(B, T, 3 * self.num_heads, self.head_dim).chunk(3, dim=-2)\n        q, k = norm(q), norm(k)\n        q, k = rotary(q, cos_full, neg_sin_full), rotary(k, cos_full, neg_sin_full)\n        if key_shift:\n            k[:, 1:, :, self.head_dim//4:self.head_dim//2] = k[:, :-1, :, self.head_dim//4:self.head_dim//2]\n            k[:, 1:, :, self.head_dim//4+self.head_dim//2:] = k[:, :-1, :, self.head_dim//4+self.head_dim//2:]\n        if ve is not None:\n            v = v + ve.view_as(v)\n\n        actual_seq_qlen = attn_args.cached_seqlens if attn_args.cached_seqlens is not None else self._extract_actual_seqlens(seqlens, T)\n        prev_bounds = [0] + actual_seq_qlen[:-1]\n        max_doc_len = max(a - p for a, p in zip(actual_seq_qlen, prev_bounds))\n        attn_mask = self._get_window_causal_mask(max_doc_len, bm_size, x.device)\n\n        y = torch_npu.npu_fusion_attention(\n            q.squeeze(0), k.squeeze(0), v.squeeze(0),\n            head_num=self.num_heads,\n            input_layout=\"TND\",\n            scale=attn_scale,\n            atten_mask=attn_mask,\n            sparse_mode=0,\n            pre_tockens=bm_size - 1,\n            next_tockens=0,\n            actual_seq_qlen=actual_seq_qlen,\n            actual_seq_kvlen=actual_seq_qlen,\n        )[0].unsqueeze(0)\n\n        y = y.view(B, T, self.num_heads, self.head_dim)\n        y = fused_gated_output(y, x[..., :self.attn_gate.weight.size(-1)], self.attn_gate.weight, self.num_heads)\n        y = y.reshape(B, T, self.num_heads * self.head_dim)\n        y = fused_scaled_linear(y, self.qkvo_w[self.dim * 3:], sa_lambdas[1])\n        return y\n\n@torch.compile(backend=\"npu\", dynamic=False)\ndef relu_square(x):\n    r = F.relu(x)\n    return r * r\n\n@torch.compile(backend=\"npu\", dynamic=False)\ndef softcap_logits(logits, scale, cap):\n    return torch.sigmoid(logits * scale) * cap\n\nclass MLP(nn.Module):\n    def __init__(self, dim: int):\n        super().__init__()\n        hdim = 4 * dim\n        self.c_fc = nn.Parameter(torch.empty(hdim, dim))\n        self.c_proj = nn.Parameter(torch.empty(hdim, dim))\n        self.c_fc.label = 'mlp'\n        self.c_proj.label = 'mlp'\n        self.c_proj.lr_mul = 2.\n        std = 0.5 * (dim ** -0.5)\n        bound = (3 ** 0.5) * std\n        with torch.no_grad():\n            self.c_fc.uniform_(-bound, bound)\n            self.c_proj.zero_()\n\n    def forward(self, x: Tensor):\n        x = F.linear(x, self.c_fc)\n        x = relu_square(x)\n        x = torch.matmul(x, self.c_proj)",
+   "829": "class FusedAddRMSNorm(torch.autograd.Function):\n    \"\"\"Custom autograd for fused add + RMSNorm.\n    Forward: uses npu_add_rms_norm (single kernel for add + norm)\n    Backward: uses npu_rms_norm_backward (proven to work)\n    \"\"\"\n    @staticmethod\n    def forward(ctx, x, residual, gamma, epsilon):\n        result = torch_npu.npu_add_rms_norm(x, residual, gamma, epsilon)\n        normed = result[0]\n        rstd = result[1]\n        x_sum = result[2]\n        ctx.save_for_backward(x_sum, rstd, gamma)\n        ctx.epsilon = epsilon\n        return normed, x_sum\n\n    @staticmethod\n    def backward(ctx, grad_normed, grad_x_sum):\n        x_sum, rstd, gamma = ctx.saved_tensors\n        dx_sum = torch_npu.npu_rms_norm_backward(grad_normed, x_sum, gamma, rstd)[0]\n        dx_sum = dx_sum + grad_x_sum\n        return dx_sum, dx_sum, None, None\n\n\ndef fused_add_rms_norm(x, residual, gamma, epsilon=1e-6):\n    \"\"\"Returns (normed, x+residual) using fused kernel.\"\"\"\n    return FusedAddRMSNorm.apply(x, residual, gamma, epsilon)\n\n\nclass Block(nn.Module):\n    def __init__(self, dim: int, head_dim: int, num_heads: int, layer_idx: int):\n        super().__init__()\n        self.attn = CausalSelfAttention(dim, head_dim, num_heads) if layer_idx != 6 else None\n        self.mlp = MLP(dim)\n\n    def forward(self, x: Tensor, attn_args: AttnArgs):\n        if self.attn is not None:\n            attn_out = self.attn(norm(x), attn_args)\n            gamma = _get_rms_gamma(x.size(-1), x.dtype, x.device)\n            x_normed, x = fused_add_rms_norm(x, attn_out, gamma, 1e-6)\n        else:\n            x_normed = norm(x)\n        if self.mlp is not None:\n            x = x + self.mlp(x_normed)\n        return x\n\n# -----------------------------------------------------------------------------\n# The main model\n\ndef next_multiple_of_n(v: float | int, *, n: int):\n    return next(x for x in range(n, int(v) + 1 + n, n) if x >= v)\n\nclass GPT(nn.Module):\n    def __init__(self, vocab_size: int, num_layers: int, num_heads: int, head_dim: int, model_dim: int, max_seq_len: int):\n        super().__init__()\n        self.num_layers = num_layers\n        vocab_size = next_multiple_of_n(vocab_size, n=128)\n        self.embed = nn.Embedding(vocab_size, model_dim)\n        self.embed.weight.label = 'embed'\n        self.smear_gate = CastedLinear(12, 1)\n        self.smear_gate.weight.label = 'smear_gate'\n        self.value_embeds = nn.ModuleList([nn.Embedding(vocab_size, model_dim) for _ in range(3)])\n        for embed in self.value_embeds:\n            nn.init.zeros_(embed.weight)\n        for ve in self.value_embeds:\n            ve.weight.label = 'value_embed'\n        self.blocks = nn.ModuleList([Block(model_dim, head_dim, num_heads, i) for i in range(num_layers)])\n        self.yarn = Yarn(head_dim, max_seq_len)\n        use_fp8 = False  # FP8 not available on NPU\n        self.lm_head = CastedLinear(model_dim, vocab_size, use_fp8=use_fp8, x_s=(model_dim**0.5)/448, w_s=2**-9, grad_s=1/448)\n        self.lm_head.weight.label = 'lm_head'\n        pad = (-num_layers * 4 - 3) % dist.get_world_size()\n        self.scalars = nn.Parameter(\n            torch.cat([\n                1.1 * torch.ones(num_layers),\n                0 * torch.ones(num_layers),\n                *[torch.tensor([0.5, 1.0]) for _ in range(num_layers)],\n                torch.zeros(1),\n                0.5*torch.ones(1),\n                -1.5 * torch.ones(1),\n                torch.ones(pad),\n            ])\n        )\n        self.scalars.label = 'scalars'\n        for param in self.embed.parameters():\n            param.lr_mul = 75.\n        for param in self.value_embeds.parameters():\n            param.lr_mul = 75.\n        self.lm_head.weight.lr_mul = 1.0\n        self.scalars.lr_mul = 5.0\n        self.scalars.wd_mul = 0.0",
+   "920": "    def forward(self, input_seq: Tensor, target_seq: Tensor, seqlens: Tensor, ws_short: int, ws_long: int, precomputed_seqlens: list = None):\n        assert input_seq.ndim == 1\n        skip_connections = []\n        skip_in = {3}\n        skip_out = {6}\n        x_backout = None\n        backout_layer = 7\n\n        scalars_bf16 = self.scalars.bfloat16()\n        resid_lambdas = scalars_bf16[: 1 * self.num_layers]\n        x0_lambdas = scalars_bf16[1 * self.num_layers: 2 * self.num_layers]\n        sa_lambdas = scalars_bf16[2 * self.num_layers: 4 * self.num_layers].view(-1, 2)\n        smear_lambda = scalars_bf16[4 * self.num_layers]\n        backout_lambda = scalars_bf16[4 * self.num_layers+1]\n        skip_lambda = self.scalars[4 * self.num_layers+2]\n\n        short_bm = ws_short * args.block_size\n        long_bm = ws_long * args.block_size\n        bm_sizes = [short_bm, short_bm, short_bm, long_bm, short_bm, short_bm, None, short_bm, short_bm, short_bm, long_bm]\n        assert len(bm_sizes) == self.num_layers\n        key_shift = [b==long_bm for b in bm_sizes]\n\n        x = self.embed(input_seq)\n        ve = [value_embed(input_seq) for value_embed in self.value_embeds]\n        ve = [ve[1], ve[2]] + [None] * (self.num_layers - 5) + [ve[0], ve[1], ve[2]]\n        assert len(ve) == self.num_layers\n\n        if hasattr(self, '_normuon_ref') and hasattr(self._normuon_ref, '_pending_ag_infos') and self._normuon_ref._pending_ag_infos:\n            self._normuon_ref.complete_allgather()\n\n        smear_gate_out = smear_lambda * torch.sigmoid(self.smear_gate(x[1:, :self.smear_gate.weight.size(-1)]))\n        x = torch.cat([x[:1], x[1:] + smear_gate_out * x[:-1]])\n        x = x0 = norm(x[None])\n\n        _cached_seqlens = precomputed_seqlens if precomputed_seqlens is not None else CausalSelfAttention._extract_actual_seqlens(seqlens, x.size(1))\n\n        for i in range(self.num_layers):\n            attn_args = AttnArgs(\n                ve=ve[i], sa_lambdas=sa_lambdas[i], seqlens=seqlens,\n                bm_size=bm_sizes[i], cos_full=self.yarn.cos_full,\n                neg_sin_full=self.yarn.neg_sin_full,\n                attn_scale=self.yarn.attn_scale, key_shift=key_shift[i],\n                cached_seqlens=_cached_seqlens,\n            )\n            if i in skip_out:\n                gate = torch.sigmoid(skip_lambda)\n                x = x + gate * skip_connections.pop()\n            if i == 0:\n                x = (resid_lambdas[0] + x0_lambdas[0]) * x\n            else:\n                x = fused_residual_scale(x, x0, resid_lambdas[i], x0_lambdas[i])\n            x = self.blocks[i](x, attn_args)\n            if i in skip_in:\n                skip_connections.append(x)\n            if i == backout_layer:\n                x_backout = x\n\n        x -= backout_lambda * x_backout\n        x = norm(x)\n        if self.training:\n            logits = self.lm_head(x)\n            loss = FusedSoftcapCrossEntropy.apply(\n                logits.view(-1, logits.size(-1)), target_seq\n            )\n        else:\n            chunk_size = 4096\n            x_2d = x.view(-1, x.size(-1))\n            total_loss = 0.0\n            num_tokens = x_2d.size(0)\n            for start in range(0, num_tokens, chunk_size):\n                end = min(start + chunk_size, num_tokens)\n                logits_chunk = self.lm_head(x_2d[start:end])\n                logits_chunk = softcap_logits(logits_chunk, logits_chunk.new_tensor(0.13333333333333333), logits_chunk.new_tensor(30.0))\n                logits_chunk = logits_chunk.float()\n                total_loss += F.cross_entropy(logits_chunk, target_seq[start:end], reduction=\"sum\").item()\n            loss = torch.tensor(total_loss / num_tokens, dtype=torch.float32, device=x.device)\n        return loss",
+   "1149": "        # Pre-compute actual_seqlens on CPU to avoid .tolist() sync on NPU tensor\n        _cpu_cum = _cum_lengths[1:]\n        _real_mask = torch.ones(_cpu_cum.numel(), dtype=torch.bool)\n        _real_mask[1:] = _cpu_cum[1:] > _cpu_cum[:-1]\n        _actual_cum = _cpu_cum[_real_mask]\n        _actual_cum = _actual_cum[_actual_cum > 0]\n        _actual_seqlens = _actual_cum.tolist()\n        if not _actual_seqlens or _actual_seqlens[-1] != num_tokens_local:\n            _actual_seqlens.append(num_tokens_local)\n\n        _inputs = _inputs.to(dtype=torch.int32)\n        _targets = _targets.to(dtype=torch.int64)\n        _cum_lengths = _cum_lengths.to(dtype=torch.int32)\n\n        buf_key = (num_tokens_local, max_num_docs)\n        if buf_key not in _static_bufs:\n            _static_bufs[buf_key] = (\n                torch.empty(num_tokens_local, dtype=torch.int32, device=\"npu\"),\n                torch.empty(num_tokens_local, dtype=torch.int64, device=\"npu\"),\n                torch.empty(max_num_docs, dtype=torch.int32, device=\"npu\"),\n            )\n        static_inputs, static_targets, static_cum = _static_bufs[buf_key]\n        static_inputs.copy_(_inputs, non_blocking=True)\n        static_targets.copy_(_targets, non_blocking=True)\n        static_cum.copy_(_cum_lengths, non_blocking=True)\n\n        new_params = yield (static_inputs, static_targets, static_cum, _actual_seqlens)",
+   "1191": "    val_tokens: int = 10485760\n    train_bs_schedule: tuple = (8 * 2048 * 8, 16 * 2048 * 8, 24 * 2048 * 8)\n    train_bs_extension: int = 24 * 2048 * 8\n    train_max_seq_len: int = 128 * 16\n    val_batch_size: int = 4 * 64 * 1024 * 8\n    num_scheduled_iterations: int = 2050\n    num_extension_iterations: int = 40\n    num_iterations: int = num_scheduled_iterations + num_extension_iterations\n    cooldown_frac: float = 0.55",
+   "1254": "    max_seq_len=args.val_batch_size // (grad_accum_steps * world_size)\n).npu()\nfor m in model.modules():\n    if isinstance(m, (nn.Embedding, nn.Linear)):\n        m.bfloat16()\nfor param in model.parameters():\n    if param.ndim >= 2:\n        param.data = param.data.bfloat16()\nfor param in model.parameters():"
+  }
+ }
+}
+</script>
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+const glyphs = {
+  trend:"M3 18 10 11 14 15 22 5M15 5h7v7",bolt:"M13 2 4 14h7l-1 8 10-12h-8z",
+  cube:'M12 2 3 7v10l9 5 9-5V7z M3 7l9 5 9-5M12 12v10',
+  layers:'m12 2 10 5-10 5L2 7zM2 12l10 5 10-5M2 17l10 5 10-5',
+  code:'m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16',
+  help:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M9 9a3.1 3.1 0 1 1 4.8 2.6q-1.8 1-1.8 2.4M12 17h.01',
+  scan:'M3 8V4q0-1 1-1h4m8 0h4q1 0 1 1v4m0 8v4q0 1-1 1h-4m-8 0H4q-1 0-1-1v-4M7 12h10M7 8h10M7 16h6',
+  plus:'M12 5v14M5 12h14',minus:'M5 12h14',reset:'M3 4v6h6M3.4 10a8.6 8.6 0 1 1 2 8',
+  expand:'M3 9V4q0-1 1-1h5m6 0h5q1 0 1 1v5m0 6v5q0 1-1 1h-5m-6 0H4q-1 0-1-1v-5',
+  collapse:'M9 3v6H3m12-6v6h6M3 15h6v6m6 0v-6h6',
+  label:'M3 4h18v13H10l-5 4v-4H3zM7 9h10M7 12h6',
+  drag:'M4 9c-3 1-3 5 2 7 5 2 12 1 15-2 3-4-4-6-10-6H7m3-3L7 8l3 3M12 3v1M12 15v6',
+  pan:'M2 12h20M12 2v20M5 9l-3 3 3 3m14-6 3 3-3 3M9 5l3-3 3 3M9 19l3 3 3-3',
+  mouse:'M5 9a7 7 0 0 1 14 0v6a7 7 0 0 1-14 0zM12 6v4',
+  pointer:'m4 3 6 17 3-7 7-3zM14 14l6 6',
+  play:'M7 4.5v15l12-7.5z',pause:'M6 5h4v14H6zM14 5h4v14h-4z',
+  prev:'M5 5v14m14-13L9 12l10 6z',next:'M19 5v14M5 6l10 6-10 6z',
+  left:'m15 6-6 6 6 6',right:'m9 6 6 6-6 6',forward:'M4 12h16m-6-6 6 6-6 6',
+  back:'M20 12H4m6-6-6 6 6 6',close:'M6 6l12 12M18 6 6 18'
+};
+function icon(name,size=18) {
+  return `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${glyphs[name]}"/></svg>`;
+}
+document.querySelectorAll('[data-icon]').forEach(el=>el.insertAdjacentHTML('afterbegin',icon(el.dataset.icon,el.closest('.hint')?15:18)));
+
+
+// Source excerpts retain their original (one-based) line numbers.
+const sources=JSON.parse($('sources').textContent);
+const records=[
+  ['001','基线',6],['002','RoPE',6],['004','Muon',6],['009','双路跳连',6],
+  ['010o','优化版',6],['017','长窗跳连',8],['017o','优化版',3],['027','并行优化',5],
+  ['037','BF16 CE',5],['050o','优化版',7]
+];
+const num=n=>n.toLocaleString('en-US'),pad=n=>String(n).padStart(2,'0');
+const version=k=>'R'+Number.parseInt(k,10)+(k.endsWith('o')?' 优化版':'');
+const color={token:'#39caff',pos:'#428dff',attn:'#9082ff',mlp:'#b08bff',norm:'#f591b0',out:'#ffad58',active:'#54f6d3',skip:'#a0afc8',ve:'#629aff'};
+const C=768, M=4*C, Q=C*C;
+// Per model: embedding, optional auxiliary table, block, final norm, output,
+// then the ten substeps. Each range points into the matching NPU source.
+const lines={
+  '001':['94 100 112 114','95 109-110 113-114','64-74 96 116-117','23-26 118','98-100 120-130','23-26 72','33 39-44','41-46','34 46-49','71-72','23-26 73','55 58-59','59-61','56 61-62','72-74'],
+  '002':['119-123 128','','92-103 129-130','47-50 131','122-123 132-141','47-50 101','65-73','71-75','75-77 98-101','98-102','47-50 102','79-87','87-89','89-90','100-103'],
+  '004':['175-179 183 315-317','','148-158 315-317','105-108 186','178-179 187-197','105-108 156','122-130','128-132','132-134 153-156','153-157','105-108 157','136-143','143-145','145-146','156-158'],
+  '009':['210 217-219','','181-193 217-223','223','213-214 225-233','188-191','130-138','136-155','155-157','188-192','191-193','168-176','176-178','178-179','190-193'],
+  '010o':['400 407-409','','366-378 407-413','288-306 413','390-391 414-419','347-363 374','209-222','215-237','237-239','374-376','307-326 376','247-256','241-245 256','257-258','376-378'],
+  '017':['268 280-282','233-249 283-284','217-231 286-292','98-100 294','271-272 295-311','226-229','173-181','180-199','200-202','227-229','230','204-212','212-214','214-215','229-231'],
+  '017o':['298 310-312','263-279 313-314','247-261 321-327','104-112 329','301-302 330-345','256-259','203-213','212-229 316-319','230-232','257-259','260','234-242','113-116 243','244-245','259-261'],
+  '027':['365 416','366 404-406','341-353 418-444','219-222 446','369-370 447-462','348-351','291-297','298-315','317-319','349-351','352','321-336','336-338','338-339','351-353'],
+  '037':['462-466 501-506','466 492-494','442-454 515-526','267-269 528','469-470 528-547','448-451','390-396','398-415','416-420','449-451','452-453','422-437','437-439','439-440','451-454'],
+  '050o':['885-889 942-952','889-893 943-945','857-872 964-977','537-542 977-978','979-996 37-53','863-866','758-765','767-784','786-789','864-867','829-854 867-869','801-818','792-795 818','819','867-872']
+};
+const ranges=s=>s.split(' ').map(r=>r.split('-').map(Number));
+let id='001',r=1,fast=false,stage=false,chapter=0,autoTimer=0;
+let H,D,N,start,ids,overview,inner,total,globalCount,xShape,headShape,ffShape,tied,packed,modern,veMap,skips,windowLayers;
+let inside=false, block=6, selected=7, playing=false, playTimer=0, paused=false;
+const items=()=>inside?inner:overview;
+const current=()=>items()[selected];
+const blockIndex=b=>start+ids.indexOf(b);
+const noAttention=b=>packed&&b===(r===50?7:8);
+function makeItem(short,title,path,tone,params,input,output,ref,description='',formula=''){
+  return {short,title,path,tone,params,input,output,lines:ranges(lines[id][ref]),description,formula};
+}
+function describeBlock(b){
+  const details=[];
+  if(r===4)details.push('Muon 更新本层矩阵，前向结构与 R2 一致。');
+  if(r===9||r===10)details.push('残差流混入初始嵌入，V 与首层 V₁ 混合。');
+  if(packed){
+    if(noAttention(b))details.push('本层省去注意力分支，只执行前馈残差。');
+    else if(r>=27)details.push(windowLayers.includes(b)?(r===50?'长窗，部分 Key 偏移。':'长窗注意力。'):'短窗注意力。');
+    else details.push('注意力窗口逐步扩大。');
+    if(veMap[b]!=null)details.push('注入 VE'+veMap[b]+'。');
+    for(const [a,z] of skips){
+      if(b===z)details.push('接收第 '+a+' 层跳连。');
+      if(b===a)details.push('输出接到第 '+z+' 层。');
+    }
+    if(r===50&&b===8)details.push('本层输出用于末端 Backout。');
+    if(r===37)details.push('第 1 个槽位跳过，沿用源码编号。');
+  }
+  if(fast&&!noAttention(b))details.push(r===17?'复用文档边界和掩码。':'残差加法与归一化联合计算。');
+  return details.join('');
+}
+function buildNetwork(){
+  r=parseInt(id,10);fast=id.endsWith('o');modern=r>=9;packed=r>=17;tied=r<=4;
+  H=modern?6:12;D=C/H;N=r>=37?11:12;
+  ids=Array.from({length:N},(_,j)=>j+(r===37?2:1));
+  start=r===1||packed?2:1;
+  skips=r===50?[[4,7]]:packed?ids.filter(n=>n<=6).map(n=>[n,13-n]):[];
+  windowLayers=r===50?[4,11]:r===37?[5,12]:r===27?[1,5,12]:[];
+  veMap=r===50?{1:1,2:2,9:0,10:1,11:2}:r===37?{2:1,3:2,10:0,11:1,12:2}:packed?{1:0,2:1,3:2,10:0,11:1,12:2}:{};
+  const V=tied||r===17?50257:50304, out=tied?50257:50304, B=packed?'1':'B';
+  xShape='['+B+', T, 768]';headShape=packed?'[T, 6, 128]':'[B, '+H+', T, '+D+']';ffShape='['+B+', T, 3072]';
+  const wordNote=tied?'词元表与输出投影共享权重，参数只计一次。':'输入和输出使用独立的权重。';
+  const prep=r>=37?'Smear 用门控把前一个词元的部分信息混入当前位置，再执行归一化。':modern?'输入先归一化，保留为初始残差 x₀。':r===1?'词元向量与绝对位置向量相加。':'位置通过 Q、K 的旋转引入，无需额外的位置表。';
+  overview=[makeItem('Tok',r>=37?'Embedding + Smear':'Token Embedding',packed?'embed':'transformer.wte',color.token,V*C+(r>=37?12:0),packed?'[T]':'[B, T]',xShape,0,wordNote+prep,'Wte  ['+num(V)+', 768]'+(r>=37?'\nSmear gate  [1, 12]':'')+(r===1?'\nx = Wte[idx] + Wpe[pos]':''))];
+  if(r===1)overview.push(makeItem('Pos','Position Embedding','transformer.wpe',color.pos,1024*C,'[T]','[T, 768]',1,'从可学习的绝对位置表中取前 T 行，广播到所有样本后与词元向量相加。','Wpe  [1,024, 768]\nx = Wte[idx] + Wpe[pos]'));
+  if(packed)overview.push(makeItem('VE','Value Embedding','value_embeds',color.ve,3*V*C,'[T]','3 × [T, 768]',1,'三张独立嵌入表根据输入词元生成额外的值向量。下列层号从 1 开始，VE 编号与代码一致。',[0,1,2].map(i=>'VE'+i+' → Block '+ids.filter(b=>veMap[b]===i).map(pad).join('、')).join('\n')));
+  for(const b of ids){
+    const params=(noAttention(b)?0:4*Q+(r>=37?72:0))+8*Q+(r===17?(noAttention(b)?2:4):(r===9||r===10)?3:0);
+    const layer=makeItem(pad(b),noAttention(b)?'MLP Block':'Transformer Block',(packed?'blocks[':'transformer.h[')+(b-1)+']',noAttention(b)?color.mlp:color.attn,params,xShape,xShape,2,describeBlock(b));
+    layer.block=b;overview.push(layer);
+  }
+  const normDesc=r===50?'先减去第 8 层输出乘以可学习的系数，再做最后一次均方根归一化。':'沿隐藏维度做均方根归一化，保持张量形状不变。这里没有可训练的归一化参数。';
+  overview.push(makeItem('RMS',r===50?'Backout + RMSNorm':'Final RMSNorm',r===50?'x − λ·x₈ → norm':modern?'RMSNorm':'rmsnorm(x)',color.norm,0,xShape,xShape,3,normDesc,'x / √(mean(x²) + ε)'));
+  const note=r===50?'训练用 Ascend C 融合 softcap 与交叉熵。验证仍分块计算并转为 FP32。':r===37?'整批投影后以 BF16 计算训练交叉熵，验证使用 FP32。':r===27?'训练时以 FP32 处理 logits，按通道宽度的平方根调整缩放，再计算交叉熵。':modern?'使用 tanh 将 logits 软限制在 ±30，再计算交叉熵。'+(fast?'使用 NPU 原生交叉熵。':''):'有 targets 时对所有位置计算交叉熵。无 targets 时只投影最后一个位置。';
+  const formula=r>=37?'30 · σ(z / 7.5) → CE':r===27?'30 · σ(z / (7.5√768)) → CE':modern?'30 · tanh(z / 30) → CE':'logits = x · Wteᵀ\n推理  [B, 1, 50,257]';
+  overview.push(makeItem('Head',modern?'LM Head + Loss':'LM Head','lm_head',color.out,tied?0:out*C,xShape,'['+B+', T, '+num(out)+']',4,wordNote+note,formula));
+  globalCount=({17:6,27:64,37:80,50:48})[r]||0;
+  total=overview.reduce((sum,d)=>sum+d.params,globalCount);
+  $('modelInfo').textContent=version(id)+' 共 '+num(total)+' 个独立参数。'+(globalCount?'包含 '+globalCount+' 个单独存放的全局系数槽位（含预留位）。':'')+wordNote+'网格示意张量结构，未加载网络权重。';
+  $('sourcePath').textContent='records/track_1_short_npu/'+sources[id].path;
+}
+function buildInner(){
+  const skip=noAttention(block),gated=r>=37,rotary=r!==1;
+  const head=D+' 维，'+H+' 个头';
+  const mix=packed?(veMap[block]!=null?'另注入 VE'+veMap[block]+' 的值向量。':'本层不注入额外的值嵌入。'):modern?'将当前 V 与首层的 V₁ 按可学习系数混合。':'';
+  const pos=rotary?(modern?'Q、K 先各自归一化，再应用旋转位置编码。':'将旋转位置编码应用于 Q 和 K。'):'位置信息已由输入位置表提供。';
+  const norm='沿最后一个维度归一化，保留原始特征的残差通路。';
+  const pre=modern?'进入本层时，残差流先与初始嵌入 x₀ 做加权混合。':'';
+  const scope=r===17?'各文档独立计算因果注意力，窗口从 128 逐步扩展至 1,792。':packed?'在同一文档内做'+(windowLayers.includes(block)?'长':'短')+'窗口因果注意力。':'每个位置只能访问自身与前面的词元。';
+  const keyShift=r===50&&windowLayers.includes(block)?'长窗层将一部分 K 通道向后错开一位。':'';
+  const after=modern?'合并各头并投影回隐藏维度。':'合并各头并线性投影，注意力分支额外除以 √24，再加入残差流。';
+  const norm2=fast&&r!==17&&!skip?'残差相加与归一化联合执行，同时得到残差和与归一化输出。':skip?pre+'此层跳过注意力，直接对前馈网络输入做归一化。':'对注意力残差相加的结果做归一化，然后进入前馈网络。';
+  const dotted=r>=27?'attn.qkvo_w':modern?'attn.c_q / c_k / c_v':'attn.c_attn';
+  const normFormula='x / √(mean(x²) + ε)';
+  const steps=[
+    ['Norm 1','RMSNorm 1','Pre-Norm',color.norm,[0,xShape,xShape],pre+norm,normFormula],
+    ['QKV',rotary?'QKV + RoPE':'QKV 投影',dotted,color.attn,[3*Q,xShape,'3 × '+headShape],'每头 '+head+'。'+pos+mix+keyShift,'768 → 3 × '+H+' × '+D+(rotary?'\nQ, K ← RoPE(Q, K)':'')],
+    ['Attn',packed?'滑窗因果注意力':'因果自注意力',r<9?'scaled_dot_product_attention':'npu_fusion_attention',color.attn,[0,'3 × '+headShape,headShape],scope+'共 '+H+' 个注意力头，每头 '+D+' 维。','softmax(s · QKᵀ + mask) · V\ns = '+(r>=37?'YaRN 调整的缩放系数':r===27?'0.12':'1 / √'+D)],
+    ['Proj',gated?'门控与输出投影':'输出投影'+(modern?'':'与缩放'),r>=27?'attn.qkvo_w':'attn.c_proj',color.attn,[Q+(gated?72:0),headShape,xShape],(gated?'从输入前 12 个通道计算 6 个 sigmoid 门，分别调节各头。':'')+after,H+' × '+D+' → 768'+(modern?'':'\nattn = c_proj(y) / √24')],
+    ['Add 1','注意力残差','Block.forward',color.skip,[0,'2 × '+xShape,xShape],'把注意力更新加入本层当前残差流，保留送入注意力分支前的特征。','h = x + attn(norm(x))'],
+    ['Norm 2',skip?'前馈 RMSNorm':'RMSNorm 2','Pre-Norm',color.norm,[0,xShape,xShape],norm2,normFormula],
+    ['FC','MLP 升维','mlp.c_fc',color.mlp,[4*Q,xShape,ffShape],'逐位置把通道数扩展为原来的四倍，序列长度不变。','768 → 3,072'],
+    [modern?'ReLU²':'GELU',modern?'ReLU² 激活':'GELU 激活',modern?'relu(x).square()':'F.gelu(x)',color.mlp,[0,ffShape,ffShape],modern?'负数归零，正数取平方。激活之后仍需降维才能做残差相加。':'对扩展后的元素应用 GELU。Φ 是标准正态分布的累积分布函数。',modern?'max(0, x)²':'x · Φ(x)'],
+    ['Down','MLP 降维','mlp.c_proj',color.mlp,[4*Q,ffShape,xShape],'将通道数投影回 768，以便与残差分支逐元素相加。','3,072 → 768'],
+    ['Add 2','前馈残差','Block.forward',color.skip,[0,'2 × '+xShape,xShape],'将前馈网络输出与保留的输入逐元素相加，维度不变。','out = h + mlp(norm(h))']
+  ];
+  inner=steps.map(([short,title,path,tone,shape,desc,formula],slot)=>({...makeItem(short,title,path,tone,...shape,slot+5,desc,formula),slot})).slice(skip?5:0);
+  if(skip)inner[0].short='Norm';
+}
+function stats(){
+  const metrics=inside?
+    [['当前层',pad(block)],['单层参数',(overview[blockIndex(block)].params/1e6).toFixed(2)+'<small>M</small>'],['注意力头',noAttention(block)?0:H],['单头维度',noAttention(block)?'—':D],['MLP 维度','3,072']]:
+    [['总参数量',(total/1e6).toFixed(2)+'<small>M</small>'],['执行层数',N],['注意力头',H],['隐藏维度',C],packed?['注意力层',N-1]:['上下文长度','1,024']];
+  $('stats').innerHTML=metrics.map(([k,v])=>'<div class="metric"><span>'+k+'</span><strong>'+v+'</strong></div>').join('');
+  const legend=inside?(r!==1&&!noAttention(block)?[['#39caff','Q / K 旋转编码']]:[]):r===50?[[color.token,'门控跳连'],[color.norm,'Backout']]:packed?[[color.token,'跨层跳连'],['#a3dfff','VE 注入点']]:modern?[[color.token,'初始嵌入 x₀'],['#a998ff','首层 V₁']]:[];
+  $('routeKey').innerHTML=legend.map(([c,l])=>'<span><i style="color:'+c+'"></i>'+l+'</span>').join('');
+  $('stats').setAttribute('aria-label','独立参数 '+num(total));
+}
+
+function stepButtons() {
+  $('steps').classList.toggle('inner',inside);
+  $('steps').innerHTML=items().map((d,i)=>{
+    const label=d.title+(d.block?' '+d.short:'');
+    return `<button data-select="${i}" title="${label}" aria-label="${label}" style="--tone:${d.tone}" class="${d.block?'':'wide'}">${d.short}</button>`;
+  }).join('');
+}
+function flow() {
+  return `<div class="diagramTitle">内部结构<span>${modern?"ReLU²":"GELU"} · Pre-Norm</span></div>
+    <div class="flow">
+    ${[[packed?'滑窗注意力':'因果自注意力',H+' × '+D,color.attn,0,2],['前馈网络','768 → 3072 → 768',color.mlp,5,6]].slice(noAttention(block)?1:0).map(([title,dims,tone,n,i])=>`
+      <div class="branch">
+        <button class="flowNode norm" data-inside="${n}" title="查看归一化">RMSNorm</button><div class="link"></div>
+        <button class="flowNode" style="--c:${tone}" data-inside="${i}"><span>${title}</span><code>${dims}</code></button>
+        <div class="link"></div><button class="add" data-inside="${n+4}" title="查看残差连接" aria-label="查看${title}残差">${icon('plus',15)}</button>
+      </div>`).join('')}
+    </div>`;
+}
+function explain(d) {
+  const mask=inside && d.slot===2 ? `<div class="mask" aria-label="长度为 8 的因果掩码示例">${Array.from({length:64},(_,i)=>`<i class="${i%8<=i/8 && (!packed||Math.floor(i/8)-i%8<3)?'visible':''}"></i>`).join('')}</div><p class="caption">${packed?"滑窗示意（窗口为 3）":"因果掩码示例"} · 亮色为可见位置</p>`:'';
+  return `<div class="diagramTitle">计算过程</div><p class="explain">${d.description}</p><div class="formula">${d.formula}</div>${mask}`;
+}
+function detail() {
+  const d=current(), [lo,end]=d.lines[0], isHead=!inside && selected===overview.length-1, shared=tied&&isHead;
+  const badge=d.block?`BLOCK ${pad(block)} / ${ids.at(-1)}`:inside?`BLOCK ${pad(block)} · ${pad(selected+1)} / ${inner.length}`:selected<start?'EMBEDDING':'OUTPUT';
+  const caption=inside?'返回整体架构':d.block?'展开 Block':'查看对应源码';
+  $('sourceLine').innerHTML=icon('code',16)+' L'+lo+(end?'–'+end:'');
+  $('detail').innerHTML=`
+    <div>
+      <div class="titleRow"><span class="badge">${badge}</span><div>
+       <button id="prior" class="iconBtn" aria-label="上一个模块" title="上一个模块">${icon('left',16)}</button>
+       <button id="after" class="iconBtn" aria-label="下一个模块" title="下一个模块">${icon('right',16)}</button>
+      </div></div>
+      <h3>${d.title}</h3><div class="layerPath">${d.path}</div>
+      <div class="dims">
+        <div class="dim"><span>输入形状</span><code>${d.input}</code></div>
+        <div class="dim"><span>${isHead?'训练 logits':'输出形状'}</span><code>${d.output}</code></div>
+        <div class="dim"><span>${shared?'新增参数':'参数量'}</span><code class="highlight">${shared?'0 · 与 wte 共享':num(d.params)}</code></div>
+      </div>
+    </div>
+    <div>${d.block?flow():explain(d)}
+      ${d.block&&d.description?'<p class="miniNote">'+d.description+'</p>':''}
+      <div class="moduleActions"><button id="jump">${inside?icon('back',17):''}${caption}${!inside?icon(d.block?'forward':'code',17):''}</button>
+      ${!inside?'<button class="seeDiff" id="seeDiff" title="对比改动前后及用时降幅">'+(r===1?icon('trend',16)+' 优化过程':'看改动 <b>−'+saving(id)+'%</b>')+'</button>':''}</div>
+    </div>`;
+  $('detail').scrollTop=0;
+  $('prior').disabled=$('prev').disabled=selected===0;
+  $('after').disabled=$('next').disabled=selected===items().length-1;
+  $('prior').onclick=()=>step(-1);
+  $('after').onclick=()=>step(1);
+  if($('seeDiff'))$('seeDiff').onclick=()=>switchView('change');
+  $('jump').onclick=()=>inside?setMode(false):d.block?setMode(true):showSource();
+  document.querySelectorAll('[data-inside]').forEach(btn=>btn.onclick=()=>setMode(true,+btn.dataset.inside));
+  [...$('steps').children].forEach((el,i)=>i===selected?el.setAttribute('aria-current','step'):el.removeAttribute('aria-current'));
+}
+function showSource(){
+  const targets=stage?ranges(changes[id].steps[chapter][5]):current().lines;
+  const {path,snippets}=sources[id];
+  $('sourceTitle').textContent=version(id)+' · '+path.split('/').pop();
+  $('sourceTitle').title=path;
+  const body=document.createDocumentFragment();
+  for(const [n,section] of Object.entries(snippets)){
+    const divider=document.createElement('span');
+    divider.className='break';divider.textContent='⋯';body.append(divider);
+    section.split('\n').forEach((line,i)=>{
+      const k=Number(n)+i,row=document.createElement('span'),index=document.createElement('b');
+      row.dataset.line=k;index.textContent=k;
+      row.classList.toggle('marked',targets.some(([a,b=a])=>a<=k&&k<=b));
+      row.append(index,line);body.append(row);
+    });
+  }
+  $('python').replaceChildren(body);
+  $('python').dataset.focus=targets[0][0];
+  stopPlay();stopWalk();$('sourceBox').showModal();locate();
+}
+function locate(){
+  const el=$('python').querySelector('[data-line="'+$('python').dataset.focus+'"]');
+  if(el){const body=el.closest('.modalBody');body.scrollLeft=0;body.scrollTop=el.offsetTop-body.offsetTop-body.clientHeight*.28}
+}
+$('source').onclick=$('sourceLine').onclick=showSource;
+$('locate').onclick=locate;
+$('help').onclick=()=>{stopPlay();stopWalk();$('helpBox').showModal()};
+document.querySelectorAll('dialog').forEach(d=>{
+  d.querySelector('[data-close]').onclick=()=>d.close();
+  d.addEventListener('click',e=>{if(e.target===d)d.close()});
+});
+
+// Orthographic 3D renderer. Keep all boxes, connections and pick targets in
+// world space; the same camera projects geometry and tracks label anchors.
+const canvas=$('scene'), ctx=canvas.getContext('2d');
+const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
+const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const initial={yaw:.51,pitch:.415,zoom:1,dx:0,dy:0};
+let view={...initial},W=0,height=0,res=1,scale=1,ox,oy,ca,sa,cb,sb;
+let hits=[],hover=-1,labelsOn=true,orbit=false,dirty=true,dragging=false,compact=false;
+let highlight=[];
+
+function sizeCanvas(){
+  W=canvas.clientWidth;height=canvas.clientHeight;
+  compact=W<=700 && window.innerWidth<=700;
+  res=Math.min(window.devicePixelRatio||1,2);
+  canvas.width=Math.round(W*res);
+  canvas.height=Math.round(height*res);
+  ctx.setTransform(res,0,0,res,0,0);
+  dirty=true;
+}
+function camera(){
+  ca=Math.cos(view.yaw);sa=Math.sin(view.yaw);
+  cb=Math.cos(view.pitch);sb=Math.sin(view.pitch);
+  const top=compact?89:height<730?76:98, bottom=compact?141:height<730?118:148;
+  // Bound the projected vertical span as the user turns the long stack.
+  // Apply manual zoom afterwards so close-up inspection remains possible.
+  const span=(inside?6.85:4.77)*cb+Math.abs(sb)*((inside?19.2:17.3)*Math.abs(sa)+(inside?3.2:3.8)*Math.abs(ca));
+  const available=Math.max(80,height-top-bottom);
+  const base=Math.min(W/(compact?19.4:20),available/(inside?11.25:10.35),(available-48)/span);
+  scale=base*view.zoom;
+  ox=W/2+view.dx;oy=(height+top-bottom)/2+view.dy;
+}
+function project([x,y,z]){
+  return [ox+scale*(x*ca+z*sa),oy+scale*((z*ca-x*sa)*sb-y*cb)];
+}
+function rgba(hex,a){
+  let rgb=parseInt(hex.slice(1),16);
+  return 'rgba('+(rgb>>16)+','+((rgb>>8)&255)+','+(rgb&255)+','+a+')';
+}
+function mix(a,b,t) {
+  if(t<=0)return a;if(t>=1)return b;
+  let r=0;
+  for(let i=1;i<7;i+=2)r=(r<<8)+Math.round(parseInt(a.slice(i,i+2),16)*(1-t)+parseInt(b.slice(i,i+2),16)*t);
+  return '#'+r.toString(16).padStart(6,'0');
+}
+function line(points,stroke,width=1,fill=null){
+  ctx.beginPath();points.forEach(([x,y],i)=>i?ctx.lineTo(x,y):ctx.moveTo(x,y));
+  if(fill){ctx.closePath();ctx.fillStyle=fill;ctx.fill()}
+  if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=width;ctx.stroke()}
+}
+function dot([x,y],r,c){
+  ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fillStyle=c;ctx.fill();
+}
+function glow([x,y],w,h,tone,alpha){
+  ctx.save();ctx.translate(x,y);ctx.scale(w,h);
+  const grad=ctx.createRadialGradient(0,0,0,0,0,1);
+  grad.addColorStop(0,rgba(tone,alpha));grad.addColorStop(1,rgba(tone,0));
+  ctx.fillStyle=grad;ctx.fillRect(-1,-1,2,2);ctx.restore();
+}
+function floorGrid(){
+  if(Math.abs(sb)<.02) return;
+  const horizon=view.pitch>0?-3.18:3.18;
+  ctx.save();
+  const fade=ctx.createLinearGradient(0,0,0,height);
+  const alpha=Math.min(1,Math.abs(sb)*3);
+  for(const [at,a] of [[0,.01],[.21,.17],[.55,.54],[.82,.47],[1,.01]])fade.addColorStop(at,rgba('#394b68',a*alpha));
+  const extent=Math.min(160,Math.ceil((W+Math.abs(view.dx)*2+height+Math.abs(view.dy)*2)/scale)+12);
+  ctx.beginPath();
+  for(let i=-extent;i<=extent;i++){
+    const s=i*.88, e=extent*.88;
+    ctx.moveTo(...project([s,horizon,-e]));ctx.lineTo(...project([s,horizon,e]));
+    ctx.moveTo(...project([-e,horizon,s]));ctx.lineTo(...project([e,horizon,s]));
+  }
+  ctx.strokeStyle=fade;ctx.lineWidth=.68;ctx.stroke();
+  for(let x=-18;x<=18;x+=3)for(let z=-27;z<=27;z+=3){
+    let p=project([x*.88,horizon,z*.88]);
+    if(p[1]>height*.25 && p[1]<height*.9)dot(p,1,rgba('#6583aa',.48*alpha));
+  }
+  ctx.restore();
+}
+
+// A tile is a schematic matrix surface, never a sampled activation.
+const textures=new Map();
+function texture(tone,cols,rows,kind) {
+  const key=[tone,cols,rows,kind].join();
+  if(textures.has(key))return textures.get(key);
+  const tile=document.createElement('canvas'), unit=16;
+  const w=tile.width=cols*unit,h=tile.height=rows*unit;
+  const c=tile.getContext('2d');
+  const side=kind==='edge', top=kind==='top';
+  let seed=cols*167+rows+9;
+  function noise(){seed=(seed*16807)%2147483647;return seed/2147483647}
+  const g=c.createLinearGradient(0,0,w*.35,h);
+  const dark=mix('#03091a',tone,.18), light=mix('#06102c',tone,side ? .56 : top ? .69 : .39);
+  g.addColorStop(0,light);g.addColorStop(.48,dark);g.addColorStop(1,mix(dark,tone,.30));
+  c.fillStyle=g;c.fillRect(0,0,w,h);
+  for(let y=0;y<rows;y++)for(let x=0;x<cols;x++){
+    const p=noise(), gap=kind==='cells'?2:1;
+    const lit=(kind==='mask'&&x>y) ? .04 : (.12+.21*p+(p>.886 ? .25 : 0)+(y%4===0 ? .08 : 0));
+    c.fillStyle=rgba(tone,lit);
+    c.fillRect(x*unit+gap,y*unit+gap,unit-2*gap,unit-2*gap);
+    if(p>.965 || (kind==='matrix' && p>.90)){
+      c.fillStyle=rgba('#eaffff',.32+noise()*.48);
+      c.fillRect(x*unit+6,y*unit+6,4,4);
+    }
+  }
+  if(kind==='matrix'||side){
+    for(let i=4;i<rows;i+=4){
+      c.fillStyle=rgba(tone,.57);c.fillRect(0,i*unit-1,w,1.5);
+    }
+  }
+  // Edge bevel and specular film.
+  const hi=c.createLinearGradient(0,0,w,0);
+  hi.addColorStop(0,rgba(tone,.53));hi.addColorStop(.09,rgba(tone,.05));
+  hi.addColorStop(.55,rgba(tone,0));hi.addColorStop(.97,rgba(tone,.26));hi.addColorStop(1,rgba('#ffffff',.32));
+  c.fillStyle=hi;c.fillRect(0,0,w,h);
+  if(textures.size>96)textures.clear();
+  textures.set(key,tile);return tile;
+}
+function polygonFill(corners,img,alpha) {
+  const [[x,y],u,,v]=corners;
+  ctx.save();
+  ctx.transform((u[0]-x)/img.width,(u[1]-y)/img.width,(v[0]-x)/img.height,(v[1]-y)/img.height,x,y);
+  ctx.globalAlpha=alpha;ctx.drawImage(img,0,0);
+  ctx.restore();
+}
+function renderBox(b) {
+  const {x,y,z,w,h,d,i,tone,kind}=b;
+  const selectedAmount=highlight[i]||0, hot=i===hover, active=selectedAmount>.5;
+  const col=active?color.active:tone, light=mix(col,'#ffffff',hot ? .83 : active ? .57 : .31);
+  const x0=x-w/2,x1=x+w/2,y0=y-h/2,y1=y+h/2,z0=z-d/2,z1=z+d/2;
+  const fx=sa>=0?x0:x1, fy=sb>=0?y1:y0, fz=ca>=0?z1:z0;
+  const cols=kind==='mask'?8:kind==='cells'?14:20;
+  const rows=kind==='mask'?8:Math.max(6,Math.round(h*(kind==='cells'?3.8:6.3)));
+  const thickness=Math.max(2,Math.round(w*9));
+  const faces=[
+    [Math.abs(sa*cb),[[fx,y1,z0],[fx,y1,z1],[fx,y0,z1],[fx,y0,z0]],cols,rows,kind],
+    [Math.abs(sb),[[x0,fy,z0],[x1,fy,z0],[x1,fy,z1],[x0,fy,z1]],thickness,cols,'top'],
+    [Math.abs(ca*cb),[[x0,y1,fz],[x1,y1,fz],[x1,y0,fz],[x0,y0,fz]],thickness,rows,'edge']
+  ];
+  for(const [angle,points,n,m,face] of faces){
+    if(angle<.002)continue;
+    const q=points.map(project);
+    polygonFill(q,texture(col,n,m,face),face==='edge' ? .96 : active ? .94 : face==='matrix' ? .80 : .9);
+    line([...q,q[0]],rgba(light,hot||active ? .96 : .81),hot||active?1.35:.84);
+    hits.push({i,poly:q});
+  }
+  if(active || hot){
+    const corners=[[fx,fy,fz],[fx,fy,fz===z0?z1:z0],[fx,fy===y0?y1:y0,fz]];
+    corners.forEach(p=>dot(project(p),1.8,'#eaffff'));
+  }
+}
+function sphere(p,i,r,symbol){
+  const [x,y]=project(p), hot=i>=0&&(highlight[i]>.5||i===hover);
+  const radius=clamp(r*scale,7,35),tone=hot?color.active:'#b3c8ee';
+  glow([x,y],radius*2,radius*2,tone,.24);
+  let g=ctx.createRadialGradient(x-radius*.3,y-radius*.4,0,x,y,radius);
+  g.addColorStop(0,mix('#202d46',tone,.4));g.addColorStop(1,'#172238');
+  dot([x,y],radius,g);ctx.lineWidth=1.35;ctx.strokeStyle=tone;ctx.stroke();
+  ctx.fillStyle='#ffffff';ctx.textAlign='center';ctx.textBaseline='middle';ctx.font='500 '+Math.round(radius*1.58)+'px Arial';
+  ctx.fillText(symbol,x,y+.4);
+  if(i>=0)hits.push({i,x,y,radius:radius+3});
+}
+function wire(path,tone,alpha=.65,width=1,dash=false) {
+  const pts=path.map(project);
+  if(dash)ctx.setLineDash([3,4]);
+  line(pts,rgba(tone,alpha),width);
+  ctx.setLineDash([]);
+}
+function bus(x1,x2,y,z,tone,spread=1.35,rows=10){
+  for(let i=0;i<rows;i++){
+    const f=i/(rows-1)-.5;
+    const p=[x1,y+f*spread,z],q=[x2,y+f*spread,z];
+    wire([p,q],tone,.23+(i%3)*.10,.82);
+    const n=(.09+((i*37)%83)/100);
+    dot(project([x1+(x2-x1)*n,p[1],z]),i%3===0?1.7:1,rgba(tone,.86));
+  }
+}
+
+function buildGeometry(){
+  const boxes=[],centers=[],nodes=[];
+  function box(i,x,y,z,w,h,d,tone,kind='matrix'){
+    boxes.push({i,x,y,z,w,h,d,tone,kind});centers[i]=[x,y,z];
+  }
+  if(!inside){
+    if(start===1)box(0,-8,0,0,.56,4.25,3.5,color.token,'cells');
+    else {
+      box(0,-8.32,1.02,0,.56,2.46,3.44,color.token,'cells');
+      if(r===1){
+        box(1,-8.32,-1.53,0,.56,1.58,3.44,color.pos,'cells');
+        nodes.push({i:-1,p:[-6.8,0,0],r:.198});
+      }else{
+        for(let j=0;j<3;j++)box(1,-8.32,-.86-j*.68,0,.56,.53,3.44,color.ve,'cells');
+        centers[1]=[-8.32,-1.54,0];
+      }
+    }
+    ids.forEach((b,j)=>{
+      const i=start+j,lift=highlight[i]||0;
+      let shift=0;
+      for(let k=start;k<start+N;k++)shift+=Math.sign(i-k)*highlight[k]*.47;
+      const x=(j/(N-1)-.5)*10.01-.25+shift,y=lift*.54;
+      const h=4.05+lift*.16,d=3.5+lift*.32;
+      if(!noAttention(b)){
+        box(i,x-.14,y,0,.16,h,d,windowLayers.includes(b)?'#6f9cff':color.attn);
+      }
+      box(i,x+.115,y,0,.22,h,d,color.mlp);
+      centers[i]=[x,y,0];
+    });
+    box(start+N,6.52,0,0,.22,4.05,3.5,color.norm);
+    box(start+N+1,8.14,0,0,.57,4.55,3.75,color.out,'cells');
+  }else{
+    const skip=noAttention(block),offset=skip?5:0;
+    if(!skip){
+      box(0,-8.55,0,0,.22,3.5,2.86,color.norm);
+      for(let k=0;k<3;k++){
+        const y=(1-k)*1.45;
+        box(1,-6.82,y,0,.52,1.14,2.75,color.attn,'cells');
+        if(r!==1&&k<2)box(1,-6.36,y,0,.14,1.14,2.75,color.token,'cells');
+      }
+      for(let k=0;k<H;k++)box(2,-4.22+(k-(H-1)/2)*2.67/H,0,0,1.4/H,2.58,2.58,color.attn,'mask');
+      box(3,-1.82,0,0,.4,3.45,2.84,color.attn);
+      nodes.push({i:4,p:[-.32,0,0],r:.31});
+      centers[1]=[-6.82,0,0];centers[2]=[-4.22,0,0];
+    }
+    box(5-offset,skip?-8:1.04,0,0,.22,3.5,2.86,color.norm);
+    box(6-offset,skip?-4:2.95,0,0,.57,4.95,3.22,color.mlp);
+    box(7-offset,skip?0:4.94,0,0,.22,4.95,3.22,'#c17bff','cells');
+    box(8-offset,skip?4:6.98,0,0,.41,3.45,2.84,color.mlp);
+    nodes.push({i:9-offset,p:[skip?8:8.69,0,0],r:.31});
+    nodes.forEach(n=>centers[n.i]=n.p);
+  }
+  return {boxes,nodes,centers};
+}
+function paths(centers) {
+  if(!inside){
+    if(r===1){
+      for(let i=0;i<2;i++){
+        const [x,y]=centers[i],c=overview[i].tone;
+        bus(x-1.72,x,y,0,c,i?1:1.6,8);
+        for(let j=-2;j<=2;j++){
+          const k=j*.21;
+          wire([[x,y+k,0],[-7.48,y+k,0],[-6.8,k*.35,0]],c,.63);
+        }
+      }
+    }else{
+      const [x,y]=centers[0];
+      bus(x-1.72,x,y,0,color.token,1.7,9);
+      wire([[x+.28,y,0],[-7.1,y,0],[-6.8,0,0]],color.token,.85,1.3);
+      if(packed)bus(-9.96,-8.32,-1.54,0,color.ve,1.52,9);
+    }
+    bus(-6.8,centers[start][0],0,0,color.token,.96,7);
+    for(let i=start;i<start+N-1;i++){
+      const [x,y]=centers[i], [x2,y2]=centers[i+1];
+      for(let k=-4;k<=4;k++)wire([[x,y+k*.39,1.64],[x2,y2+k*.39,1.64]],color.attn,.42,.86);
+    }
+    bus(centers[start+N-1][0],6.52,0,0,color.mlp,2.2);
+    bus(6.52,8.14,0,0,color.norm,2.1);
+    bus(8.14,10.1,0,0,color.out,2.24,13);
+  }else{
+    for(let i=0;i<centers.length-1;i++)bus(centers[i][0],centers[i+1][0],0,0,inner[i].tone,1.33,8);
+    bus(-9.79,centers[0][0],0,0,color.token,.8,5);
+    bus(centers.at(-1)[0],9.86,0,0,color.out,.8,5);
+    const bypass=noAttention(block)?[[-9.3,8,-3.42]]:[[-9.5,-.32,-3.08],[.22,8.69,-3.42]];
+    for(const [a,b,y] of bypass){
+      wire([[a,0,0],[a,y+.25,0],[a+.25,y,0],[b-.25,y,0],[b,y+.25,0],[b,0,0]],'#a6c5f8',.9,1.5);
+      dot(project([a,0,0]),2.7,'#b2cdf8');
+      const mid=(a+b)/2;
+      wire([[mid-.21,y+.13,0],[mid,y,0],[mid-.21,y-.13,0]],'#b9cff4',.95,1.8);
+    }
+  }
+}
+// Cross-layer routes are schematic overlays. Attach their endpoints to the
+// same moving coordinates as the plates, including when selection opens a gap.
+function routes(centers){
+  if(inside||!modern)return;
+  const side=ca>=0?1:-1,z=1.73*side;
+  const route=(left,right,level,c,hot)=>{
+    const [x,u]=centers[left],[y,v]=centers[right],p=[x,u-1.99,z],q=[y,v-1.99,z];
+    const w=hot?2.3:1.25;
+    wire([p,[x,level+.13,z],[x+.13,level,z],[y-.13,level,z],[y,level+.13,z],q],c,hot?1:.77,w);
+    for(const t of [p,q])dot(project(t),hot?3:2,c);
+    const mid=(x+y)/2;
+    wire([[mid-.13,level+.08,z],[mid,level,z],[mid-.13,level-.08,z]],c,.92,w);
+  };
+  if(!packed){
+    for(const [s,y,c] of [[0,-2.95,color.token],[1,-2.56,'#a998ff']]){
+      const [x]=centers[s];
+      wire([[x,-2,z],[x,y,z],[centers[N][0],y,z]],c,.81,1.4);
+      for(let i=s+1;i<=N;i++){
+        const p=[centers[i][0],y,z];
+        wire([p,[p[0],centers[i][1]-2,z]],c,i===selected?1:.6,i===selected?2:1);
+        dot(project(p),1.8,c);
+      }
+    }
+    return;
+  }
+  skips.forEach(([a,b],i)=>{
+    const left=blockIndex(a),right=blockIndex(b),hot=[left,right].includes(selected);
+    route(left,right,-2.37-(skips.length-i)*.225,color.token,hot);
+  });
+  if(r===50)route(blockIndex(8),start+N,-3.05,color.norm,selected===start+N||selected===blockIndex(8));
+  for(const [b,ve] of Object.entries(veMap)){
+    const i=blockIndex(+b),[x,y]=centers[i],p=[x-.14,y+2.04,z];
+    dot(project(p),selected===i?3.8:2.6,'#a3dfff');
+    if(selected===1||i===selected){
+      const level=2.92+ve*.18;
+      wire([[-8.32,-.86-ve*.68,z],[-7.32,-.86-ve*.68,z],[-7.32,level,z],[x-.14,level,z],p],color.ve,.86,1.5,true);
+    }
+  }
+}
+
+function drawModel(){
+  const {boxes,centers,nodes}=buildGeometry();
+  floorGrid();
+  ctx.save();ctx.globalCompositeOperation='lighter';
+  centers.forEach((c,i)=>{
+    const k=highlight[i]||0;
+    const glowColor=k>.5?color.active:items()[i].tone;
+    glow(project(c),scale*(2.05+k*.5),scale*3.8,glowColor,.075+.25*k);
+    if(sb>0)glow(project([c[0],-3.12,0]),scale*2.6,scale*.86,glowColor,(.078+.12*k)*sb);
+  });
+  ctx.restore();
+  paths(centers);
+  // Disjoint slabs can be painted back-to-front along X, then by stack height.
+  const parts=[...boxes,...nodes.map(n=>({...n,x:n.p[0],y:n.p[1]}))];
+  parts.sort((a,b)=>a.x===b.x?(a.y-b.y)*Math.sign(sb):(b.x-a.x)*Math.sign(sa));
+  for(const b of parts){
+    if(b.p)sphere(b.p,b.i,b.r,'+');
+    else renderBox(b);
+  }
+  routes(centers);
+  if(labelsOn)annotations(boxes);
+  if(!compact)axes();
+}
+
+// Project readable callouts separately so text stays upright during orbit.
+function annotations(boxes){
+  const small=compact||W<780, fs=compact?11:W>=1250?15:13;
+  const blockId=overview[hover]?.block?hover:blockIndex(block);
+  const blockLabel=overview[blockId].short;
+  const vertical=Math.abs(ca)<.55;
+  const name=noAttention(overview[blockId].block)?'MLP only':r===4?'Muon · Block':fast?'NPU · Block':'Transformer Block';
+  const specs=inside?inner.flatMap((d,i)=>{
+    const title=['RMSNorm 1',r===1?'Q · K · V':'QKV + RoPE',(packed?'Window':'Causal')+' Attention × '+H,r>=37?'Gate + Proj':'Projection','',noAttention(block)?'RMSNorm':'RMSNorm 2','MLP ↑',modern?'ReLU²':'GELU','MLP ↓',''][d.slot];
+    return title?[[i,title,[0,2,5,7].includes(d.slot)?-1:1,d.short]]:[];
+  }):[
+    [0,r>=37?'Embed + Smear':'Token Embedding',-1,'Token'],
+    ...(start===2?[[1,packed?'Value Embedding × 3':'Position Embedding',1,packed?'VE × 3':'Position']]:[]),
+    [blockId,name+' '+blockLabel,-1,(noAttention(overview[blockId].block)?'MLP ':'Block ')+blockLabel],
+    [start+N,r===50?'Backout + Norm':'RMSNorm',1,'Norm'],[start+N+1,r===50?'Head + Fused CE':modern?'Head + Loss':'LM Head',-1,'Head']
+  ];
+  const labels=[];
+  for(let [i,name,side,short] of specs){
+    if((small||vertical) && short)name=short;
+    const active=selected===i, col=active?color.active:items()[i].tone;
+    let anchor=null;
+    for(const b of boxes.filter(b=>b.i===i)){
+      for(const dz of [-.5,.5]){
+        const p=project([b.x,vertical?b.y:b.y-side*b.h/2,b.z+dz*b.d]);
+        const axis=vertical?0:1;
+        if(!anchor||p[axis]*side>anchor[axis]*side)anchor=p;
+      }
+    }
+    if(!anchor || anchor[0]<0 || anchor[0]>W || anchor[1]<0 || anchor[1]>height)continue;
+    ctx.font=(active?'600 ':'500 ')+fs+'px "Segoe UI", sans-serif';
+    const width=Math.ceil(ctx.measureText(name).width)+(compact?12:23);
+    const gap=clamp(scale*.98,compact?24:36,68);
+    const upper=compact?101:height<730?93:112, lower=height-(compact?154:height<730?124:156);
+    const x=vertical?clamp(anchor[0]+side*(gap+width/2),width/2+7,W-width/2-7):anchor[0];
+    const y=clamp(anchor[1]+(vertical?0:side*gap),upper,lower);
+    labels.push({i,name,side,col,active,width,anchor,x,y});
+  }
+  for(let side of [-1,1]){
+    const h=compact?22:28;
+    const axis=vertical?'y':'x';
+    const span=l=>vertical?h:l.width;
+    const row=labels.filter(l=>l.side===side).sort((a,b)=>a[axis]-b[axis]);
+    let min=vertical?(compact?100:92):(compact?7:18);
+    for(const l of row){
+      l[axis]=Math.max(min+span(l)/2,l[axis]);min=l[axis]+span(l)/2+5;
+    }
+    let max=vertical?height-(compact?142:114):W-(compact?7:18);
+    for(const l of row.reverse()){
+      l[axis]=Math.min(max-span(l)/2,l[axis]);max=l[axis]-span(l)/2-5;
+    }
+    for(const l of row){
+      const {i,anchor,active,name,x,y,width,col}=l;
+      if(x-width/2<0 || Math.abs(anchor[0]-x)>W*.34 && !active)continue;
+      const end=vertical?[x-side*width/2,y]:[x,y-side*h/2];
+      const elbow=vertical?[(end[0]+anchor[0])*.5,anchor[1]]:[anchor[0],(end[1]+anchor[1])*.5];
+      line([anchor,elbow,end],rgba(col,active ? .91 : .7),1.1);
+      dot(anchor,3.4,'#101c2b');dot(anchor,2.4,col);
+      ctx.beginPath();ctx.roundRect(x-width/2,y-h/2,width,h,6);
+      ctx.fillStyle=active?'#123332f5':'#101724eb';ctx.fill();
+      ctx.lineWidth=1;ctx.strokeStyle=rgba(col,active ? .53 : .25);ctx.stroke();
+      ctx.textAlign='center';ctx.textBaseline='middle';
+      ctx.font=(active?'600 ':'500 ')+fs+'px "Segoe UI", sans-serif';
+      ctx.fillStyle=active?col:mix(col,'#ffffff',.54);ctx.fillText(name,x,y+.5);
+      hits.push({i,rect:[x-width/2,y-h/2,width,h]});
+    }
+  }
+}
+function axes(){
+  const x=W<900?47:65,y=height-(height<730?129:157),r=22;
+  const basis=[[ca,-sa*sb,'#ee7d8e','X'],[0,-cb,'#68ddbb','Y'],[sa,ca*sb,'#73adff','Z']];
+  // Axes in this view follow the actual world coordinate system.
+  for(const [dx,dy,tone,name] of basis){
+    const len=Math.hypot(dx,dy);
+    if(len<.14)continue;
+    const ex=x+dx*r,ey=y+dy*r;
+    line([[x,y],[ex,ey]],tone,1.6);dot([ex,ey],2.45,tone);
+    ctx.fillStyle=tone;ctx.textAlign='center';ctx.textBaseline='middle';ctx.font='11px Consolas,monospace';ctx.fillText(name,ex+10*dx/len,ey+10*dy/len);
+  }
+  dot([x,y],3,'#b5c3db');
+}
+function hit(x,y){
+  for(let k=hits.length-1;k>=0;k--){
+    const h=hits[k];
+    if(h.rect){
+      const [rx,ry,w,rh]=h.rect;
+      if(x>=rx&&x<=rx+w&&y>=ry&&y<=ry+rh)return h.i;
+    }else if(h.poly){
+      let inFace=false;
+      for(let i=0,j=3;i<4;j=i++){
+        let [u,v]=h.poly[i],[a,b]=h.poly[j];
+        if((v>y)!==(b>y)&&x<(a-u)*(y-v)/(b-v)+u)inFace=!inFace;
+      }
+      if(inFace)return h.i;
+    }else if(Math.hypot(x-h.x,y-h.y)<=h.radius)return h.i;
+  }
+  return -1;
+}
+let lastTime=0;
+function frame(now){
+  const dt=Math.min(now-lastTime,50);lastTime=now;
+  if(!stage&&orbit&&!dragging&&!document.querySelector('dialog[open]')){
+    view.yaw+=dt*.00032;dirty=true;
+  }
+  for(let i=0;i<highlight.length;i++){
+    const v=+(selected===i),diff=v-highlight[i];
+    if(diff){
+      highlight[i]=reduced||Math.abs(diff)<.008?v:highlight[i]+diff*(1-Math.exp(-dt/72));
+      dirty=true;
+    }
+  }
+  if(!stage&&dirty&&W&&height){
+    ctx.clearRect(0,0,W,height);ctx.lineJoin='round';ctx.lineCap='round';
+    camera();hits=[];drawModel();dirty=false;
+  }
+  requestAnimationFrame(frame);
+}
+
+
+// Aggregates from records/track_1_short_npu/*/logs. hitMin is the mean
+// first observed val_loss <=3.28, min is the full logged training budget.
+const results={
+ "001": {
+  "n": 3,
+  "steps": 19560,
+  "loss": 3.2505,
+  "min": 104.722936,
+  "ms": 321.24,
+  "hitSteps": 15583,
+  "hitMin": 83.431886
+ },
+ "002": {
+  "n": 3,
+  "steps": 9536,
+  "loss": 3.2356,
+  "min": 61.595239,
+  "ms": 387.55,
+  "hitSteps": 8960,
+  "hitMin": 57.888633
+ },
+ "004": {
+  "n": 8,
+  "steps": 6200,
+  "loss": 3.2779,
+  "min": 40.428525,
+  "ms": 391.88,
+  "hitSteps": 6144,
+  "hitMin": 40.063275
+ },
+ "008": {
+  "n": 3,
+  "steps": 4578,
+  "loss": 3.2774,
+  "min": 36.596006,
+  "ms": 480.68,
+  "hitSteps": 4552,
+  "hitMin": 36.387061
+ },
+ "009": {
+  "n": 3,
+  "steps": 3200,
+  "loss": 3.2771,
+  "min": 31.832394,
+  "ms": 598.73,
+  "hitSteps": 3200,
+  "hitMin": 31.832394
+ },
+ "010": {
+  "n": 6,
+  "steps": 3242,
+  "loss": 3.2773,
+  "min": 33.959578,
+  "ms": 630.44,
+  "hitSteps": 3242,
+  "hitMin": 33.959578
+ },
+ "010o": {
+  "n": 1,
+  "steps": 3242,
+  "loss": 3.2793,
+  "min": 16.0275,
+  "ms": 297.54,
+  "hitSteps": 3242,
+  "hitMin": 16.0275
+ },
+ "017": {
+  "n": 6,
+  "steps": 1490,
+  "loss": 3.2773,
+  "min": 19.717469,
+  "ms": 799.36,
+  "hitSteps": 1490,
+  "hitMin": 19.717469
+ },
+ "017o": {
+  "n": 1,
+  "steps": 1490,
+  "loss": 3.2786,
+  "min": 7.628433,
+  "ms": 309.26,
+  "hitSteps": 1490,
+  "hitMin": 7.628433
+ },
+ "021": {
+  "n": 3,
+  "steps": 1770,
+  "loss": 3.179,
+  "min": 29.5537,
+  "ms": 1007.51,
+  "hitSteps": 1375,
+  "hitMin": 22.906467
+ },
+ "027": {
+  "n": 4,
+  "steps": 1750,
+  "loss": 3.2753,
+  "min": 12.580521,
+  "ms": 431.33,
+  "hitSteps": 1750,
+  "hitMin": 12.580521
+ },
+ "035": {
+  "n": 3,
+  "steps": 1680,
+  "loss": 3.2757,
+  "min": 10.769067,
+  "ms": 384.61,
+  "hitSteps": 1680,
+  "hitMin": 10.769067
+ },
+ "037": {
+  "n": 6,
+  "steps": 1680,
+  "loss": 3.2756,
+  "min": 9.342475,
+  "ms": 333.66,
+  "hitSteps": 1680,
+  "hitMin": 9.342475
+ },
+ "050": {
+  "n": 3,
+  "steps": 2090,
+  "loss": 3.2656,
+  "min": 9.380622,
+  "ms": 269.3,
+  "hitSteps": 2090,
+  "hitMin": 9.380622
+ },
+ "050o": {
+  "n": 1,
+  "steps": 2090,
+  "loss": 3.2727,
+  "min": 4.285,
+  "ms": 123.01,
+  "hitSteps": 2090,
+  "hitMin": 4.285
+ }
+};
+// Each chapter names its drawing, two captions, interpretation, code lines
+// and the location in the 3D viewer. Baselines are explicit, never inferred
+// from adjacency in the UI.
+const changes={
+  '002':{from:'001',title:'把位置信息移入注意力',note:'R1 用末 19 步均时估算时间。两版只统计主进程验证损失。',steps:[
+    ['位置编码','rope','词嵌入与可学习的绝对位置向量相加，作为第一个 Block 的输入。','删除位置表。在每层注意力内按位置旋转 Q 和 K，V 保持原样。','删除 1,024 × 768 的位置表，减少 786,432 个参数。每个注意力头仍为 64 维，位置差异现在由查询与键的点积体现。','65-74 19-45','qkv'],
+    ['学习率','lr','峰值为 0.0006，预热后采用余弦衰减，末端保留 10%。','峰值提高到 0.0018，经过预热、恒定阶段和线性衰减。','单步从 321 ms 增至 388 ms。更少的达标步数抵消了单步开销。这个对比同时改变了位置编码和学习率。','277-285','block']
+  ]},
+  '004':{from:'002',title:'按参数类型分配优化器',note:'包含 R3 引入 Muon 和 R4 的后续改进。R2 只统计主进程，R4 已跨进程平均。',steps:[
+    ['参数分组','optim','所有参数交给同一个 AdamW 优化器，输入和输出共享权重。','隐藏层矩阵由 Muon 更新，共享的词表权重继续使用 AdamW。','两版前向结构相同。变化发生在反向传播后，84,934,656 个隐藏矩阵参数改用 Muon 更新，38,597,376 个共享参数仍由 AdamW 处理。','315-318','block'],
+    ['矩阵更新',['梯度 G|一阶和二阶矩|逐元素调整步长|更新权重 W','梯度 G + 动量|拆分 Q、K、V 矩阵|5 次 Newton–Schulz|缩放并更新 W'],'AdamW 用梯度的一阶、二阶矩估计逐元素步长。','Muon 将合并的 QKV 梯度分成三块，分别近似正交化。','单步开销只增加约 1%，首次达标平均少了约 2,816 步。此处展示的是训练更新，不会在推理时新增网络层。','46-73 30-42','qkv']
+  ]},
+  '009':{from:'008',title:'让后续层复用早期信息',note:'R8 和 R9 的权重已解绑。R9 增加 36 个可训练混合系数，并对 Muon 动量预热。',steps:[
+    ['嵌入跳连','x0','每层接收前一层的输出，初始嵌入沿主路径逐层传递。','每层额外读取初始嵌入 x₀，用两个标量与当前隐藏状态加权混合。','每个 Block 计算 a·x + b·x₀ 后再执行注意力。这个跨层连接与 Block 内原有的两条残差连接同时存在。','181-193 217-223','block'],
+    ['Value 复用','v1','每层用自身投影得到的 V 参与注意力。','各层都能读取第一次投影的 V₁，按比例与本层 V 混合。','每层的值向量变为 (1−λ)V + λV₁。λ 是单独学习的标量。这里复用的是首层 V，后续 R17 才使用额外的词表。','126-138','qkv'],
+    ['输出限幅','logits','线性输出直接进入交叉熵。','先计算 30 · tanh(z / 30)，再计算交叉熵。','在零点附近几乎保持线性，在两端逐渐趋近 ±30，限制极端 logits。实测降幅包含跳连和动量预热的共同作用。','225-233 449-451','head']
+  ]},
+  '010o':{from:'010',title:'合并残差与归一化计算',note:'同一 R10 的两种实现。保持 12 层、6 头和 3,242 步，优化版有一份独立日志。',steps:[
+    ['残差相加',['残差流 x · 注意力输出|逐元素相加|单独 RMSNorm|MLP','残差流 x · 注意力输出|NpuResidualAddNorm|同时返回和与归一化值|MLP'],'残差相加后，前馈网络再读取结果进行归一化。','联合执行相加与归一化，一次返回两条路径所需的结果。','前馈层仍然需要归一化后的输入，第二次残差相加仍然需要原始的和。优化改变了执行方式，保留了两条数据路径。','307-326 373-378','norm'],
+    ['QK 与旋转',['投影 Q、K|分别归一化|分块旋转和拼接|因果注意力','投影 Q、K|npu_rms_norm|npu_rotary_mul|npu_fusion_attention'],'通用张量操作计算旋转位置编码。','使用 NPU 的 RMSNorm、旋转和注意力算子。','位置编码的含义不变。通过原生算子执行常见的张量计算，减少中间操作。','215-238','qkv'],
+    ['输出损失',['线性输出|tanh 软限幅|转 FP32|通用交叉熵','线性输出|编译 softcap|转 FP32|NPU 原生交叉熵'],'以通用算子执行限幅和交叉熵。','编译限幅操作，使用原生交叉熵。','R10 优化版仍分开执行限幅与损失。R50 优化版进一步将二者放入一个自定义算子。','390-391 414-419','head']
+  ]},
+  '017':{from:'010',title:'跨层跳连与长序列注意力',note:'R11–16 缺少独立 NPU 记录。每步 524,288 个 token，达标训练量约从 17.00 亿降至 7.81 亿。',steps:[
+    ['跨层跳连','unet','相邻层依次传递隐藏状态，各层能读取初始嵌入。','前六层保存输出，后六层按相反顺序取出，与当前残差流相加。','从第 1 层到第 12 层、从第 2 层到第 11 层，依此配对。每条跳连有独立的可学习权重，保留原有的层内残差。','286-292','skip'],
+    ['值嵌入','ve','后续注意力层复用首层计算的 V₁。','三张独立的 Value Embedding 表只注入前三层和最后三层。','VE0 对应第 1、10 层，VE1 对应第 2、11 层，VE2 对应第 3、12 层。模型参数增加，但达到相同目标所需的训练量下降。','233-249 173-181','ve'],
+    ['滑动窗口','mask','1,024 个位置内，每个词元可以访问此前所有位置。','把多个文档打包，在各自的因果窗口内访问前文。','每进程训练序列为 32,768 个 token。文档内窗口随训练从 128 扩大至 1,792。上图用 12 个位置示意可见范围。','183-198 602-604','attn'],
+    ['省去注意力',['Block 08 输入|预归一化 + 注意力|残差相加|预归一化 + MLP + 残差','Block 08 输入|混合初始嵌入|预归一化 + MLP|残差相加'],'第 8 层同时执行注意力和前馈网络。','第 8 层只执行输入混合与前馈残差。','删去该层的 Q、K、V 与输出投影，减少 2,359,296 个矩阵参数。其余 11 个注意力层继续工作。','217-231','mlp']
+  ]},
+  '017o':{from:'017',title:'在所有注意力层之间复用掩码',note:'R17 网络拓扑和步数保持不变。优化还包括编译逐元素运算和 DDP 静态图。',steps:[
+    ['掩码复用','reuse','各注意力层分别解析文档边界，再按尺寸查找缓存的窗口掩码。','在 Block 循环之前计算一次边界与掩码，传给各个注意力层。','同一批次中的文档边界不随层变化。提前解析后，11 个注意力层复用结果。原版已有掩码缓存，省去的是重复解析与查找。','316-327 215-229','attn'],
+    ['原生算子',['通用 RMSNorm|手动旋转 Q、K|注意力 · 模式 0|通用损失函数','npu_rms_norm|npu_rotary_mul|注意力 · 模式 4|NPU 原生交叉熵'],'使用通用运算组合完成归一化、位置旋转与损失计算。','在对应位置调用 NPU 原生算子，调整注意力掩码处理。','这些操作分布在不同层和输出端。网络仍有 12 个 Block，第 8 层仍只执行前馈网络。','104-112 156 217-229 331-334','qkv'],
+    ['分布式执行',['模型副本|常规 DDP|梯度同步|优化器更新','模型副本|DDP 静态图|梯度桶共享存储|优化器更新'],'按常规 DDP 路径执行分布式训练。','设置 static_graph 和 gradient_as_bucket_view。','固定每轮使用的计算图，让梯度直接使用通信桶的存储。历史日志没有单独测量这一项带来的收益。','603','block']
+  ]},
+  '027':{from:'021',title:'减小批量并重叠梯度通信',note:'R21 在第 1,375 步已达标，跑完耗时 29.55 分钟。跨过 R22–26，不能将全部收益归给一个内核。',steps:[
+    ['每步批量','batch','16 个进程，每进程 49,152 个 token，全局每步 786,432 个。','每进程改为 24,576 个 token，全局每步 393,216 个。','每步训练量减半，耗时降到原来的约 43%。按每步 token 数除以平均步时估算，整体吞吐提高 16.8%。','532-535','block'],
+    ['通信分片',['梯度同步|分配参数更新|Muon 更新|收集更新结果','异步 ReduceScatter|分片梯度就绪|本地 Muon 更新|异步 AllGather'],'各进程同步梯度，分工更新参数后再收集更新。','将梯度按分片归约，完成分片更新后异步收集权重。','按就绪顺序让通信和计算交错进行。该 NPU 版使用 PyTorch 实现对称矩阵计算，没有直接运行 GPU 版 Triton 内核。','160-174 209-214','block'],
+    ['文档对齐','docs','按固定偏移切分连续 token 流，起点可能位于文档中间。','查找文档开始位置，使各进程的小批次尽量从文档边界开始。','模型在每篇文档内执行因果注意力。按边界取样让样本开头更完整。图中不同颜色代表相邻文档。','494-515 643','attn']
+  ]},
+  '037':{from:'035',title:'改变输出层与交叉熵的计算方式',note:'两版均跑 1,680 步，每步 393,216 个 token。包含 R36 的通信调整，验证损失仍按 FP32 计算。',steps:[
+    ['输出投影','chunks','每进程 24,576 个 token，按 4,096 一块循环投影和计算损失。','一次投影全部位置，训练时对整批 logits 计算一次交叉熵。','训练路径从六个分块改为整体计算。步数和每步训练量保持不变，全程平均步时降低约 51 ms。','528-545','head'],
+    ['数据精度',['分块 LM Head|转为 FP32|sigmoid 软限幅|FP32 交叉熵','整批 LM Head|BF16 软限幅|BF16 交叉熵'],'训练 logits 提前转换为 FP32。','训练 logits 保留 BF16，验证路径再转 FP32。','相同数量的 BF16 元素只占 FP32 一半的存储空间。由于分块策略也发生变化，这不能直接推算训练峰值显存。','529-545','head']
+  ]},
+  '050o':{from:'050',title:'融合损失计算与残差归一化',note:'同一 R50 的工程优化。峰值分配显存从 28,538 降到 18,103 MiB。R49 → R50 主线用时仅下降 1.02%。',steps:[
+    ['融合损失',['LM Head|30 · σ(z / 7.5)|转 FP32|交叉熵','LM Head|融合 Softcap + CE|返回训练损失'],'线性投影后依次执行软限幅、精度转换与交叉熵。','用自定义 Ascend C 算子联合计算 softcap 和交叉熵，反向也有专用实现。','融合路径用于训练。验证时仍分块计算，投影和限幅后按 FP32 评估。两版均训练 2,090 步。','979-996 37-53','head'],
+    ['融合残差',['残差 + 注意力输出|保存相加结果|RMSNorm|MLP','残差 + 注意力输出|npu_add_rms_norm|同时返回两路结果|MLP'],'先相加，再对结果单独归一化。','一次调用同时返回残差和与归一化向量。','两条残差路径都被保留。第 7 层没有注意力分支，所以这里用第 4 层展示融合算子。','863-871 829-854','norm'],
+    ['权重与缓存',['读取 token|分配设备张量|逐层提取文档边界|矩阵按需转换精度','读取 token|复用输入缓冲区|预计算文档边界|二维权重常驻 BF16'],'在计算过程中执行张量转换和文档边界解析。','复用输入缓冲区、提前准备文档边界，二维权重使用 BF16 存储。','这组改动同时涉及数据加载、参数存储和旋转位置编码，模型仍是 11 层，参数数量不变。','1149-1175 1254-1262','token']
+  ]}
+};
+function saving(key){
+  const metric=key.endsWith('o')?'min':'hitMin';
+  return (100*(1-results[key][metric]/results[changes[key].from][metric])).toFixed(2);
+}
+
+
+// Small, paired diagrams deliberately use the same scale on both sides.
+function diagram(kind,after){
+  const main=after?'#5befce':'#91a5d0',soft='#9baeca',blue='#5db6ff',violet='#b49bff',amber='#f7b677';
+  let shapes='';
+  const label=(x,y,s,c='#dfebff',size=14)=>shapes+='<text x="'+x+'" y="'+y+'" text-anchor="middle" dominant-baseline="middle" fill="'+c+'" font-size="'+size+'">'+s+'</text>';
+  const box=(x,y,w,h,c,fill=.12,rad=7)=>shapes+='<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+rad+'" fill="'+c+'" fill-opacity="'+fill+'" stroke="'+c+'" stroke-opacity=".6"/>';
+  const node=(x,y,w,s,c=main,h=32)=>{box(x-w/2,y-h/2,w,h,c);label(x,y+1,s,c)};
+  const path=(d,c=soft,w=1.5,dash=false)=>shapes+='<path d="'+d+'" stroke="'+c+'" stroke-width="'+w+'" fill="none" stroke-linecap="round" stroke-linejoin="round" '+(dash?'stroke-dasharray="4 5"':'')+'/>';
+  const arrow=(x,y,x2,y2,c=soft)=>{
+    path('M'+x+' '+y+' L'+x2+' '+y2,c);
+    const a=Math.atan2(y2-y,x2-x);
+    for(const t of [-.55,.55])path('M'+x2+' '+y2+'l'+(-6*Math.cos(a+t))+' '+(-6*Math.sin(a+t)),c);
+  };
+  const seq=(n,fn)=>{for(let i=0;i<n;i++)fn(i)};
+  const series=(data,c)=>{
+    const points=data.map((y,i)=>[47+i*275/(data.length-1),y]);
+    path('M'+points.map(p=>p.join(' ')).join(' L'),c,2.7);
+  };
+  if(Array.isArray(kind)){
+    const rows=kind[+after].split('|'),dy=rows.length===4?57:72,base=120-(rows.length-1)*dy/2;
+    rows.forEach((s,i)=>{
+      const y=base+i*dy;
+      if(i)arrow(180,y-dy+18,180,y-19);
+      node(180,y,252,s,i===0?blue:i===rows.length-1?amber:main,36);
+    });
+  }else if(kind==='rope'){
+    if(!after){
+      node(95,39,126,'词嵌入',blue);node(265,39,126,'绝对位置',violet);
+      path('M95 55V91H265V55');arrow(180,91,180,103);
+      node(180,121,44,'+',main);arrow(180,138,180,178);node(180,198,168,'Block 输入',main);
+    }else{
+      node(180,26,126,'词嵌入',blue);
+      path('M180 42V58M66 58H294');seq(3,j=>{let x=66+114*j;arrow(x,58,x,76);node(x,94,76,'QKV'[j],violet);arrow(x,111,x,132);node(x,150,90,j===2?'保持 V':'RoPE',j===2?soft:main);path('M'+x+' 166V185')});
+      path('M66 185H294');arrow(180,185,180,193);node(180,212,145,'注意力',main);
+    }
+  }else if(kind==='lr'||kind==='logits'){
+    let lr=kind==='lr';
+    const samples=Array.from({length:121},(_,i)=>{
+      const t=i/120,z=t*100-50;
+      if(lr)return 187-126*(after?Math.min(t*12,1,(1-t)*4):Math.min(t*22,.55+.45*Math.cos(t*Math.PI))/3);
+      return 118-1.72*(after?30*Math.tanh(z/30):z);
+    });
+    path(lr?'M47 40V187H327':'M47 118H327M184 28V203',soft);
+    if(lr){
+      label(177,22,after?'峰值 0.0018':'峰值 0.0006',main,16);
+      label(183,215,'训练进度 →  ·  调度示意',soft,13);
+    }else{
+      for(const y of [66,170])path('M47 '+y+'H322',soft,1,true);
+      label(26,66,'+30',soft,12);label(26,170,'−30',soft,12);
+      label(180,220,after?'30 · tanh(z / 30)':'f(z) = z',main);
+    }
+    series(samples,main);
+  }else if(kind==='optim'){
+    node(180,30,160,'共享前向网络',blue);
+    path('M180 46V71M94 71H266');
+    ['词嵌入 / 输出头','隐藏层矩阵'].forEach((s,i)=>{
+      const x=94+172*i;arrow(x,71,x,88);node(x,108,148,s,i?violet:blue,36);
+      label(x,143,i?'84.93 M':'38.60 M',soft,13);arrow(x,155,x,177);
+      node(x,198,146,after&&i?'Muon':'AdamW',after&&i?main:soft,39);
+    });
+  }else if(['x0','v1','unet','ve','reuse'].includes(kind)){
+    const many=kind==='unet'||kind==='ve';
+    const count=many?12:5,step=many?26:58,x=i=>(many?37:64)+i*step;
+    const y=many?159:155;
+    const skip=i=>i===7&&(kind==='ve'&&after||kind==='unet'&&after);
+    seq(count,i=>{
+      const w=many?19:44;
+      box(x(i)-w/2,y-22,w,44,skip(i)?amber:violet,.25,4);
+      label(x(i),y+1,pad(i+1),skip(i)?amber:'#e4dbff',many?11:14);
+      if(i<count-1)path('M'+(x(i)+w/2)+' '+y+'h'+(step-w),soft);
+    });
+    if(kind==='unet'&&after){
+      seq(6,i=>{
+        const top=24+17*i;
+        path('M'+x(i)+' 133V'+top+'H'+x(11-i),main,1.7);arrow(x(11-i),top,x(11-i),133,main);
+      });
+    }else if(kind==='ve'&&after){
+      seq(3,i=>{
+        node(x(i*4+1.5),36,75,'VE'+i,[blue,main,amber][i]);
+        for(let j of [i,i+9]){
+          path('M'+x(i*4+1.5)+' 52V'+(68+i*16)+'H'+x(j),[blue,main,amber][i]);
+          arrow(x(j),68+i*16,x(j),133,[blue,main,amber][i]);
+        }
+      });
+    }else if(kind==='reuse'&&!after){
+      seq(5,i=>{node(x(i),70,43,'解析',main,30);arrow(x(i),85,x(i),126)});
+    }else if(after||many){
+      const v=kind==='v1'||kind==='ve';
+      node(180,48,172,kind==='reuse'?'共享边界与掩码':v?'首层 V₁':'初始嵌入 x₀',main);
+      path('M180 64V92M'+x(0)+' 92H'+x(count-1),main);
+      seq(count,i=>arrow(x(i),92,x(i),y-26,main));
+    }else{
+      node(180,57,162,kind==='v1'?'各层独立投影':'顺序传递',main);
+      seq(count,i=>label(x(i),107,(kind==='v1'?'V':'x')+(i+1),main,13));
+    }
+    label(180,212,many&&after?'08 仅保留 MLP':'Block 序列'+(many?'':' · 前五层示意'),soft,13);
+  }else if(kind==='mask'){
+    seq(12,i=>seq(12,j=>{
+      const active=i>=j&&(!after||i-j<4);
+      box(90+15*j,20+15*i,11.8,11.8,active?main:'#3a4b62',active ? .72:.14,2);
+    }));
+    label(180,220,after?'局部因果窗口示意':'完整因果掩码示意',main);
+  }else if(kind==='batch'){
+    label(180,35,after?'24 × 1,024':'48 × 1,024',main,19);
+    seq(48,i=>box(43+(i%12)*23,68+Math.floor(i/12)*26,18,20,i<24||!after?main:'#344455',i<24||!after ? .56:.14,3));
+    label(180,204,'每进程 · 每格 1,024 token',soft,13);
+  }else if(kind==='docs'){
+    label(180,37,'文档 A             文档 B             文档 C',soft,13);
+    seq(18,i=>box(29+17*i,67,13,38,[blue,violet,amber][Math.floor(i/6)],.55,3));
+    const x=after?131:80;
+    path('M'+x+' 115v17h98v-17',main,2);
+    arrow(x,165,x,139,main);
+    label(180,198,after?'对齐文档起点':'批次从文档中间开始',main);
+  }else if(kind==='chunks'){
+    label(180,30,'每进程 24,576 token',soft);
+    const count=after?1:6;
+    seq(count,i=>{
+      const w=276/count,x=42+i*w;
+      box(x+2,59,w-4,59,main,.25,5);
+      label(x+w/2,90,after?'24,576':'4K',main,after?17:13);
+      arrow(x+w/2,119,x+w/2,145);
+      node(x+w/2,164,w-4,after?'BF16 · CE × 1':'CE',amber);
+    });
+    label(180,212,after?'一次整批计算':'每次 4,096 · 共六次',soft);
+  }
+  return '<svg aria-hidden="true" viewBox="0 0 360 240" font-family="Segoe UI, Microsoft YaHei, sans-serif">'+shapes+'</svg>';
+}
+
+
+function renderChange(){
+  const c=changes[id],x=results[c.from],y=results[id],metric=fast?'min':'hitMin';
+  const a=x[metric],b=y[metric];
+  const labelBefore=version(c.from),labelAfter=version(id);
+  $('changeId').innerHTML='<span>'+labelBefore+'</span>'+icon('forward',15)+'<b>'+labelAfter+'</b>';
+  $('changeTitle').textContent=c.title;
+  $('chapters').innerHTML=c.steps.map(([title],i)=>'<button data-step="'+i+'"><i>'+pad(i+1)+'</i>'+title+'</button>').join('');
+  $('gain').innerHTML='<div class="flexrow"><strong>−'+saving(id)+'%</strong><span>加速 '+(a/b).toFixed(2)+'×</span></div><p>'+(fast?'完整训练用时':'首次观测损失 ≤ 3.28 的用时')+' · 节省 '+(a-b).toFixed(2)+' 分钟</p>';
+  $('timing').innerHTML=[a,b].map((t,i)=>'<div><div class="flexrow"><span>'+(i?labelAfter:labelBefore)+'</span><b>'+(!i&&c.from==='001'?'≈ ':'')+t.toFixed(fast?3:2)+' 分钟</b></div><div class="trackBar"><i style="width:'+t/a*100+'%"></i></div></div>').join('');
+  const steps=fast?'steps':'hitSteps';
+  const figures=[[fast?'计划步数':'达标步数',num(x[steps]),num(y[steps])],['步均耗时 ms',x.ms.toFixed(2),y.ms.toFixed(2)],['末次验证损失',x.loss.toFixed(4),y.loss.toFixed(4)],['日志样本',x.n,y.n]];
+  $('figures').innerHTML=figures.map(([k,u,v])=>'<div class="dim"><span>'+k+'</span><code>'+u+' → '+v+'</code></div>').join('');
+  $('evidence').textContent='8 × Ascend 910C 上游记录。'+c.note+' 降幅为整组改动的结果。';
+  $('seeModel').innerHTML='在 '+labelAfter+' 的 3D 模型中定位'+icon('forward',16);
+  showChapter(chapter);
+}
+function showChapter(i){
+  const steps=changes[id].steps;
+  chapter=(i+steps.length)%steps.length;
+  const [title,kind,before,after,why,ref]=steps[chapter];
+  [...$('chapters').children].forEach((el,k)=>el.setAttribute('aria-pressed',k===chapter));
+  $('pair').innerHTML=[before,after].map((caption,j)=>
+    '<article class="'+(j?'after':'before')+'"><h3><b>'+version(j?id:changes[id].from)+'</b> '+(j?'改动后':'改动前')+'</h3><div class="art">'+diagram(kind,!!j)+'</div><p>'+caption+'</p></article>'
+  ).join('<div class="divider">'+icon('forward',20)+'</div>');
+  $('chapterTitle').textContent=pad(chapter+1)+'  '+title;
+  $('reason').textContent=why;
+  $('where').innerHTML=icon('code',16)+' 源码 L'+ref.split(' ')[0].replace('-','–');
+  if(!reduced){
+    $('pair').animate([{opacity:.55,transform:'translateY(5px)'},{opacity:1,transform:'translateY(0)'}],{duration:230});
+    const paths=[...$('pair').querySelectorAll('.after path')];
+    paths.forEach((p,j)=>{
+      const len=p.getTotalLength();
+      if(len<10||p.hasAttribute('stroke-dasharray'))return;
+      p.animate([{strokeDasharray:len+' '+len,strokeDashoffset:len},{strokeDasharray:len+' '+len,strokeDashoffset:0}],{duration:450,delay:Math.min(850,j*55),fill:'backwards'});
+    });
+  }
+  remember();
+}
+function stopWalk(){
+  clearInterval(autoTimer);autoTimer=0;
+  $('walk').innerHTML=icon('play',16)+'逐项演示';$('walk').setAttribute('aria-pressed',false);
+}
+$('walk').onclick=()=>{
+  if(autoTimer){stopWalk();return}
+  if(chapter===changes[id].steps.length-1)showChapter(0);
+  $('walk').innerHTML=icon('pause',16)+'暂停演示';$('walk').setAttribute('aria-pressed',true);
+  autoTimer=setInterval(()=>{
+    showChapter(chapter+1);
+    if(chapter===changes[id].steps.length-1)stopWalk();
+  },5600);
+};
+$('chapters').onclick=e=>{
+  const btn=e.target.closest('button');
+  if(btn){stopWalk();showChapter(+btn.dataset.step)}
+};
+$('where').onclick=showSource;
+$('seeModel').onclick=()=>{
+  const target=changes[id].steps[chapter][6];
+  const slot={qkv:1,attn:2,norm:5}[target];
+  const b=target==='mlp'?8:target==='skip'?1:id==='050o'?4:id==='017'?3:records.find(t=>t[0]===id)[2];
+  const index={head:overview.length-1,token:0,ve:1}[target]??blockIndex(b);
+  block=b;
+  switchView(slot!=null?'inside':'overview',id,slot??index);
+};
+function pick(i,fromPlay=false){
+  if(i<0||i>=items().length)return;
+  if(!fromPlay)stopPlay(false);
+  selected=i;
+  if(current().block){block=current().block;buildInner()}
+  detail();dirty=true;remember();
+}
+function step(delta){pick(selected+delta)}
+function setMode(value,index){
+  switchView(value?'inside':'overview',id,index);
+}
+function remember(){
+  const hash='#'+id+'-'+(stage?'change-'+(chapter+1):inside?'inside-'+block+'-'+current().slot:'model-'+selected);
+  if(location.hash!==hash){
+    try{history.replaceState(null,'',hash)}catch{}
+  }
+}
+function switchView(mode,key=id,index=undefined,part=undefined){
+  stopPlay(false);stopWalk();setOrbit(false);
+  if(mode==='change'&&key==='001')key='002';
+  const changed=key!==id||!overview;
+  if(changed){
+    id=key;block=records.find(t=>t[0]===id)[2];buildNetwork();
+  }
+  stage=mode==='change';inside=mode==='inside';
+  chapter=part??(changed?0:chapter);
+  $('app').classList.toggle('changes',stage);
+  if(stage&&$('app').classList.contains('focus'))$('focus').click();
+  $('process').hidden=!stage;
+  $('overview').setAttribute('aria-pressed',!stage&&!inside);
+  $('inside').setAttribute('aria-pressed',inside);
+  $('evolve').setAttribute('aria-pressed',stage);
+  $('record').textContent='Record '+id.slice(0,3)+(fast?' · 优化版':'');
+  document.title='NanoGPT · '+version(id)+' | '+(stage?'优化过程':inside?'Block 内部':'3D 网络结构');
+  for(const btn of $('versions').children){
+    if(btn.dataset.record===id)btn.setAttribute('aria-current','page');
+    else btn.removeAttribute('aria-current');
+  }
+  $('mobileVersions').value=id;
+  buildInner();
+  if(inside){
+    const slot=index??(noAttention(block)?6:2);
+    selected=Math.max(0,inner.findIndex(t=>t.slot===slot));
+  }else{
+    selected=index??blockIndex(block);
+    if(overview[selected]?.block)block=overview[selected].block;
+  }
+  highlight=items().map((_,i)=>+(selected===i));
+  hover=-1;
+  if(stage){
+    $('process').scrollTop=0;
+    renderChange();
+  }else{
+    stats();stepButtons();detail();resetView();remember();
+  }
+  if(window.innerWidth<=900)window.scrollTo({top:0,behavior:reduced?'instant':'smooth'});
+}
+function goRecord(key){
+  if(key===id)return;
+  switchView(stage&&key!=='001'?'change':inside?'inside':'overview',key);
+}
+function openHash(){
+  const [key,mode,step,slot]=location.hash.slice(1).split('-');
+  if(!records.some(([k])=>k===key)){switchView('overview','001');return}
+  if(mode==='inside'){
+    switchView('overview',key);
+    if(ids.includes(+step))block=+step;
+    switchView('inside',key,slot===undefined?undefined:+slot);
+  }else if(mode==='change'){
+    switchView('change',key,undefined,Math.max(0,(parseInt(step)||1)-1));
+  }else{
+    switchView('overview',key);
+    if(overview[+step])pick(+step);
+  }
+}
+$('versions').innerHTML=records.map(([key,name])=>'<button data-record="'+key+'" class="'+(key.endsWith('o')?'fast':'')+'"><b>R'+pad(parseInt(key))+'</b>'+(key.endsWith('o')?icon('bolt',13):'')+name+'</button>').join('');
+$('mobileVersions').innerHTML=records.map(([key,name])=>'<option value="'+key+'">R'+pad(parseInt(key))+' · '+name+'</option>').join('');
+$('versions').onclick=e=>{const btn=e.target.closest('[data-record]');if(btn)goRecord(btn.dataset.record)};
+$('mobileVersions').onchange=e=>goRecord(e.target.value);
+$('evolve').onclick=()=>{if(!stage)switchView('change')};
+$('overview').onclick=()=>{if(inside||stage)setMode(false)};
+$('inside').onclick=()=>{if(!inside)setMode(true)};
+window.addEventListener('hashchange',openHash);
+
+$('steps').onclick=e=>{const el=e.target.closest('[data-select]');if(el)pick(+el.dataset.select)};
+$('prev').onclick=()=>step(-1);
+$('next').onclick=()=>step(1);
+function playbackLabel(){
+  const label=playing?'暂停演示':paused?'继续演示':'播放前向演示';
+  $('play').innerHTML=icon(playing?'pause':'play',18);
+  $('play').title=label+' (空格)';
+  $('play').setAttribute('aria-label',label);
+  $('play').setAttribute('aria-pressed',playing);
+  $('playLabel').textContent=playing?'暂停演示':paused?'继续演示':'前向演示';
+}
+function stopPlay(keepPlace=true){
+  clearTimeout(playTimer);paused=keepPlace&&(playing||paused);playing=false;
+  playbackLabel();
+}
+function togglePlay(){
+  if(playing){stopPlay();return}
+  playing=true;
+  if(!paused || selected===items().length-1)pick(0,true);
+  paused=false;playbackLabel();
+  function advance(){
+    if(selected===items().length-1){stopPlay(false);return}
+    pick(selected+1,true);
+    playTimer=setTimeout(advance,inside?1650:1150);
+  }
+  playTimer=setTimeout(advance,1300);
+}
+$('play').onclick=togglePlay;
+function setOrbit(v){orbit=v;$('orbit').setAttribute('aria-pressed',v)}
+function resetView(){setOrbit(false);view={...initial};dirty=true}
+function zoom(factor,px=W/2,py=height/2){
+  const z=clamp(view.zoom*factor,.38,4.25),s=z/view.zoom;
+  view.dx+=(px-ox)*(1-s);view.dy+=(py-oy)*(1-s);view.zoom=z;dirty=true;
+}
+$('orbit').onclick=()=>setOrbit(!orbit);
+$('home').onclick=resetView;
+$('zoomIn').onclick=()=>zoom(1.18);
+$('zoomOut').onclick=()=>zoom(1/1.18);
+$('labels').onclick=()=>{labelsOn=!labelsOn;$('labels').setAttribute('aria-pressed',labelsOn);dirty=true};
+$('focus').onclick=()=>{
+  const focus=$('app').classList.toggle('focus');
+  $('focus').setAttribute('aria-pressed',focus);
+  $('focus').innerHTML=icon(focus?'collapse':'expand');
+};
+const pointers=new Map();
+let moved=false,origin,pan=false;
+function point(e){
+  const r=canvas.getBoundingClientRect();
+  return [e.clientX-r.left,e.clientY-r.top];
+}
+function pinch(){
+  const [[x,y],[a,b]]=[...pointers.values()];
+  return [(x+a)/2,(y+b)/2,Math.hypot(x-a,y-b)];
+}
+canvas.addEventListener('contextmenu',e=>e.preventDefault());
+canvas.addEventListener('pointerdown',e=>{
+  if(e.button>2)return;
+  canvas.setPointerCapture(e.pointerId);
+  const p=point(e);
+  pointers.set(e.pointerId,p);dragging=true;setOrbit(false);
+  if(pointers.size===1){origin=p;pan=e.button!==0||e.shiftKey;moved=false}
+  else moved=true;
+});
+function setHover(i){
+  if(i!==hover){
+    $('steps').children[hover]?.classList.remove('pointed');
+    $('steps').children[i]?.classList.add('pointed');
+    hover=i;canvas.classList.toggle('over',i>=0);dirty=true;
+  }
+}
+canvas.addEventListener('pointermove',e=>{
+  const [x,y]=point(e);
+  if(!pointers.has(e.pointerId)){if(!dragging)setHover(hit(x,y));return}
+  const [px,py]=pointers.get(e.pointerId);
+  const before=pointers.size===2?pinch():null;
+  pointers.set(e.pointerId,[x,y]);
+  if(Math.hypot(x-origin[0],y-origin[1])>4)moved=true;
+  if(!moved)return;
+  setHover(-1);
+  if(before){
+    const [cx,cy,dist]=pinch();
+    zoom(dist/Math.max(1,before[2]),cx,cy);
+    view.dx+=cx-before[0];view.dy+=cy-before[1];
+  }else if(pan){
+    view.dx+=x-px;view.dy+=y-py;
+  }else{
+    view.yaw+=(x-px)*.008;
+    view.pitch=clamp(view.pitch+(y-py)*.007,-1.49,1.49);
+  }
+  dirty=true;
+});
+function release(e){
+  if(!pointers.has(e.pointerId))return;
+  pointers.delete(e.pointerId);dragging=pointers.size>0;
+  if(!moved&&!pan&&e.type==='pointerup')pick(hit(...point(e)));
+  if(!dragging)setHover(-1);
+}
+['pointerup','pointercancel','lostpointercapture'].forEach(name=>canvas.addEventListener(name,release));
+canvas.addEventListener('pointerleave',()=>setHover(-1));
+canvas.addEventListener('dblclick',e=>{const i=hit(...point(e));if(!inside&&overview[i]?.block){pick(i);setMode(true)}});
+canvas.addEventListener('wheel',e=>{
+  e.preventDefault();
+  zoom(Math.exp(-clamp(e.deltaY*(e.deltaMode?16:1),-180,180)*.00145),...point(e));
+},{passive:false});
+window.addEventListener('keydown',e=>{
+  if(e.ctrlKey||e.altKey||e.metaKey||document.querySelector('dialog[open]'))return;
+  const key=e.key.toLowerCase();
+  if(key===' ' && e.target.closest('button'))return;
+  if(e.target.closest('select'))return;
+  if(stage){
+    if(key==='arrowright'||key==='arrowleft'){e.preventDefault();stopWalk();showChapter(chapter+(key==='arrowright'?1:-1))}
+    if(key==='escape')setMode(false);
+    if(key===' '){e.preventDefault();$('walk').click()}
+    return;
+  }
+  const actions={arrowleft:()=>step(-1),arrowright:()=>step(1),' ':togglePlay,
+    r:resetView,l:()=>$('labels').click(),f:()=>$('focus').click(),'+':()=>zoom(1.15),'=':()=>zoom(1.15),'-':()=>zoom(1/1.15),
+    escape:()=>{if($('app').classList.contains('focus'))$('focus').click();else if(inside)setMode(false);else resetView()}};
+  if(Object.hasOwn(actions,key)){e.preventDefault();actions[key]()}
+});
+openHash();
+new ResizeObserver(sizeCanvas).observe(canvas);
+sizeCanvas();requestAnimationFrame(frame);
+</script>
+</body>
+</html>
