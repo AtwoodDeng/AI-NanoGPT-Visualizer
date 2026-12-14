@@ -4,6 +4,8 @@
 
 ## 打开网页
 
+**[在线打开三维可视化](https://atwooddeng.github.io/AI-NanoGPT-Visualizer/)** · [直接查看 R17 的优化过程](https://atwooddeng.github.io/AI-NanoGPT-Visualizer/#017-change-1)
+
 [下载项目压缩包](https://github.com/AtwoodDeng/AI-NanoGPT-Visualizer/archive/refs/heads/main.zip) 并解压，用浏览器打开 `index.html`。页面可以离线运行，无需安装 Python、下载模型权重或启动服务器。
 
 ## 从哪里开始
