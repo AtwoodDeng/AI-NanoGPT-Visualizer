@@ -600,6 +600,74 @@ html[lang=en] #routeKey span{white-space:nowrap}
  #app.lab #chapters button{flex-direction:column}
  .trialTable{font-size:10px}
 }
+/* R51 worked examples, code comparisons and diagnostic measurements */
+#lessonTools:not([hidden]),#lessonTools>div,.lessonOptions,.lessonGuide button{display:flex;align-items:center}
+#lessonTools{justify-content:space-between;gap:8px;border-bottom:1px solid #293848}
+#lessonTools>strong{font:600 14px var(--mono);color:#8fe9dc;white-space:nowrap}
+#lessonTools>div{gap:20px}
+#lessonTools button{font-size:13px;padding:5px 0 11px;color:#a1b1c9;border-bottom:2px solid transparent}
+#lessonTools button[aria-pressed=true]{color:var(--mint);border-bottom-color:var(--mint)}
+#lessonTools button:hover,.lessonSources button:hover{color:white}
+#app.lab #pair.lessonPanel{display:flex;flex-direction:column;gap:12px;max-height:none;min-height:auto;flex:0 0 auto;border:1px solid #2a4152;border-radius:13px;background:#0f1825;overflow:hidden}
+.demoColumns,.lessonSources{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.demoVisual{display:flex;flex-direction:column;justify-content:center;align-items:center;padding:18px 10px;background:radial-gradient(#94bbff19 1px,transparent 1px) 0 0 /16px 16px,#0e1a27}
+.demoVisual svg{width:100%;max-width:510px;font-family:var(--sans);margin-top:14px}
+.lessonOptions{max-width:100%;justify-content:center;gap:4px;flex-wrap:wrap}
+.lessonOptions button{color:#b8cbdf;font-size:12px;background:#172739;border:1px solid #2c4059;border-radius:6px;padding:6px 12px;min-width:40px}
+.lessonOptions button:hover{color:#fff}
+.lessonOptions button[aria-pressed=true]{border-color:#3c8479;color:var(--mint);background:#123438}
+.demoText,.lessonEvidence{padding:clamp(16px,1.6vw,26px);display:flex;flex-direction:column;justify-content:center;gap:12px;min-width:0}
+.demoText{border-left:1px solid #293847}
+.lessonPanel h4{margin:0;font-size:clamp(16px,1.22vw,21px);font-weight:600;color:#e0eaf8;line-height:1.45}
+.lessonPanel p{font-size:14px;line-height:1.72;color:#becde0}
+.demoText code{white-space:normal;overflow-wrap:anywhere;background:#122b32;padding:10px 12px;border-radius:6px;color:#80eddb;font:13px/1.55 var(--mono)}
+.lessonPanel>.lessonOptions{margin-top:15px}
+.lessonSources section+section{border-left:1px solid #2a4152}
+.lessonSources button{font:13px var(--mono);width:100%;justify-content:flex-start;color:#a3c9ef;gap:8px;border-bottom:1px solid #293847;padding:15px}
+.lessonSources section+section button{color:var(--mint)}
+.lessonSources button svg:last-child{margin-left:auto}
+.lessonSources pre{margin:0;overflow:auto;max-height:325px;background:#0c1420;color:#cbdaeb;font:12px/1.75 var(--mono);padding:14px;tab-size:4}
+.lessonSources pre span{display:block;white-space:pre}
+.lessonSources pre b,.lessonSources pre .ellipsis{user-select:none;color:#6d8cad;font-weight:400;display:inline-block;min-width:40px}
+.lessonSources pre .ellipsis{display:block}
+.lessonPanel small{font-size:12px;line-height:1.6;color:#9eb2c8}
+.codeTip{margin:0 15px 13px}
+.lessonTable{overflow:auto}
+.lessonTable table{width:100%;border-collapse:collapse;font:13px/1.5 var(--mono);text-align:right;color:#c6d8ed}
+.lessonTable td,.lessonTable th{padding:8px 6px;border-bottom:1px solid #26384b;white-space:nowrap}
+.lessonTable :is(td,th):first-child{text-align:left}
+.lessonTable th{font-weight:500;color:#8daacb}
+.lessonTable strong,.lessonTable tr:has(strong){color:var(--mint)}
+.lessonTable tr:has(strong){background:#112c32}
+.lessonGuide{display:grid;gap:7px}
+#stepEvidence .lessonGuide{width:100%;grid-template-columns:repeat(3,minmax(0,1fr));margin-bottom:5px}
+.lessonGuide button,#stepEvidence .lessonGuide button{justify-content:flex-start;gap:8px;text-align:left;line-height:1.45;padding:8px 10px;font-size:13px;color:#bcd0e7;background:#122032;border:1px solid #283c51;border-radius:7px}
+.lessonGuide b{color:var(--mint);font-family:var(--mono)}
+.lessonGuide button svg{margin-left:auto;flex-shrink:0}
+.lessonGuide button:hover,#stepEvidence .lessonGuide button:hover{border-color:#386664;color:var(--mint)}
+.labHistory .lessonGuide{margin:10px 0}
+@media(max-width:1140px){
+  .lessonPanel p{font-size:13px}.lessonOptions button{padding:6px 9px}
+  #stepEvidence .lessonGuide{grid-template-columns:1fr}
+}
+@media(max-width:740px){
+  .demoColumns,.lessonSources{grid-template-columns:minmax(0,1fr)}
+  .demoVisual{padding:14px 5px 6px}
+  .demoText,.lessonSources section+section{border-left:0;border-top:1px solid #293847}
+  #lessonTools>div{gap:0;justify-content:space-between;flex:1}
+  #lessonTools>strong{display:none}
+  #lessonTools button{font-size:12px}
+  .lessonOptions button{font-size:12px;min-height:33px}
+  .lessonSources pre{font-size:11px;max-height:260px}
+  .lessonTable table{font-size:11px}
+  .lessonTable td,.lessonTable th{padding-inline:4px;white-space:normal}
+  .lessonTable td{font-variant-numeric:tabular-nums}
+  .lessonTable .newTime{display:block;color:#87e4cd}
+  .lessonTable td:has(.newTime){white-space:nowrap}
+  .lessonTable td:first-child{overflow-wrap:anywhere;min-width:70px}
+  .lessonTable td:not(:first-child){min-width:49px}
+  .lessonEvidence{padding:14px}
+}
 </style>
 </head>
 <body>
@@ -657,6 +725,7 @@ html[lang=en] #routeKey span{white-space:nowrap}
         <button class="outline" id="walk"></button>
       </div>
       <nav id="chapters" aria-label="改动步骤" data-en-aria-label="Changes in this record"></nav>
+      <nav id="lessonTools" hidden aria-label="讲解方式" data-en-aria-label="Lesson view"></nav>
       <div id="pair"></div>
       <section id="explanation" aria-live="polite">
         <div class="flexrow"><h3 id="chapterTitle"></h3><button id="where"></button></div>
@@ -900,6 +969,9 @@ const sources=JSON.parse($('sources').textContent);
 const labRuns={"original":[{"seed":42,"s":1106.874105479801,"ms":529.6048351577996,"elapsed":1294.9440627661534,"gib":53.78335428237915,"loss":3.2730088233947754,"tps":499598.61312347895},{"seed":43,"s":1107.2263071758207,"ms":529.7733527157037,"elapsed":1293.9005879298784,"gib":53.78335428237915,"loss":3.269118547439575,"tps":499439.6939596813},{"seed":44,"s":1107.529297328787,"ms":529.9183240807592,"elapsed":1295.845040381886,"gib":53.78335428237915,"loss":3.2685201168060303,"tps":499303.06072601856}],"p1":[{"seed":42,"s":825.7989692375995,"ms":395.119124037129,"elapsed":991.0082227340899,"gib":51.75992012023926,"loss":3.2726309299468994,"tps":669645.7474517536},{"seed":43,"s":825.7058866959997,"ms":395.074586935885,"elapsed":991.1993021580856,"gib":51.75992012023926,"loss":3.269829511642456,"tps":669721.2371983434},{"seed":44,"s":825.9979993174784,"ms":395.2143537404203,"elapsed":990.8586261018645,"gib":51.75992012023926,"loss":3.268641471862793,"tps":669484.3915565626}],"p2":[{"seed":42,"s":633.007412901381,"ms":302.8743602398952,"elapsed":766.2164972079918,"gib":33.33804368972778,"loss":3.273261308670044,"tps":873596.0381022475},{"seed":43,"s":632.85756275733,"ms":302.802661606378,"elapsed":766.3469001250342,"gib":33.33804368972778,"loss":3.2686920166015625,"tps":873802.8911128708},{"seed":44,"s":632.9354953840375,"ms":302.8399499445155,"elapsed":766.3027202610392,"gib":33.33804368972778,"loss":3.269697427749634,"tps":873695.3007580468}]};
 const labTests={"P4":[{"size":"S","pct":4.335998040187756,"mem":0},{"size":"M","pct":4.291137595884263,"mem":0},{"size":"L","pct":4.463257527938856,"mem":0}],"P5":[{"size":"S","pct":0.07390870149221407,"mem":2.0703125},{"size":"M","pct":0.4983335672038535,"mem":4.32421875},{"size":"L","pct":0.47196212292911666,"mem":6.765625}],"P6":[{"size":"S","pct":0.14779916528513404,"mem":0.01611328125},{"size":"M","pct":0.726020490359917,"mem":0.017578125},{"size":"L","pct":0.5434137894045096,"mem":0.01904296875}],"P456":[{"size":"S","pct":4.424456549452198,"mem":2.07177734375},{"size":"M","pct":5.4891068641081855,"mem":4.3271484375},{"size":"L","pct":5.465532248141649,"mem":6.77001953125}]};
 const labCode={
+  base:{"path":"WorkSpaceNPU/source/train_gpt.py","snippets":{"341":"def norm(x: Tensor):\n    return F.rms_norm(x, (x.size(-1),))","370":"        theta = torch.outer(t, angular_freq)\n        self.cos = nn.Buffer(theta.cos().to(torch.bfloat16), persistent=False)\n        self.sin = nn.Buffer(theta.sin().to(torch.bfloat16), persistent=False)","380":"        self.angular_freq *= scaling_factor + interpolation_weight * (1 - scaling_factor)\n        t = torch.arange(self.max_seq_len, dtype=torch.float32, device=self.angular_freq.device)\n        theta = torch.outer(t, self.angular_freq)\n        self.cos.copy_(theta.cos())\n        self.sin.copy_(theta.sin())\n        self.attn_scale *= 0.2 * math.log(new_window / old_window) + 1","393":"    x1, x2 = x_BTHD.chunk(2, dim=-1)\n    y1 = x1 * cos + x2 * sin\n    y2 = x1 * (-sin) + x2 * cos\n    return torch.cat((y1, y2), 3)","431":"    def _get_window_causal_mask(cls, size: int, window: int, device: torch.device) -\u003e Tensor:\n        key = (size, window)\n        if key not in cls._shared_mask_cache:\n            row = torch.arange(size, device=device).unsqueeze(1)\n            col = torch.arange(size, device=device).unsqueeze(0)\n            cls._shared_mask_cache[key] = (col \u003e row) | (col \u003c row - window + 1)\n        return cls._shared_mask_cache[key]","447":"    def _extract_actual_seqlens(seqlens: Tensor, total_tokens: int) -\u003e list[int]:\n        cum = seqlens[1:]\n        real_mask = torch.ones(cum.numel(), dtype=torch.bool, device=cum.device)\n        real_mask[1:] = cum[1:] \u003e cum[:-1]\n        actual_cum = cum[real_mask]\n        actual_cum = actual_cum[actual_cum \u003e 0]\n        result = actual_cum.tolist()\n        if not result or result[-1] != total_tokens:\n            result.append(total_tokens)\n        return result","468":"        q, k = rotary(q, cos, sin), rotary(k, cos, sin)","475":"        actual_seq_qlen = self._extract_actual_seqlens(seqlens, T)\n        prev_bounds = [0] + actual_seq_qlen[:-1]\n        max_doc_len = max(a - p for a, p in zip(actual_seq_qlen, prev_bounds))\n        attn_mask = self._get_window_causal_mask(max_doc_len, bm_size, x.device)","513":"        x = F.relu(x).square()","527":"    def forward(self, x: Tensor, attn_args: AttnArgs):\n        if self.attn is not None:\n            x = x + self.attn(norm(x), attn_args)\n        if self.mlp is not None:\n            x = x + self.mlp(norm(x))","632":"            logits = self.lm_head(x)\n            logits = 30 * torch.sigmoid(logits / 7.5)\n            logits = logits.float()\n            loss = F.cross_entropy(logits.view(-1, logits.size(-1)), target_seq, reduction=\"sum\")","796":"        _cum_lengths = torch.full((max_num_docs,), num_tokens_local)\n        _cum_lengths[0] = 0\n        _cum_lengths[1:len(cum_lengths) + 1] = cum_lengths","804":"        new_params = yield (\n            _inputs.to(device=\"npu\", non_blocking=True),\n            _targets.to(device=\"npu\", non_blocking=True),\n            _cum_lengths.to(device=\"npu\", non_blocking=True)"}},
+  ce:{"path":"WorkSpaceNPU/p2/kernel/ce.asc","snippets":{"4":"constexpr uint32_t Vocab = 50304;\nconstexpr uint32_t Tile = 8192;","62":"        Muls(prob,sig,30.0f,n);\n        PipeBarrier\u003cPIPE_V\u003e();\n        roundBF(prob,n);\n    }","67":"    __aicore__ inline float tileSum(uint32_t n) {\n        // 0 \u003c= cap \u003c= 30, hence exp(cap-30) is representable even in the worst row.\n        Adds(prob,prob,-30.0f,n);\n        PipeBarrier\u003cPIPE_V\u003e();\n        Exp(prob,prob,n);\n        PipeBarrier\u003cPIPE_V\u003e();\n        const uint32_t repeats = n/64;\n        WholeReduceSum(tmp,prob,64,repeats,1,1,8);\n        PipeBarrier\u003cPIPE_V\u003e();\n        if (repeats == 128) {\n            WholeReduceSum(tmp[128],tmp,64,2,1,1,8);\n            PipeBarrier\u003cPIPE_V\u003e();\n            WholeReduceSum(tmp[136],tmp[128],2,1,1,1,8);\n        } else {\n            WholeReduceSum(tmp[136],tmp,18,1,1,1,8);\n        }\n        fence\u003cHardEvent::V_S\u003e(pipe);\n        float sum = tmp.GetValue(136);\n        fence\u003cHardEvent::S_V\u003e(pipe);\n        return sum;\n    }","89":"    __aicore__ inline void backwardTile(uint64_t off, uint32_t n, int64_t index,\n                                        float lse, float upstream) {\n        Adds(prob,prob,-lse,n);\n        PipeBarrier\u003cPIPE_V\u003e();\n        Exp(prob,prob,n);\n        PipeBarrier\u003cPIPE_V\u003e();\n        Muls(prob,prob,upstream,n);\n        PipeBarrier\u003cPIPE_V\u003e();\n        if (index\u003e=0 && index\u003cn) {\n            fence\u003cHardEvent::V_S\u003e(pipe);\n            prob.SetValue(index,prob.GetValue(index)-upstream);\n            fence\u003cHardEvent::S_V\u003e(pipe);\n        }\n        // Return dL/d(sigmoid), including the BF16 boundary before mul backward.\n        roundBF(prob,n);\n        Muls(prob,prob,30.0f,n);\n        PipeBarrier\u003cPIPE_V\u003e();\n        auto g = output.AllocTensor\u003cbfloat16_t\u003e();\n        Cast(g,prob,RoundMode::CAST_RINT,n);\n        output.EnQue(g);\n        g = output.DeQue\u003cbfloat16_t\u003e();\n        DataCopyExtParams copy{1,n*2,0,0,0};\n        DataCopyPad(grad[off],g,copy);\n        output.FreeTensor(g);","170":"                for (uint32_t col=0; col\u003cVocab; col+=Tile) {\n                    uint32_t n = Vocab-col \u003c Tile ? Vocab-col : Tile;\n                    uint64_t off = (base+j)*Vocab+col;\n                    softcap(off,n);\n                    int64_t index = y-static_cast\u003cint64_t\u003e(col);\n                    if constexpr (Backward) {\n                        backwardTile(off,n,index,lse,upstream);\n                    } else {\n                        if (index\u003e=0 && index\u003cn) {\n                            fence\u003cHardEvent::V_S\u003e(pipe);\n                            selected = prob.GetValue(index);\n                            fence\u003cHardEvent::S_V\u003e(pipe);\n                        }\n                        sum += tileSum(n);\n                    }\n                }\n                if constexpr (!Backward) {\n                    state.SetValue(j,sum);\n                    state.SetValue(BatchRows+j,selected);\n                }"}},
+  logits:{"path":"WorkSpaceNPU/p4/p4_ops.py","snippets":{"17":"class _LogitsCE(torch.autograd.Function):\n    @staticmethod\n    def forward(ctx, z, y):\n        s = p2.native_sigmoid(z)\n        sums, selected = torch.ops.record50_p4.sigmoid_stats(s, y)\n        lse = sums.log() + 30.\n        ctx.save_for_backward(s, y, lse)\n        return (lse - selected).masked_fill(y == -100, 0.).sum()\n\n    @staticmethod\n    def backward(ctx, upstream):\n        s, y, lse = ctx.saved_tensors\n        dz = torch.ops.record50_p4.logits_grad(upstream.contiguous(), s, y, lse)\n        return dz, None"}},
   model:{"path":"WorkSpaceNPU/config/full_p2.py","snippets":{"344":"def norm(x: Tensor):\n    return p1.rms(x)","369":"    def reset(self):\n        angular_freq = (1 / 1024) ** torch.linspace(0, 1, steps=self.head_dim//4, dtype=torch.float32, device=device)\n        angular_freq = torch.cat([angular_freq, angular_freq.new_zeros(self.head_dim//4)])\n        t = torch.arange(self.max_seq_len, dtype=torch.float32, device=device)\n        theta = torch.outer(t, angular_freq)\n        cos, neg_sin = p1.tables(theta)\n        self.cos = nn.Buffer(cos, persistent=False)\n        self.neg_sin = nn.Buffer(neg_sin, persistent=False)\n        self.angular_freq = angular_freq\n        self.attn_scale = 0.1","384":"        self.angular_freq *= scaling_factor + interpolation_weight * (1 - scaling_factor)\n        t = torch.arange(self.max_seq_len, dtype=torch.float32, device=self.angular_freq.device)\n        theta = torch.outer(t, self.angular_freq)\n        cos, neg_sin = p1.tables(theta)\n        self.cos.copy_(cos)\n        self.neg_sin.copy_(neg_sin)\n        self.attn_scale *= 0.2 * math.log(new_window / old_window) + 1","452":"    def forward(self, x: Tensor, attn_args: AttnArgs):\n        B, T = x.size(0), x.size(1)\n        assert B == 1, \"varlen sequences requires B == 1\"\n        assert T % 16 == 0\n        cos, neg_sin = attn_args.cos, attn_args.neg_sin\n        ve, sa_lambdas, key_shift = attn_args.ve, attn_args.sa_lambdas, attn_args.key_shift\n        seqlens, attn_scale, bm_size = attn_args.seqlens, attn_args.attn_scale, attn_args.bm_size\n\n        q, k, v = F.linear(x, sa_lambdas[0] * self.qkvo_w[:self.dim * 3].type_as(x)).view(B, T, 3 * self.num_heads, self.head_dim).chunk(3, dim=-2)\n        q, k = norm(q), norm(k)\n        q, k = p1.rope(q, cos, neg_sin), p1.rope(k, cos, neg_sin)\n        if key_shift:\n            k[:, 1:, :, self.head_dim//4:self.head_dim//2] = k[:, :-1, :, self.head_dim//4:self.head_dim//2]\n            k[:, 1:, :, self.head_dim//4+self.head_dim//2:] = k[:, :-1, :, self.head_dim//4+self.head_dim//2:]\n        if ve is not None:\n            v = v + ve.view_as(v)\n\n        actual_seq_qlen, max_doc_len = seqlens.ends, seqlens.longest\n        attn_mask = self._get_window_causal_mask(max_doc_len, bm_size, x.device)\n\n        y = torch_npu.npu_fusion_attention(\n            q.squeeze(0), k.squeeze(0), v.squeeze(0),\n            head_num=self.num_heads,\n            input_layout=\"TND\",\n            scale=attn_scale,\n            atten_mask=attn_mask,\n            sparse_mode=0,\n            actual_seq_qlen=actual_seq_qlen,\n            actual_seq_kvlen=actual_seq_qlen,\n        )[0].unsqueeze(0)\n\n        y = y.view(B, T, self.num_heads, self.head_dim)\n        y = y * torch.sigmoid(self.attn_gate(x[..., :self.attn_gate.weight.size(-1)])).view(B, T, self.num_heads, 1)\n        y = y.contiguous().view(B, T, self.num_heads * self.head_dim)\n        y = F.linear(y, sa_lambdas[1] * self.qkvo_w[self.dim * 3:].type_as(y))","503":"    def forward(self, x: Tensor):\n        x = F.linear(x, self.c_fc.type_as(x))\n        x = p1.activation(x)\n        x = F.linear(x, self.c_proj.T.type_as(x))\n        return x","519":"    def forward(self, x: Tensor, attn_args: AttnArgs):\n        if self.attn is not None:\n            h = self.attn(norm(x), attn_args)\n            n, x = p1.add_rms(x, h)\n        else:\n            n = norm(x)\n        return x + self.mlp(n)","538":"        self.embed = nn.Embedding(vocab_size, model_dim)\n        self.embed.weight.label = 'embed'\n        self.smear_gate = CastedLinear(12, 1)\n        self.smear_gate.weight.label = 'smear_gate'\n        self.value_embeds = nn.ModuleList([nn.Embedding(vocab_size, model_dim) for _ in range(3)])","547":"        self.blocks = nn.ModuleList([Block(model_dim, head_dim, num_heads, i) for i in range(num_layers)])\n        self.yarn = Yarn(head_dim, max_seq_len)\n        use_fp8 = False  # FP8 not available on NPU\n        self.lm_head = CastedLinear(model_dim, vocab_size, use_fp8=use_fp8, x_s=(model_dim**0.5)/448, w_s=2**-9, grad_s=1/448)\n        self.lm_head.weight.label = 'lm_head'","573":"    def forward(self, input_seq: Tensor, target_seq: Tensor, seqlens: p1.Lengths, ws_short: int, ws_long: int):\n        assert input_seq.ndim == 1\n        skip_connections = []\n        skip_in = [3]\n        skip_out = [6]\n        x_backout = None\n        backout_layer = 7","589":"        long_bm = ws_long * args.block_size\n        bm_sizes = [short_bm, short_bm, short_bm, long_bm, short_bm, short_bm, None, short_bm, short_bm, short_bm, long_bm]\n        assert len(bm_sizes) == self.num_layers\n        key_shift = [b==long_bm for b in bm_sizes]\n\n        x = self.embed(input_seq)\n        ve = [value_embed(input_seq) for value_embed in self.value_embeds]\n        ve = [ve[1], ve[2]] + [None] * (self.num_layers - 5) + [ve[0], ve[1], ve[2]]\n        assert len(ve) == self.num_layers\n\n        smear_gate_out = smear_lambda * torch.sigmoid(self.smear_gate(x[1:, :self.smear_gate.weight.size(-1)]))\n        x = torch.cat([x[:1], x[1:] + smear_gate_out * x[:-1]])\n        x = x0 = norm(x[None])\n\n        for i in range(self.num_layers):\n            attn_args = AttnArgs(\n                ve=ve[i], sa_lambdas=sa_lambdas[i], seqlens=seqlens,\n                bm_size=bm_sizes[i], cos=self.yarn.cos, neg_sin=self.yarn.neg_sin,\n                attn_scale=self.yarn.attn_scale, key_shift=key_shift[i]\n            )\n            if i in skip_out:\n                gate = torch.sigmoid(skip_lambda)\n                x = x + gate * skip_connections.pop()\n            if i == 0:\n                x = (resid_lambdas[0] + x0_lambdas[0]) * x\n            else:\n                x = resid_lambdas[i] * x + x0_lambdas[i] * x0\n            x = self.blocks[i](x, attn_args)\n            if i in skip_in:\n                skip_connections.append(x)\n            if i == backout_layer:\n                x_backout = x\n\n        x -= backout_lambda * x_backout\n        x = norm(x)\n        if self.training:\n            logits = self.lm_head(x)\n            loss = p2.candidate(logits.view(-1, logits.size(-1)), target_seq)\n        else:\n            chunk_size = 4096\n            x_2d = x.view(-1, x.size(-1))\n            total_loss = 0.0\n            num_tokens = x_2d.size(0)\n            for start in range(0, num_tokens, chunk_size):\n                end = min(start + chunk_size, num_tokens)\n                logits_chunk = self.lm_head(x_2d[start:end])\n                logits_chunk = 30 * torch.sigmoid(logits_chunk / 7.5)\n                logits_chunk = logits_chunk.float()\n                total_loss += F.cross_entropy(logits_chunk, target_seq[start:end], reduction=\"sum\").item()","811":"        new_params = yield (\n            _inputs.to(device=\"npu\", non_blocking=True),\n            _targets.to(device=\"npu\", non_blocking=True),\n            p1.boundaries(_cum_lengths, num_tokens_local)\n        )","971":"model: nn.Module = GPT(\n    vocab_size=50257,\n    num_layers=11,\n    num_heads=6,\n    head_dim=128,\n    model_dim=768,\n    max_seq_len=args.val_batch_size // (grad_accum_steps * world_size)\n).npu()"}},
   p1:{"path":"WorkSpaceNPU/p1/p1_ops.py","snippets":{"17":"def boundaries(raw, total):\n    if raw.device.type != \"cpu\":\n        raise ValueError(\"document lengths must stay on CPU\")\n    ends = []\n    last = longest = 0\n    for end in raw[1:].tolist():\n        if end \u003c last or end \u003e total:\n            raise ValueError(\"invalid cumulative lengths\")\n        if end != last:\n            ends.append(end)\n            longest = max(longest, end-last)\n            last = end\n    if last \u003c total:\n        ends.append(total)\n        longest = max(longest, total-last)\n    return Lengths(raw, ends, longest)\n\n\ndef tables(theta):\n    c, s = theta.cos().bfloat16(), -theta.sin().bfloat16()\n    return torch.cat((c,c), -1), torch.cat((s,s), -1)\n\n\ndef rope(x, cos, neg_sin):\n    import torch_npu\n    t = x.size(1)\n    return torch_npu.npu_rotary_mul(x, cos[None,:t,None,:], neg_sin[None,:t,None,:])\n\n\ndef relu2(x):\n    r = F.relu(x)\n    return r*r","51":"_eps = {}\n_gamma = {}\n_compiled = None\n\n\ndef configure(config=None):\n    global _compiled\n    if config is None:\n        config = json.loads((Path(__file__).parent/\"epsilon.json\").read_text())\n    _eps.clear()\n    _eps.update({int(k):float(v) for k,v in config.items()})\n    _compiled = torch.compile(relu2, backend=\"npu\", dynamic=False, fullgraph=True)\n\n\ndef activation(x):\n    if _compiled is None:\n        raise RuntimeError(\"configure P1 before training\")\n    return _compiled(x)\n\n\ndef gamma(x):\n    if x.dtype != torch.bfloat16:\n        raise TypeError(f\"unvalidated RMSNorm dtype {x.dtype}\")\n    key = (x.device, x.dtype, x.size(-1))\n    if key not in _gamma:\n        _gamma[key] = x.new_ones(x.size(-1))\n    return _gamma[key]\n\n\ndef rms(x):\n    import torch_npu\n    return torch_npu.npu_rms_norm(x, gamma(x), epsilon=_eps[x.size(-1)])[0]\n\n\nclass AddRMS(torch.autograd.Function):\n    @staticmethod\n    def forward(ctx, x, h):\n        import torch_npu\n        g = gamma(x)\n        n, inv, z = torch_npu.npu_add_rms_norm(x, h, g, _eps[x.size(-1)])\n        ctx.save_for_backward(z, inv, g)\n        return n, z\n\n    @staticmethod\n    def backward(ctx, dn, dz):\n        import torch_npu\n        z, inv, g = ctx.saved_tensors\n        grad = torch_npu.npu_rms_norm_backward(dn.contiguous(), z, g, inv)[0] + dz\n        return grad, grad\n\n\nadd_rms = AddRMS.apply"}},
   p2:{"path":"WorkSpaceNPU/p2/p2_ops.py","snippets":{"24":"def reference(z,y):\n    return F.cross_entropy((30*torch.sigmoid(z/7.5)).float(),y,reduction=\"sum\")\n\n\ndef native_sigmoid(z):\n    # Reject bad layouts before eager arithmetic can make them contiguous.\n    if (z.dtype!=torch.bfloat16 or z.ndim!=2 or z.shape[0]==0 or\n            z.shape[1]!=V or not z.is_contiguous()):\n        raise ValueError(\"expected contiguous BF16 logits [N,50304]\")\n    return torch.sigmoid(z/7.5)\n\n\ndef row_stats(s,y):\n    sums,selected = torch.ops.record50_ce.sigmoid_stats(s,y)\n    lse = sums.log()+30.\n    return (lse-selected).masked_fill(y==-100,0.),lse,selected\n\n\nclass _CE(torch.autograd.Function):\n    @staticmethod\n    def forward(ctx,s,y):\n        rows,lse,_ = row_stats(s,y)\n        ctx.save_for_backward(s,y,lse)\n        return rows.sum()\n\n    @staticmethod\n    def backward(ctx,u):\n        s,y,lse = ctx.saved_tensors\n        return torch.ops.record50_ce.sigmoid_grad(u.contiguous(),s,y,lse),None\n\n\ndef candidate(z,y):\n    \"\"\"Training validates labels on CPU before transfer.\"\"\"\n    return _CE.apply(native_sigmoid(z),y)"}},
@@ -1119,7 +1191,10 @@ function detail() {
 }
 function showSource(){
   const targets=stage?ranges(changes[id].steps[chapter][5]):current().lines;
-  const {path,snippets}=id==='051'&&stage?labCode[changes[id].steps[chapter][8]]:sources[id];
+  const file=id==='051'&&stage?labCode[changes[id].steps[chapter][8]]:sources[id];
+  sourceExcerpt(file,targets);
+}
+function sourceExcerpt({path,snippets},targets){
   $('sourceTitle').textContent=version(id)+' · '+path.split('/').pop();
   $('sourceTitle').title=path;
   const body=document.createDocumentFragment();
@@ -1724,50 +1799,50 @@ function labSteps(){
     [t('文档边界','Boundaries'),
       'docs51',
       t('每个注意力层都要准备文档的结束位置和最长长度。','Each attention layer used to extract document ends and the longest length.'),
-      t('随输入传入两项信息，长窗和短窗仍分别生成各自的掩码。','Pass both values with the inputs. Long and short windows still use distinct masks.'),
-      t('把列表转换与边界扫描移到 CPU 数据准备阶段，避免 10 层重复读取相同的长度信息，减少主机等待。','Convert and scan lengths once during CPU input preparation. Ten layers avoid repeated reads of the same metadata and can spend less time waiting for the host.'),
+      t('随输入传入两项信息，长窗和短窗仍分别选用各自的掩码。','Pass both values with the inputs. Long and short windows still use distinct masks.'),
+      t('原版先把累计长度发往 NPU，再让每层用 .tolist() 读回主机，可能让 CPU 等待设备。A1 在发送前就把边界整理好。注意力层仍按最长文档和窗口大小选择缓存的掩码。','The original sent lengths to the NPU, then each layer read them back with .tolist(), which can stall the host. A1 prepares boundaries before transfer. Layers still select cached masks by document length and window size.'),
       '17-32','attn',t('L 档取边界与选掩码约 0.008 ms。CPU 预处理计入数据传输阶段。','Lookup and mask selection take about 0.008 ms at L. CPU preprocessing is included in the data transfer stage.'),'p1','A1'],
     [t('原生归一化','RMSNorm'),
       ['x · 128 / 768|F.rms_norm|norm(x)','x · 128 / 768|γ = 1  ·  ε|npu_rms_norm'],
       t('Q、K 和残差流使用通用 RMSNorm。','Q, K and the residual stream use the generic RMSNorm path.'),
       t('按设备、类型、宽度缓存全 1 的 γ，并匹配各宽度的 ε。','Cache unit scales by device, dtype and width. Match ε to the original for each width.'),
-      t('用 NPU 原生算子覆盖 128 维的头和 768 维的残差流，减少通用计算和临时张量。γ 是常量，不会增加可训练参数。','A native NPU operation covers both 128-wide heads and the 768-wide residual stream, reducing intermediate work. The fixed scale adds no trainable parameters.'),
+      t('A2 用 npu_rms_norm 替换通用实现，按设备、数据类型和宽度复用 γ，减少重复分配。ε 防止接近零的输入引起除零问题。两种宽度都使用实测的 2⁻²³，避免更换算子时改变分母。','A2 replaces generic normalization with npu_rms_norm and reuses γ by device, dtype and width. Epsilon protects the division near zero. Both widths use the measured 2⁻²³ to preserve the original denominator.'),
       '71-82','pre',t('L 档每步 33 次独立 RMSNorm，前向合计中位数 7.167 ms。','The 33 standalone RMSNorm calls per L step take a median 7.167 ms in total on the forward pass.'),'p1','A2'],
     [t('原生旋转','RoPE'),
       [t('Q 或 K|拆成 a、b 两半|逐元素乘加|拼回 128 维','Q or K|Split into a and b|Multiply and add|Join 128 channels'),t('Q 或 K|cos 和 −sin 表|npu_rotary_mul','Q or K|cos and −sin tables|npu_rotary_mul')],
       t('两半分别计算 a·cos + b·sin 和 b·cos − a·sin。','Compute a·cos + b·sin and b·cos − a·sin separately.'),
       t('原生旋转用对应的角度表，保留原来的旋转方向。','Native rotation uses the signed tables to preserve the direction of rotation.'),
-      t('每个注意力层对 Q、K 各旋转一次。把拆分、逐元素运算和拼接交给原生算子，可减少中间读写和调度。V 保持原样。','Every attention layer rotates Q and K once each. Using a native operator for the arithmetic and joining the halves can reduce memory traffic and launches. V is unchanged.'),
+      t('不同位置的 Q、K 旋转角度不同，两者做点积时就带上了相对位置信息。A3 用 npu_rotary_mul 接手逐元素乘加与拼接，减少临时张量读写。预检还覆盖了从 QKV 投影切出的非连续视图。','Rotating Q and K by position makes their dot product depend on relative position. A3 uses npu_rotary_mul to avoid intermediate reads, writes and concatenation. Checks include noncontiguous views of the QKV projection.'),
       '40-43','qkv',t('L 档每步 20 次旋转，前向合计中位数 4.142 ms，包含 A4 的查表。','At L, 20 rotations per step take a median 4.142 ms in the forward pass, including A4 lookups.'),'p1','A3'],
     [t('旋转表','YaRN tables'),
       [t('YaRN 角度 θ|半宽 cos、sin|配合拆分旋转','YaRN angles θ|Half-width cos, sin|Rotate split vectors'),t('初始化或扩窗|复制 cos 和 −sin|按序列长度 T 切片','Init or grow window|Duplicate cos and −sin|Slice to length T')],
       t('半宽表与逐半旋转配合使用。','Half-width tables match the original split operation.'),
       t('YaRN 更新频率时同步重建 128 维表，后续直接切片。','Rebuild full 128-channel tables when YaRN changes frequencies. Then slice as needed.'),
-      t('原生算子把 (a,b) 转成 (−b,a)。使用负正弦表就能复现原方向。预先布置好两半，注意力层无需反复调整表的形状和符号。','The native operation rotates (a,b) to (−b,a). A negative sine table restores the original sign. Preparing both halves up front avoids repeated layout and sign changes in attention.'),
+      t('A3 改的是每层执行的旋转，A4 改的是各层共用的表。把符号和布局调整移到初始化与扩窗阶段，后续每步的 20 次旋转就能直接取表。','A3 changes the runtime rotation. A4 changes the tables shared by all layers. Moving sign and layout adjustments to setup and window growth lets all 20 rotations per step use the tables directly.'),
       '35-37 40-43','qkv',t('A4 为 A3 准备输入。报告没有单独测量建表或查表的节省时间。','A4 prepares the inputs to A3. The report gives no separate savings for table preparation or lookup.'),'p1','A4'],
     [t('残差与归一化','Add + norm'),
       'add51',
       t('先保留注意力残差和 z，再读一次 z 做归一化。','Save the attention residual z, then read it again to normalize it.'),
       t('同时输出 z 和 n。z 走跳连，n 进入前馈网络。','Return z for the skip path and n for the MLP together.'),
-      t('融合减少对残差张量的重复访问。反向将归一化分支梯度与直连梯度相加，再传给两个输入。第 7 层无注意力，仍单独归一化。','Fusion avoids rereading the residual. Backward adds the normalization gradient to the direct gradient and sends the sum to both inputs. Block 7 has no attention and normalizes separately.'),
+      t('L 档每进程的 z 有 49,152 × 768 个 BF16 元素，约 72 MiB。融合后归一化能就地使用刚算出的和，有机会省去一次单独读取。z 仍要供后续残差和反向传播使用。','At L, z holds 49,152 × 768 BF16 values, or 72 MiB per process. Fusion lets normalization consume the sum as it is computed, avoiding a separate read. The skip path and backward pass still need z.'),
       '85-102','norm',t('L 档每步 10 次 AddRMSNorm，前向合计中位数 2.508 ms。','At L the 10 fused AddRMSNorm calls take a median 2.508 ms per forward pass.'),'p1','B1'],
     [t('编译激活','ReLU²'),
       ['[T, 3072]|r = ReLU(x)|r.square()','[T, 3072]|torch.compile|ReLU(x) · ReLU(x)'],
       t('升维后依次调用 ReLU 和平方。','After expansion, apply ReLU and then square its output.'),
       t('编译整段 r = ReLU(x)，再计算 r × r。','Compile the expression that computes r = ReLU(x) and returns r × r.'),
-      t('L 档单个 BF16 激活张量为 49,152 × 3,072，约 288 MiB。把两步交给编译器统一调度，有机会减少大张量读写。实际内核数量取决于编译结果。','At L one BF16 activation has 49,152 × 3,072 values, or 288 MiB. Compiling both operations together can reduce traffic for this tensor. Kernel count depends on the compiler.'),
+      t('B2 保留了 ReLU² 的输出和导数，把两个运算作为一张图交给 torch.compile。fullgraph=True 要求完整捕获这段计算。实际生成几个内核、是否省去中间写回，需要设备跟踪才能确认。','B2 preserves the values and derivatives of ReLU². It gives both operations to torch.compile with fullgraph=True, which requires capturing the whole function. A device trace would establish the kernel count and any intermediate writes avoided.'),
       '46-48 56-68','relu',t('L 档每步 11 次 ReLU²，前向合计中位数 8.184 ms。','At L the 11 ReLU² calls take a median 8.184 ms per forward pass.'),'p1','B2'],
     [t('分块交叉熵','Tiled CE'),
       'tiles51',
       t('对所有词元展开完整的 FP32 交叉熵中间量，词表宽 50,304。','Full FP32 cross-entropy intermediates span 50,304 vocabulary entries per token.'),
       t('保留原生 BF16 sigmoid，用 Ascend C 分块计算 30 × s、目标分数和对数归一化常数。','Keep native BF16 sigmoid. Ascend C tiles the scaling by 30, target lookup and log-sum-exp.'),
-      t('每行只需保留对数归一化常数 LSE、标签和 BF16 的 s。反向按块重算概率，省去全尺寸 FP32 中间量。相对 P1，峰值分配减少 18.42 GiB。','Save each row’s log normalizer, target and BF16 sigmoid values. Recomputing probabilities tile by tile in backward avoids full-size FP32 intermediates. Peak allocation drops 18.42 GiB from P1.'),
+      t('P1 在整个词表上计算 FP32 交叉熵。P2 在反向传播时重算指数，因此能少存几份全尺寸中间张量，减少显存读写。三种子全训中，峰值分配从 51.76 降到 33.34 GiB，训练时间再缩短 23.36%。','P1 computes FP32 cross-entropy over the full vocabulary. P2 recomputes exponentials during backward to avoid large temporary tensors and memory traffic. Across three seeds, peak allocation fell from 51.76 to 33.34 GiB and training time dropped a further 23.36%.'),
       '24-57','head',t('L 档短测中，损失前向 89.23 → 27.48 ms，反向 105.95 → 31.17 ms。整步 585.04 → 448.11 ms，缩短 23.41%。','In the L test, loss forward fell from 89.23 to 27.48 ms and backward from 105.95 to 31.17 ms. The full step fell from 585.04 to 448.11 ms, down 23.41%.'),'p2','P2'],
     [t('损失归约','CE reduction'),
       'reduce51',
       t('P2 逐块读回部分和，反向另算 sigmoid 和缩放梯度。','P2 reads partial sums one tile at a time and backpropagates through sigmoid and scaling separately.'),
       t('P4 批量读回部分和，反向直接写出 logits 梯度。','P4 reads the partial sums together and writes the logits gradient directly.'),
-      t('每行词表分为 6 × 8,192 加 1,152 项。集中读取可以减少向量与标量计算之间的同步。把链式求导放进反向内核，还能省去中间梯度的搬运。','Each row has six tiles of 8,192 entries and a tail of 1,152. Reading sums together reduces synchronization between vector and scalar work. Applying the chain rule in the kernel avoids intermediate gradient traffic.'),
+      t('P2 已经通过分块压低峰值显存。P4 保留分块大小和损失公式，在前向减少向量单元与标量单元之间的等待，在反向减少中间梯度搬运。短测只记录两项合并后的收益。','P2 already lowered peak memory by tiling. P4 keeps the tile size and loss formula while cutting synchronization in forward and intermediate gradient transfers in backward. The short tests measure both changes together.'),
       '46-63 155-180 78-100','head',t('三档中收益最大的单项。整步缩短 4.29%–4.46%，峰值分配持平，仍低于 5% 目标。','The strongest individual candidate at all sizes. Steps took 4.29–4.46% less time with unchanged peak allocation, below the 5% goal.'),'p4','P4'],
     [t('注意力门控','Head gate'),
       'gate51',
@@ -2201,6 +2276,12 @@ $('method').onclick=()=>$('methodBox').showModal();
 $('historyTab').onclick=()=>{if(!activeHistory)recordHistory()};
 $('seeHistory').onclick=recordHistory;
 $('stepEvidence').onclick=e=>{
+  const target=e.target.closest('[data-lab-step]');
+  if(target){
+    stopWalk();showChapter(+target.dataset.labStep);
+    $('chapters').scrollIntoView({block:'nearest'});
+    return;
+  }
   const btn=e.target.closest('[data-jump]');
   if(btn)openHistory(btn.dataset.jump,btn.dataset.key);
 };
@@ -2516,6 +2597,384 @@ function labMetrics(d){
 function labFigures(items){
   return items.map(([label,val])=>'<div class="dim"><span>'+label+'</span><code>'+val+'</code></div>').join('');
 }
+// Worked examples use small inputs. Hardware timings live in lessonEvidence.
+function lessonExample(part,choice){
+  const t=tr, blue='#74beff',mint='#58efcd',violet='#b3a0ff',gold='#ffbd78',grey='#95a9c4';
+  let svg='';
+  const words=(x,y,s,c=grey,size=14,anchor='middle')=>{
+    svg+='<text x="'+x+'" y="'+y+'" text-anchor="'+anchor+'" fill="'+c+'" font-size="'+size+'">'+s+'</text>';
+  };
+  const rect=(x,y,w,h,c,alpha=.09,r=6)=>{
+    svg+='<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+r+'" fill="'+c+'" fill-opacity="'+alpha+'" stroke="'+c+'" stroke-opacity=".52"/>';
+  };
+  const line=(x,y,u,v,c=grey,width=1.6)=>{
+    svg+='<path d="M'+x+' '+y+'L'+u+' '+v+'" fill="none" stroke="'+c+'" stroke-width="'+width+'" stroke-linecap="round"/>';
+  };
+  function arrow(x,y,u,v,c=grey){
+    line(x,y,u,v,c,2);
+    const a=Math.atan2(v-y,u-x);
+    for(const sign of [-1,1])line(u,v,u-7*Math.cos(a+sign*.5),v-7*Math.sin(a+sign*.5),c,2);
+  }
+  function tag(x,y,w,h,s,c,size=14){
+    rect(x,y,w,h,c);words(x+w/2,y+h/2+size*.32,s,c,size);
+  }
+  const fmt=x=>(Math.abs(x)<.00001?0:+x.toFixed(3)).toString().replace('-','−');
+  const tokens=[16384,32768,49152];
+  // The same angles appear in the operator and table examples.
+  if(part===1){
+    const cases=[[0,0,2,2,8],[0,3,7],[0,8,8]],raw=cases[choice];
+    const ends=[...new Set([...raw.slice(1),8])].filter(Boolean);
+    const lengths=ends.map((e,i)=>e-(ends[i-1]||0));
+    words(212,26,'raw = ['+raw.join(', ')+']     T = 8',blue,17);
+    let x=16;
+    lengths.forEach((size,i)=>{
+      const c=[mint,violet,gold][i];
+      for(let j=0;j<size;j++){
+        tag(x,51,43,39,(x-16)/49+1,c,16);
+        x+=49;
+      }
+      line(x-49*size,100,x-6,100,c);
+      words(x-49*size/2-3,120,size+' '+t('词元','tok'),c,13);
+    });
+    tag(33,141,358,36,'ends = ['+ends.join(', ')+']    longest = '+Math.max(...lengths),mint,16);
+    words(212,205,t('CPU 解析 1 次 → 10 个注意力层复用','1 CPU pass → 10 attention layers'),blue,15);
+    return [t('同一批文档为什么只需要解析一次？','Why parse each batch just once?'),
+      [t('重复边界','Duplicates'),t('缺少终点','Missing end'),t('单篇文档','One document')],
+      t('累计边界表示文档在哪个词元结束。去掉零和重复值，缺少末尾时补上 T。相邻终点相减就得到文长。','Each boundary marks where a document ends. Remove zeros and duplicates, append T if needed, then take differences to get lengths.'),
+      t('这批文档长度为 '+lengths.join('、')+'。各层的窗口大小可以不同，文档划分始终相同。','The document lengths are '+lengths.join(', ')+'. The window can vary by layer. The document splits stay fixed.'),
+      t('输入取自 p1_check.py 的边界测试。颜色区分文档。','Inputs from p1_check.py. Colors mark document boundaries.'),svg];
+  }
+  if(part===2){
+    const width=choice?768:128;
+    words(212,24,t('每步独立 RMSNorm 调用','Standalone RMSNorm calls per step'),blue,15);
+    const groups=[[20,'Q / K',mint],[10,t('注意力输入','Attention inputs'),violet],[3,t('输入、L7、末端','Input, L7, final'),gold]];
+    groups.forEach(([n,name,c],i)=>{
+      const y=48+i*36;
+      words(14,y+13,name,c,13,'start');
+      for(let j=0;j<n;j++)rect(146+11*j,y,8,16,c,(i===0)===!choice ? .68 : .08,2);
+      words(402,y+13,n,c,15,'end');
+    });
+    tag(29,163,366,39,'γ = [1, …, 1]   × '+width+'     ε = 2⁻²³',mint,16);
+    return [t('为什么两种宽度只需两份常量？','Why are two scale vectors enough?'),
+      [t('每个头 · 128','Per head · 128'),t('残差流 · 768','Residual · 768')],
+      t('RMSNorm 用均方根调节向量尺度。原版没有可训练缩放，原生接口需要 γ。把所有分量设成 1 就保留了原来的尺度。','RMSNorm rescales a vector by its root mean square. The original has no learned scale. The native interface takes γ, so using all ones preserves the result.'),
+      choice?t('10 个注意力层的输入，加上词嵌入后、第 7 层和末端的 3 次，共 13 次复用宽度 768 的 γ。','Ten attention inputs plus the embedding, block 7 and final normalization reuse the 768-wide vector 13 times.'):t('10 层各对 Q 和 K 归一化一次。6 个头并行处理，20 次调用都复用宽度 128 的 γ。','Ten layers normalize Q and K separately. Each call covers six heads in parallel, so the 128-wide scale serves 20 calls.'),
+      'y = γ · x / √(mean(x²) + ε)',svg];
+  }
+  if(part===3){
+    const deg=[30,60,90][choice],a=deg*Math.PI/180;
+    const u=2*Math.cos(a)+3*Math.sin(a),v=3*Math.cos(a)-2*Math.sin(a);
+    const cx=108,cy=112,k=24;
+    line(13,cy,204,cy,'#435570');line(cx,12,cx,210,'#435570');
+    svg+='<circle cx="108" cy="112" r="'+Math.hypot(2,3)*k+'" fill="none" stroke="#516784" stroke-dasharray="4 6"/>';
+    arrow(cx,cy,cx+2*k,cy-3*k,blue);
+    arrow(cx,cy,cx+u*k,cy-v*k,mint);
+    words(306,34,t('原坐标','Input pair'),blue);
+    words(306,59,'(2, 3)',blue,19);
+    words(306,96,t('旋转后','After rotation'),mint);
+    words(306,121,'('+fmt(u)+', '+fmt(v)+')',mint,18);
+    tag(222,156,176,36,'‖x‖ = √13',violet,16);
+    return [t('RoPE 怎样一次旋转两个半向量？','How does RoPE rotate both halves at once?'),
+      ['30°','60°','90°'],
+      t('把 128 个通道分成两个 64 维向量 a、b。图中取一对通道。蓝色为输入，绿色为旋转结果，向量长度保持不变。','Split 128 channels into halves a and b. One channel pair is shown. The blue input rotates to green without changing length.'),
+      t('原版分别算两段再拼接。现在一次原生调用处理一个完整的 Q 或 K。每个位置仍使用自己的角度，V 沿原路径传递。','The original computed each half and concatenated them. One native call now rotates a whole Q or K tensor. Positions keep their own angles. V follows its original path.'),
+      '[a cos θ + b sin θ, b cos θ − a sin θ]',svg];
+  }
+  if(part===4){
+    const expanded=choice===2;
+    words(212,23,choice===0?t('初始化 · 频率 → 角度','Init · frequencies → angles'):expanded?t('扩窗 · 用更新后的频率重建','New window · refresh frequencies'):t('前向 · 只读取前 T 行','Forward · slice the first T rows'),blue,15);
+    const rows=choice===1?3:5;
+    ['cos','−sin'].forEach((name,i)=>{
+      const x=20+i*202,c=i===0?blue:violet;
+      words(x+90,51,name,c,15);
+      for(let row=0;row<5;row++){
+        const opacity=row>=rows ? .03 : .12+((row+(expanded?2:0))%5)*.12;
+        for(let col=0;col<2;col++)rect(x+col*92,62+row*19,88,15,c,opacity,2);
+      }
+      words(x+44,176,'64',c);words(x+136,176,'64',c);
+    });
+    words(212,204,choice===1?'[T, 128] → [1, T, 1, 128]':'[Tmax, 64] → [Tmax, 128]',mint,16);
+    return [t('为什么复制两份，还要把 sin 取负？','Why duplicate the columns and negate sine?'),
+      [t('初始化','Init'),t('普通前向','Forward'),t('扩窗','Grow window')],
+      t('原版已经缓存两张半宽表。原生旋转一次处理 128 维，需要两半使用相同的角度，所以沿最后一维把每张表复制拼接。','The original already cached half-width tables. Native rotation processes all 128 channels, so duplicate each table along its last axis to give both halves the same angles.'),
+      [t('原生算子先把 (a,b) 变为 (−b,a)。乘以 −sin 才能得到原来的符号。90° 时 (2,3) 仍转成 (3,−2)。','Native rotation maps (a,b) to (−b,a). Multiplying by −sin preserves the original signs. At 90° the pair (2,3) becomes (3,−2).'),
+       t('按当前长度 T 截取表，补两个长度为 1 的维度，让批次和各头共享数据。表本身占用翻倍，换来前向直接使用。','Slice to T and insert two singleton axes to share across batches and heads. The tables use twice the space, ready for direct use.'),
+       t('长窗扩大时，YaRN 调整部分频率。两张表都要同步刷新，否则新的位置角度仍来自旧窗口。','When the long window grows, YaRN adjusts some frequencies. Refresh both tables so position angles match the new window.')][choice],
+      '(a,b) · cos θ + (−b,a) · (−sin θ)',svg];
+  }
+  if(part===5){
+    const grad=choice===1,skip=choice===2;
+    if(grad){
+      tag(16,23,130,36,t('直连 dZ','Direct dZ'),blue);
+      tag(173,23,236,36,'RMSNormBackward(dN, z)',violet);
+      arrow(81,59,187,99,blue);arrow(291,59,237,99,violet);
+      tag(182,94,60,32,'+',mint,23);
+      arrow(192,126,108,157,mint);arrow(232,126,316,157,mint);
+      tag(35,158,146,38,'dX',mint,17);tag(243,158,146,38,'dH',mint,17);
+    }else{
+      tag(16,18,392,36,skip?t('第 7 层 · 跳过注意力','Block 7 · no attention'):t('融合计算 · x + h 与归一化','Fused addition and normalization'),blue,15);
+      arrow(108,54,108,78);arrow(316,54,316,78);
+      tag(25,79,166,34,skip?'z = x':'z = x + h',mint,16);
+      tag(233,79,166,34,skip?'n = norm(x)':'n = norm(z)',violet,16);
+      arrow(316,113,316,135,violet);tag(248,136,136,30,'MLP(n)',violet);
+      line(108,113,108,190,mint);arrow(108,190,184,190,mint);
+      line(316,166,316,190,violet);arrow(316,190,240,190,violet);tag(185,175,54,30,'+',gold,20);
+    }
+    return [t('融合之后，原来的两条路去哪了？','Where do both paths go after fusion?'),
+      [t('前向','Forward'),t('反向','Backward'),t('第 7 层','Block 7')],
+      [t('令 h 为注意力更新。残差流需要 z，前馈网络需要归一化的 n。原版先写出 z，再读 z 做归一化。融合算子一次返回两者。','Let h be the attention update. The skip path needs z and the MLP needs normalized n. Previously normalization reread z. The fused operation returns both.'),
+       t('z 既参加最后的加法，也影响 n。两条路各自传回一份梯度，先相加，再传给 x 和 h。这里计算的是加法对两个直接输入的局部梯度。','z affects the final addition and n. Add the gradients from both paths, then pass that sum to each input of the addition. These are local gradients with respect to x and h.'),
+       t('第 7 层只有前馈网络，没有注意力更新 h。因此这层直接调用独立 RMSNorm，最后仍保留前馈残差。','Block 7 has an MLP but no attention update h. It uses standalone RMSNorm and keeps the MLP skip connection.')][choice],
+      grad?t('测试分别关闭一条梯度通路，再检查两路同时工作的结果。','Tests mute each gradient path in turn, then check both together.'):t('底部的加号把前馈输出加回 z。融合只涉及前面的注意力残差与下一次归一化。','The lower plus adds the MLP output to z. Fusion covers the preceding attention addition and normalization.'),
+      grad?'dX = dH = dZ + RMSNormBackward(dN, z)':'out = z + MLP(n)',svg];
+  }
+  if(part===6){
+    const T=tokens[choice],mib=T*3072*2/2**20;
+    const entries=[['x',-2,0,3],['ReLU(x)',0,0,3],['r × r',0,0,9],['dy / dx',0,0,6]];
+    entries.forEach(([label,...row],i)=>{
+      const c=[blue,violet,mint,gold][i];
+      words(20,36+i*41,label,c,15,'start');
+      row.forEach((v,j)=>tag(114+j*99,15+i*41,90,31,v,c,16));
+    });
+    words(212,202,num(T)+' × 3,072 · BF16 = '+mib+' MiB',mint,17);
+    return [t('数学公式相同，编译能省在哪里？','Same ReLU². What can compilation save?'),
+      ['S','M','L'],
+      t('前馈网络把 768 维扩展到 3,072 维。原版先取正值再平方。新版让编译器一起看到 ReLU 和自乘，有机会让中间结果直接参与下一步。','The MLP expands 768 channels to 3,072. Compiling ReLU and multiplication together lets the compiler potentially reuse the intermediate values directly.'),
+      t('当前每进程 '+num(T)+' 个词元，一份中间张量就有 '+mib+' MiB。减少一次写回再读可能很有价值。这个数字只表示张量大小，实际省下多少需要单独测。','At '+num(T)+' tokens per process one activation spans '+mib+' MiB. Avoiding a write and reread could matter. This size is not a measurement of memory saved.'),
+      'r = max(0, x)      y = r²      dy/dx = 2r',svg];
+  }
+  if(part===7){
+    // Four hypothetical post-softcap scores, split into two tiles.
+    const scores=[28,29,30,29],target=2;
+    const ex=scores.map(c=>Math.exp(c-30));
+    const sums=[ex[0]+ex[1],ex[2]+ex[3]],sum=sums[0]+sums[1];
+    const lse=30+Math.log(sum),p=ex[target]/sum;
+    if(choice===0){
+      words(212,22,t('每行 50,304 列 · 目标列 50,000','50,304 columns · target index 50,000'),blue,15);
+      for(let i=0;i<7;i++){
+        const x=21+i*60;
+        rect(x,45,i===6?12:56,57,i===6?gold:blue,.22);
+        if(i<6)words(x+28,80,i+1,blue,16);
+      }
+      arrow(387,132,387,104,gold);
+      words(190,130,'6 × 8,192',blue,16);
+      words(375,152,'1,152',gold,14);
+      tag(34,169,356,34,t('7 个部分和 → 1 个全词表分母','7 partial sums → 1 global denominator'),mint);
+    }else if(choice===1){
+      scores.forEach((score,i)=>tag(18+i*99,14,89,34,score,i===target?gold:blue,17));
+      sums.forEach((s,i)=>{
+        arrow(111+i*198,48,111+i*198,74);
+        tag(18+i*198,76,188,35,'Σ exp = '+s.toFixed(4),violet,15);
+        arrow(111+i*198,111,191+i*42,137);
+      });
+      tag(96,138,232,32,'Σ = '+sum.toFixed(4),mint,16);
+      words(212,201,'p = '+(100*p).toFixed(2)+'%      CE = '+(lse-scores[target]).toFixed(4),gold,17);
+    }else{
+      words(212,24,t('反向按块恢复概率 · 上游梯度取 1','Backward by tile · unit upstream gradient'),blue,15);
+      ['c','p','dL / dc'].forEach((name,i)=>words(13,65+i*43,name,grey,13,'start'));
+      scores.forEach((score,j)=>{
+        const prob=ex[j]/sum;
+        [score,fmt(prob),fmt(prob-(j===target?1:0))].forEach((v,i)=>tag(75+j*84,43+i*43,78,32,v,j===target?gold:i?mint:blue));
+      });
+      words(212,196,'pⱼ = exp(cⱼ − LSE)',mint,17);
+    }
+    return [t('分块以后，正确词的概率会变吗？','Does tiling change the target probability?'),
+      [t('真实分块','Tiles'),t('四词算例','4 scores'),t('反向重算','Backward')],
+      [t('输出头给每个词元 50,304 个分数。P2 先保留原生 BF16 结果 s = σ(z / 7.5)，随后分块计算 c = 30s。目标列在哪一块，就从那一块取分数。','The head emits 50,304 scores per token. P2 keeps native BF16 s = σ(z / 7.5), then computes c = 30s in tiles. Only the tile containing the target supplies its score.'),
+       t('用四个已限幅的分数演示，金色是正确词。每块算 exp(c − 30) 的和。因为 c 在 0 到 30 之间，指数不会超过 1。两块的和相加后再取对数。','Gold marks the target among four capped scores. Sum exp(c − 30) in each tile. Scores lie in [0,30], so each exponential is at most one. Take the logarithm after combining both sums.'),
+       t('保存 BF16 的 s、标签和每行一个 FP32 的 LSE。反向按块重建概率。正确列的梯度减 1，忽略标签整行清零。图中为四词算例的近似数值。','Save BF16 s, labels and one FP32 LSE per row. Rebuild probabilities tile by tile. Subtract one at the target, and zero ignored rows. The four-score illustration uses rounded values.')][choice],
+      [t('每个分块提供一部分指数和。全部合并后，整行共享同一个归一化常数 LSE，因此词表里的其他词仍会影响正确词的概率。','Each tile supplies part of the exponential sum. All tiles share a single log normalizer, so every score still affects the target probability.'),
+       t('只在目标块内归一化会错算成 73.11%。汇总全词表得到 53.44%，与一次性计算一致。','Normalizing the target tile alone gives an incorrect 73.11%. Combining both tiles gives 53.44%, matching the full calculation.'),
+       t('P2 的内核返回 s 的梯度。原生 sigmoid 和除法继续反传到 z。P4 把后两步也移入内核。','The P2 kernel returns the gradient of s. Native sigmoid and division propagate it to z. P4 moves those final steps into the kernel.')][choice],
+      ['LSE = 30 + log Σ exp(cⱼ − 30)','CE = LSE − cᵧ = −log pᵧ','dL/dcⱼ = pⱼ − I(j = y)'][choice],svg];
+  }
+  if(part===8){
+    const fwd=choice===0;
+    if(fwd){
+      [0,1].forEach(i=>{
+        const y=13+i*108,c=i?mint:blue;
+        words(21,y+17,'P'+(i?4:2),c,15);
+        for(let j=0;j<7;j++){
+          const x=73+j*50;
+          tag(x-21,y,42,27,'Σ'+(j+1),c,13);
+          if(i)line(x,y+28,x,y+42,c);
+          else arrow(x,y+29,x,y+56,gold);
+        }
+        if(i){line(73,y+42,373,y+42,c);arrow(223,y+42,223,y+57,c)}
+        tag(52,y+58,342,26,i?t('集中读取 · 1 个同步区间','Grouped reads · 1 sync region'):t('逐块读取 · 7 个同步区间','Per-tile reads · 7 sync regions'),i?mint:gold);
+      });
+    }else if(choice===2){
+      words(212,21,t('每行先计算 dc，再逐步舍入','Start with dc and round at each step'),blue,15);
+      ['ds = B(30 · dc)','dt = B(ds · s · (1 − s))','dz = B(dt / 7.5)'].forEach((formula,i)=>{
+        const y=37+i*63;
+        if(i)arrow(212,y-23,212,y-2,mint);
+        tag(38,y,348,39,formula,[blue,violet,mint][i],17);
+      });
+    }else{
+      ['P2','P4'].forEach((name,i)=>{
+        const c=i?mint:blue,y=34+i*104;
+        words(20,y+22,name,c,15);
+        if(i)tag(50,y,354,36,'dc → ds → dt → dz',c,17);
+        else ['ds','dt','dz'].forEach((v,k)=>{
+          tag(50+126*k,y,102,36,v,k===2?c:gold,17);
+          if(k!==2)arrow(153+126*k,y+18,174+126*k,y+18);
+        });
+        words(226,y+59,i?t('同一内核内计算，写回 dz','One kernel writes dz'):t('写出 ds，再分别做 sigmoid 和除法反传','Write ds, then backpropagate to dt and dz'),c,13);
+      });
+    }
+    return [fwd?t('为什么读七个数只需一组同步？','Why group the seven reads?'):t('怎样让内核直接返回 logits 梯度？','How does the kernel return the logits gradient?'),
+      [t('前向归约','Forward'),t('反向融合','Backward'),t('舍入顺序','Rounding')],
+      [t('向量单元计算分块和，标量单元读取结果。P2 每算完一块就要交接。P4 给每个部分和留出独立的 32 字节槽位，等七块都写好后集中读取。','Vector operations compute tile sums and scalar operations read them. P2 switches after every tile. P4 gives each partial sum a separate 32-byte slot and reads them together once all seven are ready.'),
+       t('令 t = z / 7.5，s = σ(t)，c = 30s。P2 反向先返回 ds，再由框架生成 dt 和 dz。P4 在片上已有 s，顺手把链式求导做完。','Let t = z / 7.5, s = σ(t) and c = 30s. P2 returns ds and the framework computes dt and dz. P4 already has s on chip and finishes the chain rule there.'),
+       t('B 表示舍入到 BF16。即使合到一个内核，P4 仍在原有位置依次舍入，避免把所有因子先乘完再一次舍入带来的数值差异。','B means rounding to BF16. P4 preserves the original rounding points inside its kernel. Rounding once at the end of the product could change the gradients.')][choice],
+      [t('依旧读取七个数并按原顺序相加。7 → 1 只统计部分和读取的同步区间，读取正确词的分数仍要单独同步。','All seven values are still read and summed in the original order. The 7 → 1 count covers partial-sum synchronization only. Reading the target score has its own synchronization.'),
+       t('减少 ds 和 dt 两个大张量的中间写回、重读及额外调度。峰值由最忙时刻决定，因此访存减少时峰值显存也可能持平。','This avoids writing and rereading the full ds and dt tensors and cuts launches. Fewer memory transfers can still leave the maximum simultaneous allocation unchanged.'),
+       t('先算 ds = B(30 · dc)，再算 dt = B(ds · s · (1−s))，最后算 dz = B(dt / 7.5)。P4 在 NPU 上通过 37 项检查。','Compute ds = B(30 · dc), then dt = B(ds · s · (1−s)) and finally dz = B(dt / 7.5). P4 passed 37 NPU checks.')][choice],
+      fwd?t('部分和仍有 7 个，分母仍只有 1 个。','Seven partial sums, one denominator.'):choice===1?'dz ≈ 30 · dc · s · (1 − s) / 7.5':'dc → B(30 · dc) → B(ds · s · (1 − s)) → dz',svg];
+  }
+}
+// Each entry selects exact lines from the two implementations.
+// P2 uses the original loss expressions in its P1 control.
+const lessonSources={
+  1:[['base','448-456 475-478'],['p1','17-32']],
+  2:[['base','341-342'],['p1','71-82']],
+  3:[['base','393-396 468'],['p1','40-43']],
+  4:[['base','371-372 380-384'],['p1','35-37 40-43']],
+  5:[['base','527-531'],['p1','85-102']],
+  6:[['base','513'],['p1','46-48 61-68']],
+  7:[['base','632-635'],['p2','33 36-39 44-47 55-57']],
+  8:[['ce','83-86 183'],['p4','52-61 172-177']]
+};
+function lessonSamples(part){
+  if(part===7&&lessonChoice===1)return [['p2','36-39 44-47'],['ce','62-64 67-74 83-86 178-184']];
+  if(part===7&&lessonChoice===2)return [['p2','42-52'],['ce','89-109']];
+  if(part===8&&lessonChoice===1)return [['p2','42-57'],['logits','17-30']];
+  if(part===8&&lessonChoice===2)return [['ce','102-112'],['p4','78-99']];
+  return lessonSources[part];
+}
+function lessonCode(part){
+  const names=part===7&&lessonChoice!==0?['P2 · Python','P2 · Ascend C']:labLabels(labForStep(part));
+  if(part===7&&lessonChoice===0)names[0]=tr('P1 · 沿用原版','P1 · original loss');
+  const sections=lessonSamples(part).map(([key,range],j)=>{
+    const {path,snippets}=labCode[key];
+    const chunks=ranges(range).map(([lo,hi=lo])=>{
+      const entry=Object.entries(snippets).find(([k,v])=>+k<=lo&&+k+v.split('\n').length>hi);
+      const lines=entry[1].split('\n').slice(lo-Number(entry[0]),hi-Number(entry[0])+1);
+      const indent=Math.min(...lines.filter(line=>line.trim()).map(line=>line.search(/\S/)));
+      return lines.map((line,i)=>'<span><b>'+(lo+i)+'</b>'+line.slice(indent).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')+'</span>').join('');
+    });
+    return '<section><button data-lab-file="'+key+'" data-refs="'+range+'">'+icon('code',15)+names[j]+' · '+path.split('/').pop()+icon('expand',13)+'</button><pre tabindex="0">'+chunks.join('<span class="ellipsis">⋯</span>')+'</pre></section>';
+  }).join('');
+  return '<div class="lessonSources">'+sections+'</div>';
+}
+function lessonEvidence(part){
+  const t=tr;
+  const cell=value=>{
+    const [before,after]=value.split(' → ');
+    return '<td>'+before+(after?' → <span class="newTime">'+after+'</span>':'')+'</td>';
+  };
+  const table=(headers,rows)=>'<div class="lessonTable"><table><thead><tr>'+headers.map(s=>'<th scope="col">'+s+'</th>').join('')+'</tr></thead><tbody>'+rows.map(row=>'<tr>'+row.map(cell).join('')+'</tr>').join('')+'</tbody></table></div>';
+  let heading,body,detail,source;
+  const levels=['S','M','L'];
+  if(part<=6){
+    heading=t('P1 优化后，每步前向事件耗时','P1 forward event time after optimization');
+    // modules.csv contains per-rank step totals, here shown as medians.
+    const metrics=[
+      ['A1 · Lengths','0.13349','0.00758','0.00759'],
+      ['A2 · RMSNorm','2.650','4.467','7.167'],
+      ['A3 + A4 · RoPE','1.452','1.707','4.142'],
+      ['B1 · AddRMSNorm','0.855','1.474','2.508'],
+      ['B2 · ReLU²','2.444','5.339','8.184']
+    ];
+    const index=[0,1,2,2,3,4][part-1];
+    metrics[index][0]='<strong>'+metrics[index][0]+'</strong>';
+    body=table([t('事件 · ms','Event · ms'),...levels],metrics);
+    detail=t('每档取 8 个进程 × 5 个诊断步的中位数。A1 只计取边界和选掩码，CPU 解析计入 DataH2D。A3 的 RoPE 含查表，A4 建表没有独立计时。事件可能重叠，不能相加或推算各项省时。','Median of 8 processes × 5 diagnostic steps per size. A1 measures lookup and mask selection. CPU parsing belongs to DataH2D. RoPE includes lookups. A4 table building has no separate timing. Events can overlap and cannot establish individual savings.');
+    source=t('P1 通过 15 组张量和 4 组边界检查。六项合计全训省时 25.41%。','P1 passed 15 tensor and 4 boundary checks. Together the six changes saved 25.41% in full training.')+' · P1 / modules.csv';
+  }else if(part===7){
+    heading=t('同场 P1 → P2 · 损失计算与整步用时','P1 → P2 · loss and full-step timings');
+    body=table([t('指标','Metric'),...levels],[
+      [t('前向 ms','Forward ms'),'29.89 → 9.27','59.62 → 18.40','89.23 → 27.48'],
+      [t('反向 ms','Backward ms'),'35.45 → 10.42','70.62 → 20.78','105.95 → 31.17'],
+      [t('整步降幅','Step reduction'),'23.10%','23.46%','23.41%'],
+      [t('少分配 GiB','Peak saved, GiB'),'6.14','12.28','18.42']
+    ]);
+    detail=t('L 档每进程有 49,152 × 50,304 个分数。一份完整 FP32 张量就占 9.21 GiB。P2 仍保存 4.61 GiB 的 BF16 结果和标签，每行只需再保存一个 FP32 的 LSE，合计 192 KiB。实测峰值差约为每个分数 8 字节。','At L, a full 49,152 × 50,304 FP32 tensor takes 9.21 GiB per process. P2 retains 4.61 GiB of BF16 sigmoid values and labels, plus one FP32 log normalizer per row, just 192 KiB in total for LSE. Peak allocation fell by about 8 bytes per score.');
+    source=t('初版在 32 个小用例中有 21 个未通过。保留原生 BF16 sigmoid 后，修订版通过全部 37 项检查。初版偏差的具体来源尚未确定。前反向取终端汇总的事件中位数，整步独立计时。','The first version failed 21 of 32 small cases. The revision retaining native BF16 sigmoid passed all 37 checks. The exact source of the earlier error remains unknown. Forward and backward use event medians from the terminal summary. Full steps were timed separately.')+' · P2 / analysis.md · p2_terminal.json';
+  }else{
+    heading=t('同场 P2 → P4 · 三档短测','Matched P2 → P4 short tests');
+    body=table([t('指标','Metric'),...levels],[
+      [t('整步降幅','Step reduction'),...labTests.P4.map(r=>r.pct.toFixed(3)+'%')],
+      [t('峰值分配变化','Peak change'),'0 MiB','0 MiB','0 MiB'],
+      [t('每步约省','Est. saved / step'),'6.65 ms','12.83 ms','20.01 ms']
+    ]);
+    detail=t('前向集中读取和反向融合一起测量，无法分别归因。毫秒数根据短测降幅与同轮基线反推。三档均未达到 5% 的门槛。P4 没有单独全训，P456 的 5.41% 还包含 P5 和 P6。','Grouped reads and fused backward were tested together. Estimated milliseconds use the reported reductions and this trial’s control. No size reached 5%. P4 has no standalone full run. The 5.41% joint result also includes P5 and P6.');
+    source=t('P4 通过 37 项 NPU 精度检查。每档预热 10 步，稳态计时 30 步。','P4 passed 37 NPU checks. Each size used 10 warmup and 30 timed steps.')+' · P456 / recalculated.csv';
+  }
+  return '<div class="lessonEvidence"><h4>'+heading+'</h4>'+body+'<small>S / M / L · '+t('每进程 16,384 / 32,768 / 49,152 个词元','16,384 / 32,768 / 49,152 tokens per process')+'</small><p>'+detail+'</p><small>'+source+'</small></div>';
+}
+let lessonPart=0,lessonChoice=0,lessonMode='demo';
+const hasLesson=part=>part>=1&&part<=8;
+function lessonView(){
+  const step=changes['051'].steps[chapter];
+  const [heading,options,logic,takeaway,formula,svg]=lessonExample(chapter,lessonChoice);
+  const modes=[['demo',tr('计算示例','Example')],['pair',tr('前后对照','Before / after')],['code',tr('源码对照','Code')],['data',tr('实测依据','Evidence')]];
+  const selector=(key,label,pressed,attr)=>'<button '+attr+'="'+key+'" aria-pressed="'+pressed+'">'+label+'</button>';
+  $('lessonTools').innerHTML='<strong>'+(chapter<=6?'P1 · ':'')+step[9]+'</strong><div>'+modes.map(([mode,label])=>selector(mode,label,mode===lessonMode,'data-lesson')).join('')+'</div>';
+  const choices=options.map((val,i)=>selector(i,val,lessonChoice===i,'data-example')).join('');
+  const controls='<div class="lessonOptions" role="group" aria-label="'+tr('切换示例','Select example')+'">'+choices+'</div>';
+  const panel=$('pair');
+  panel.classList.toggle('lessonPanel',lessonMode!=='pair');
+  if(lessonMode==='pair')return false;
+  if(lessonMode==='code'){
+    panel.innerHTML=(chapter>=7?controls:'')+lessonCode(chapter)+'<small class="codeTip">'+tr('点击文件名查看带行号的源码节选。','Select a file name for the numbered source excerpts.')+'</small>';
+  }else if(lessonMode==='data'){
+    panel.innerHTML=lessonEvidence(chapter);
+  }else{
+    panel.innerHTML='<div class="demoColumns"><div class="demoVisual">'+controls+
+      '<svg viewBox="0 0 424 222" aria-hidden="true">'+svg+'</svg></div>'+
+      '<section class="demoText" aria-live="polite"><h4>'+heading+'</h4><p>'+logic+'</p><code>'+formula+'</code><p>'+takeaway+'</p></section></div>';
+  }
+  return true;
+}
+function updateLesson(e){
+  const button=e.target.closest('button');
+  if(!button||id!=='051'||!stage||!hasLesson(chapter))return;
+  stopWalk();
+  if(button.dataset.labFile)return sourceExcerpt(labCode[button.dataset.labFile],ranges(button.dataset.refs));
+  let attr;
+  if(button.hasAttribute('data-lesson')){
+    lessonMode=button.dataset.lesson;
+    attr='data-lesson';
+  }else if(button.hasAttribute('data-example')){
+    lessonChoice=Number(button.dataset.example);
+    attr='data-example';
+  }else return;
+  showLabStep();
+  animateChange();
+  $('process').querySelector('['+attr+'="'+button.getAttribute(attr)+'"]')?.focus({preventScroll:true});
+}
+$('lessonTools').onclick=updateLesson;
+$('pair').onclick=updateLesson;
+
+function lessonGuide(parts){
+  const titles=[
+    '',tr('每批只解析一次文档边界','Parse boundaries once per batch'),
+    tr('复用两种宽度的缩放向量','Reuse two scale vectors'),
+    tr('用原生算子旋转 Q 和 K','Rotate Q and K natively'),
+    tr('为原生旋转准备全宽表','Prepare full-width rotary tables'),
+    tr('一次返回残差与归一化结果','Return the residual and its norm together'),
+    tr('一起编译 ReLU 和平方','Compile ReLU and squaring together'),
+    tr('分块求损失，反向重算概率','Tile the loss and recompute probabilities'),
+    tr('集中读取部分和，融合反向计算','Group reads and fuse the backward pass')
+  ];
+  return '<div class="lessonGuide">'+parts.map(i=>{
+    const tag=changes['051'].steps[i][9];
+    return '<button data-lab-step="'+i+'"><b>'+(i===1&&parts.length===3?'P1':tag)+'</b><span>'+
+      (i===1&&parts.length===3?tr('六项层内优化','Six block changes'):titles[i])+'</span>'+icon('right',15)+'</button>';
+  }).join('')+'</div>';
+}
+
 function renderLab(){
   const steps=changes['051'].steps;
   chapter=chapter%steps.length;
@@ -2530,13 +2989,22 @@ function showLabStep(){
   const p1=d.key==='p1',trial=chapter>=8;
   const labels=labLabels(d);
   if(p1)labels[1]='P1 · '+tag;
-  $('pair').innerHTML=chapter===0?labOverview():[before,after].map((caption,j)=>
+  if(lessonPart!==chapter){
+    lessonPart=chapter;
+    lessonChoice=0;
+    lessonMode='demo';
+  }
+  const guided=hasLesson(chapter);
+  $('lessonTools').hidden=!guided;
+  $('pair').classList.remove('lessonPanel');
+  if(!guided||!lessonView()) $('pair').innerHTML=chapter===0?labOverview():[before,after].map((caption,j)=>
     '<article class="'+(j?'after':'before')+'"><h3><b>'+labels[j]+'</b> '+(j?(trial?tr('候选','Candidate'):tr('改动后','After')):tr('改动前','Before'))+'</h3><div class="art">'+diagram(kind,!!j)+'</div><p>'+caption+'</p></article>'
   ).join('<div class="divider">'+icon('forward',20)+'</div>');
-  $('chapterTitle').textContent=tag+' · '+title;
+  $('chapterTitle').textContent=(p1?'P1 · ':'')+tag+' · '+title;
   $('reason').textContent=reason;
   $('stepInsight').innerHTML='<strong>'+(p1?tr('P1 测量说明','P1 measurements'):tr('实验结论','Result'))+'</strong>'+effect;
   $('stepEvidence').innerHTML=hButton('lab',d.key,p1?tr('仅整组有对照，查看 P1 全训结果','Group timing only. View P1 runs'):d.test?tr('比较 S / M / L 三档短测','Compare S / M / L tests'):tr('查看配对结果与验收条件','Review paired runs and criteria'));
+  if(chapter===0)$('stepEvidence').insertAdjacentHTML('afterbegin',lessonGuide([1,7,8]));
   $('where').innerHTML=icon('code',16)+' '+labCode[file].path.split('/').pop()+' L'+ref.split(' ')[0].replace('-','–');
   const [heading,sample,summary,bars,figures]=labMetrics(d);
   $('gainHeading').innerHTML=icon('trend')+heading;
@@ -2578,9 +3046,9 @@ function labDetails(d){
     // Short runs have different controls. Each pair comes from the same session.
     const pairs=group?[[260.596,198.514],[517.925,389.959],[790.267,584.553]]:
       [[198.952,152.988],[390.461,298.858],[585.038,448.105]];
-    trials+='<table class="trialTable"><caption>'+tr('同场短测 · 每步毫秒','Matched short runs · ms per step')+'</caption><thead><tr><th>'+tr('档位','Size')+'</th><th>'+(group?'P0':'P1')+'</th><th>'+b+'</th><th>'+tr('降幅','Drop')+'</th></tr></thead><tbody>'+
+    trials+='<table class="trialTable"><caption>'+(group?tr('历史 P0 对照 · 每步毫秒','Historical P0 control · ms per step'):tr('同场短测 · 每步毫秒','Matched short runs · ms per step'))+'</caption><thead><tr><th>'+tr('档位','Size')+'</th><th>'+(group?'P0':'P1')+'</th><th>'+b+'</th><th>'+tr('降幅','Drop')+'</th></tr></thead><tbody>'+
       pairs.map(([u,v],i)=>'<tr><td>'+'SML'[i]+'</td><td>'+u.toFixed(3)+'</td><td>'+v.toFixed(3)+'</td><td>'+((1-v/u)*100).toFixed(2)+'%</td></tr>').join('')+'</tbody></table>'+
-      '<p class="hNote">'+tr('每进程 16,384 / 32,768 / 49,152 个词元。两轮各自复测基线。','16,384 / 32,768 / 49,152 tokens per process. Each trial measures its own control.')+(group?tr('P0 为原版的基线测量。',' P0 profiles the original.'):tr('P2 短测取自终端汇总，峰值分配差约为每个 logit 8 字节。',' The P2 terminal summary shows about 8 bytes less peak allocation per logit.'))+'</p>';
+      '<p class="hNote">'+tr('每进程 16,384 / 32,768 / 49,152 个词元。','16,384 / 32,768 / 49,152 tokens per process.')+(group?tr('P0 为历史原版基线，三档各 8 个进程的首批输入均核对一致。',' P0 is a historical baseline. First batches matched across all eight processes at every size.'):tr('P2 短测取自终端汇总，峰值分配差约为每个 logit 8 字节。',' The P2 terminal summary shows about 8 bytes less peak allocation per logit.'))+'</p>';
   }
   const source=short?'20261214_144059 · P456 · recalculated.csv':joint?'20261214-153349 · P456 · '+tr('全量训练对照报告','Full training comparison'):'20261214_034338 · P3 · summary.csv / statistics.json';
   const extra=group?'<code>20261213_221930 · P1 · summary.csv / modules.csv</code>':d.key==='p2'?'<code>20261214-003610 · P2 · metrics.json</code>':'';
@@ -2589,6 +3057,7 @@ function labDetails(d){
     '<div class="timing">'+bars+'</div><p class="hNote">'+labNote(d)+'</p>'+
     '<div class="histActions"><button data-lab-step="'+d.part+'">'+tr('逐项看改动','Walkthrough')+icon('right',15)+'</button><button data-model="051">'+tr('P2 三维模型','P2 in 3D')+'</button></div>'+
     '<div class="histBreak"><h4>'+tr('改了什么','What changed')+'</h4><p>'+about+'</p><p class="hNote">'+(group?tr('L 档短测从 790.27 降至 584.55 ms/步，降幅 26.03%。','In the L test, steps fell from 790.27 to 584.55 ms, down 26.03%.'):step[7])+'</p></div>'+
+    (group?lessonGuide([1,2,3,4,5,6]):d.key==='051'?lessonGuide([1,7,8]):'')+
     '<div class="dims">'+labFigures(figures)+'</div><p>'+proof+'</p>'+trials+
     '<details class="histFoot"><summary>'+tr('实验来源与计时口径','Source and timing method')+'</summary><code>WorkSpaceNPU / Report / '+source+'</code>'+extra+
     '<p class="hNote">'+tr('4 张物理卡、8 个进程。全训计时排除预热与验证，取各进程分配显存峰值中的最大值。短测降幅和全训结果分开解读。','Four devices and eight processes. Full training excludes warmup and validation. Peak allocation uses the maximum across processes. Short tests and full runs are separate comparisons.')+'</p><button data-method>'+tr('所有对照组说明','All comparison methods')+'</button></details>';
@@ -2609,6 +3078,8 @@ function recordHistory(){
 }
 
 function renderChange(){
+  $('lessonTools').hidden=true;
+  $('pair').classList.remove('lessonPanel');
   if(id==='051')return renderLab();
   $('gainHeading').innerHTML=icon('trend')+tr('整组用时变化','Overall training time');
   const c=changes[id],x=results[c.from],y=results[id],metric=fast?'min':'hitMin';

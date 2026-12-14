@@ -25,6 +25,18 @@ R51 是本项目给 `WorkSpaceNPU` 实验使用的编号。[三维模型](https:
 - [优化过程](https://atwooddeng.github.io/AI-NanoGPT-Visualizer/?lang=cn#051-change-1) 展示 P1 如何复用文档边界、优化归一化、旋转位置编码和 ReLU²。六项合计节省 25.41% 的训练时间，现有实验无法分离各项的节时贡献。[P2 分块交叉熵](https://atwooddeng.github.io/AI-NanoGPT-Visualizer/?lang=cn#051-change-8) 在 P1 基础上再省 23.36%。按三个随机种子的均值计算，P2 相对原版将纯训练用时从 1,107.21 秒缩短至 632.93 秒，降幅 42.84%，峰值分配显存降低 38.01%。
 - [P456 候选版](https://atwooddeng.github.io/AI-NanoGPT-Visualizer/?lang=cn#051-change-12) 将 P4 的损失计算、P5 的注意力门控和 P6 的残差混合梯度优化组合起来。单独一次配对全训中，P456 比同场 P2 省时 5.41%，峰值分配显存增加 6.77 MiB，未通过显存验收。
 
+### 逐项看算子优化
+
+选择一项改动后，可以切换计算示例、前后对照、源码对照和实测依据。点击文件名可查看原始行号。
+
+| 讲解 | 建议尝试 |
+|---|---|
+| P1 · [文档边界](https://atwooddeng.github.io/AI-NanoGPT-Visualizer/?lang=cn#051-change-2) · [原生归一化](https://atwooddeng.github.io/AI-NanoGPT-Visualizer/?lang=cn#051-change-3) | 切换输入，查看 10 层复用的文档边界。再看 33 次独立归一化如何共用两种宽度的常量。 |
+| P1 · [原生 RoPE](https://atwooddeng.github.io/AI-NanoGPT-Visualizer/?lang=cn#051-change-4) · [旋转表](https://atwooddeng.github.io/AI-NanoGPT-Visualizer/?lang=cn#051-change-5) | 将角度调到 90°，检查旋转方向，再观察扩窗时如何更新两张表。 |
+| P1 · [残差与归一化](https://atwooddeng.github.io/AI-NanoGPT-Visualizer/?lang=cn#051-change-6) · [编译 ReLU²](https://atwooddeng.github.io/AI-NanoGPT-Visualizer/?lang=cn#051-change-7) | 跟踪两路梯度，检查第 7 层的例外，再切换 S、M、L 查看张量大小。 |
+| [P2 · 分块交叉熵](https://atwooddeng.github.io/AI-NanoGPT-Visualizer/?lang=cn#051-change-8) | 用四个词的算例验证全词表分母，观察反向如何重算概率。 |
+| [P4 · 归约与反向融合](https://atwooddeng.github.io/AI-NanoGPT-Visualizer/?lang=cn#051-change-9) | 对照七个部分和的读取方式，追踪梯度如何传回 logits。P4 单独短测整步省时 4.29%–4.46%，分配峰值持平。 |
+
 ## 改动历史
 
 点击一行查看改动前后的用时、差额、可能原因和日志来源。上游记录可以按版本、节省时间或降幅排序。方向键切换记录，手机上再次点击当前行可收起详情。
