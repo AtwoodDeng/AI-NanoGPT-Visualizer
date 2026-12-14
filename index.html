@@ -541,6 +541,65 @@ html[lang=en] #routeKey span{white-space:nowrap}
  .railSelect::before{padding-inline:5px}
  html[lang=en] .touchHint{max-width:116px;line-height:1.4}
 }
+/* WorkSpaceNPU is kept separate from the upstream record series. */
+#versions [data-record="051"]:not([aria-current]){color:#8dd8ef}
+#app.lab .compare{gap:16px;padding-block:22px}
+#app.lab #chapters{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
+#app.lab #chapters button{gap:4px;padding:7px 3px;line-height:1.3;font-size:12px}
+#app.lab #chapters i{font-size:11px}
+#app.lab #chapters button:nth-child(n+9):not([aria-pressed=true]) i{color:var(--warm)}
+#app.lab #gain{padding-block:18px}
+#app.lab #figures,.labHistory #historyDetail .dims{gap:11px;margin:18px 0;padding-block:16px}
+#app.lab .dim code,.labHistory .dim code{font-size:12px;white-space:normal;text-align:right}
+#app.lab .compareSide{padding-block:24px}
+#app.lab .compareSide .timing{gap:12px}
+#app.lab #where{white-space:normal}
+#app.lab #pair{min-height:318px}
+.labChart{flex:1;padding:18px 22px;align-content:center}
+.labChart>div:nth-child(2) .trackBar i{background:#699bf2}
+.labLinks{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 4px}
+.labLinks button{border:1px solid #314256;border-radius:6px;color:#b1d5fa;font-size:12px;padding:6px 8px;gap:3px}
+.labLinks button:hover{background:#1c3445;color:#bcfff2}
+.labHistory .histOrder,.labHistory .histHead:not(.trialHead),#historyPane:not(.labHistory) .trialHead{display:none}
+.labHistory .histRow .hVersion{flex-wrap:wrap}
+.labHistory .histRow .past{font-size:12px}
+#historyPane.labHistory .histRow .past:after{content:none}
+#historyPane.labHistory .historyMeta{padding-right:var(--rim)}
+#historyPane.labHistory #summaryCounts{white-space:normal;line-height:1.5}
+.labHistory .histRow .hVersion{line-height:1.45}
+@media(min-width:761px) and (max-width:1250px){.labHistory .histRow .past{letter-spacing:-.04em}}
+.trialTable{border-collapse:collapse;width:100%;font:12px var(--mono);color:#c9dbed;margin-top:16px}
+.trialTable caption{font:13px var(--sans);text-align:left;padding:5px 0 10px;color:#9fb2ca}
+.trialTable th,.trialTable td{border-bottom:1px solid #2b3749;padding:8px 2px;text-align:right;font-weight:400}
+.trialTable :is(th,td):first-child{text-align:left;color:var(--mint)}
+@media(min-width:961px) and (max-width:1150px){
+ .histToolbar{gap:16px}#tracks button{padding-inline:7px}
+}
+@media(min-width:1061px) and (max-width:1320px){
+ #versions button{font-size:12px;gap:4px;padding-inline:1px}#versions{padding-inline:7px;gap:1px}
+}
+@media(max-width:1200px){
+ #app.lab #chapters{grid-template-columns:repeat(4,minmax(0,1fr))}
+ .labHistory .histRow .past{font-size:11px}
+}
+@media(max-width:900px){
+ #tracks{flex-wrap:wrap}
+ #app.lab #chapters{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+@media(max-width:700px){
+ #app.lab #chapters{grid-template-columns:repeat(3,minmax(0,1fr))}
+ #app.lab #chapters button{font-size:11px;padding:6px 2px}
+ #app.lab #pair{flex:none}
+ .labChart{padding:15px 17px}
+ #tracks{display:grid;grid-template-columns:1fr 1fr;width:100%;gap:3px}
+ #tracks button,html[lang=en] #tracks button{font-size:12px;padding-block:7px}
+ .labHistory .histRow .past{font-size:11px}
+ .trialTable{font-size:11px}
+}
+@media(max-width:380px){
+ #app.lab #chapters button{flex-direction:column}
+ .trialTable{font-size:10px}
+}
 </style>
 </head>
 <body>
@@ -577,6 +636,7 @@ html[lang=en] #routeKey span{white-space:nowrap}
         <button data-track="main" data-en="NPU series">NPU 主线 <b>28</b></button>
         <button data-track="opt" data-en="NPU tuning">同号优化 <b>20</b></button>
         <button data-track="gpu" data-en="H100 series">H100 全记录 <b>49</b></button>
+        <button data-track="lab" data-en="R51 lab">R51 实验</button>
       </nav>
       <label class="histOrder"><span data-en="Sort">排序</span><select id="historySort" aria-label="改动排序" data-en-aria-label="Sort changes">
         <option value="record" data-en="Record order">按版本</option><option value="time" data-en="Most time saved">节省时间最多</option><option value="rate" data-en="Largest % drop">降幅最大</option><option value="slower" data-en="Most time added">增加时间最多</option>
@@ -585,6 +645,7 @@ html[lang=en] #routeKey span{white-space:nowrap}
     <div class="histList">
       <div class="historyMeta"><span id="metricHint"></span><span id="summaryCounts"></span></div>
       <div class="histCols histHead"><span data-en="Record and change">版本与改动</span><span data-en="Before → after (s)">用时前后（秒）</span><span data-en="Time change">时间变化</span><span data-en="Change %">幅度</span></div>
+      <div class="histCols histHead trialHead"><span data-en="R51 comparison">R51 实验对照</span><span data-en="Full (s) / S, M, L ↓">全训秒数 / S、M、L 降幅</span><span data-en="Saved / Δ peak">省时 / 峰值差</span><span data-en="Full / L ↓">全训 / L 降幅</span></div>
       <div id="historyRows" tabindex="-1" aria-label="各版本用时对比" data-en-aria-label="Training times by record"></div>
     </div>
     <div id="historyDetail" aria-label="所选改动的耗时与原因" data-en-aria-label="Time and analysis for the selected change" aria-live="polite"></div>
@@ -605,7 +666,7 @@ html[lang=en] #routeKey span{white-space:nowrap}
       </section>
     </div>
     <section class="compareSide">
-      <h3 data-icon="trend" data-en="Overall training time">整组用时变化</h3>
+      <h3 id="gainHeading"></h3>
       <div id="gain"></div>
       <div class="timing" id="timing"></div>
       <div class="dims" id="figures"></div>
@@ -643,6 +704,9 @@ html[lang=en] #routeKey span{white-space:nowrap}
 <dialog id="methodBox" aria-labelledby="methodTitle">
   <div class="modalHeader"><strong id="methodTitle" data-en="How times are compared">计时与分析方法</strong><button class="iconBtn" data-close data-icon="close" aria-label="关闭" data-en-aria-label="Close"></button></div>
   <div class="modalBody help">
+    <h3 data-en="R51 · WorkSpaceNPU · 4 devices">R51 · WorkSpaceNPU · 四卡实验</h3>
+    <p data-en="R51 is a local extension based on the original R50. The four-device, eight-process times are separate from upstream eight-device results. P3 compares the original, P1 and P2 over 2,090 steps with seeds 42–44. Time excludes warmup and validation. Peak allocation includes both and uses the maximum across processes. P1 events measure the optimized forward pass. They overlap and cannot be added or interpreted as time saved.">R51 是以 R50 原版为基线的本地扩展。四卡八进程数据与上游八卡成绩分开统计。P3 对原版、P1、P2 各跑种子 42–44，每次 2,090 步。训练计时排除预热与验证，分配峰值包含两者并取各进程最大值。P1 事件记录的是优化后的前向耗时，部分事件嵌套，不能相加或当作节省时间。</p>
+    <p data-en="P4, P5 and P6 v2 are individual short trials against P2. S, M and L denote tokens per process. P456 combines them. Its full trial has a separate P2 control with seed 42. Compare within each trial only.">P4、P5、P6 v2 在 P2 上分别短测，S、M、L 表示每进程的词元规模。P456 合并三项后用种子 42 另做全训，并在同场重测 P2。各组只在同场内比较。</p>
     <h3 data-en="8 × Ascend 910C · NPU series">8 × Ascend 910C · NPU 主线</h3>
     <p data-en="For each run we take cumulative training time at the first logged validation loss of 3.28 or lower, then average across runs for that record. We compare consecutive records with NPU logs. If a record is missing, the difference includes every intervening change. Validation intervals vary, so a run may have reached the target earlier.">每次运行取首个验证损失 ≤ 3.28 的验证点，读取该行累计训练用时，再按版本取均值。只比较有日志的相邻主线版本。缺号时，差额覆盖中间所有改动。验证间隔不一，首次记录达标的时刻可能晚于实际达标时刻。</p>
     <p data-en="R1 has no cumulative timer. We estimate time from the mean duration of the last 19 steps in each run. R1 and R2 report validation loss for the main process alone. R4 and later average across processes. One R10 log contains duplicate entries, so we keep the last validation at each step. R39 and R41 validate only at the start and end.">R1 无累计计时，按各次运行末 19 步均时估算。R1、R2 只验证主进程，R4 起跨进程汇总。R10 的一份日志混有重复输出，同一步只保留最后一行。R39、R41 只在首尾验证。</p>
@@ -831,10 +895,44 @@ document.querySelectorAll('[data-icon]').forEach(el=>el.insertAdjacentHTML('afte
 
 // Source excerpts retain their original (one-based) line numbers.
 const sources=JSON.parse($('sources').textContent);
+// WorkSpaceNPU snapshots. P3 summary.csv (seed-matched, 2,090 steps),
+// P456 recalculated.csv (short tests) and the separate 2026-12-14 full report.
+const labRuns={"original":[{"seed":42,"s":1106.874105479801,"ms":529.6048351577996,"elapsed":1294.9440627661534,"gib":53.78335428237915,"loss":3.2730088233947754,"tps":499598.61312347895},{"seed":43,"s":1107.2263071758207,"ms":529.7733527157037,"elapsed":1293.9005879298784,"gib":53.78335428237915,"loss":3.269118547439575,"tps":499439.6939596813},{"seed":44,"s":1107.529297328787,"ms":529.9183240807592,"elapsed":1295.845040381886,"gib":53.78335428237915,"loss":3.2685201168060303,"tps":499303.06072601856}],"p1":[{"seed":42,"s":825.7989692375995,"ms":395.119124037129,"elapsed":991.0082227340899,"gib":51.75992012023926,"loss":3.2726309299468994,"tps":669645.7474517536},{"seed":43,"s":825.7058866959997,"ms":395.074586935885,"elapsed":991.1993021580856,"gib":51.75992012023926,"loss":3.269829511642456,"tps":669721.2371983434},{"seed":44,"s":825.9979993174784,"ms":395.2143537404203,"elapsed":990.8586261018645,"gib":51.75992012023926,"loss":3.268641471862793,"tps":669484.3915565626}],"p2":[{"seed":42,"s":633.007412901381,"ms":302.8743602398952,"elapsed":766.2164972079918,"gib":33.33804368972778,"loss":3.273261308670044,"tps":873596.0381022475},{"seed":43,"s":632.85756275733,"ms":302.802661606378,"elapsed":766.3469001250342,"gib":33.33804368972778,"loss":3.2686920166015625,"tps":873802.8911128708},{"seed":44,"s":632.9354953840375,"ms":302.8399499445155,"elapsed":766.3027202610392,"gib":33.33804368972778,"loss":3.269697427749634,"tps":873695.3007580468}]};
+const labTests={"P4":[{"size":"S","pct":4.335998040187756,"mem":0},{"size":"M","pct":4.291137595884263,"mem":0},{"size":"L","pct":4.463257527938856,"mem":0}],"P5":[{"size":"S","pct":0.07390870149221407,"mem":2.0703125},{"size":"M","pct":0.4983335672038535,"mem":4.32421875},{"size":"L","pct":0.47196212292911666,"mem":6.765625}],"P6":[{"size":"S","pct":0.14779916528513404,"mem":0.01611328125},{"size":"M","pct":0.726020490359917,"mem":0.017578125},{"size":"L","pct":0.5434137894045096,"mem":0.01904296875}],"P456":[{"size":"S","pct":4.424456549452198,"mem":2.07177734375},{"size":"M","pct":5.4891068641081855,"mem":4.3271484375},{"size":"L","pct":5.465532248141649,"mem":6.77001953125}]};
+const labCode={
+  model:{"path":"WorkSpaceNPU/config/full_p2.py","snippets":{"344":"def norm(x: Tensor):\n    return p1.rms(x)","369":"    def reset(self):\n        angular_freq = (1 / 1024) ** torch.linspace(0, 1, steps=self.head_dim//4, dtype=torch.float32, device=device)\n        angular_freq = torch.cat([angular_freq, angular_freq.new_zeros(self.head_dim//4)])\n        t = torch.arange(self.max_seq_len, dtype=torch.float32, device=device)\n        theta = torch.outer(t, angular_freq)\n        cos, neg_sin = p1.tables(theta)\n        self.cos = nn.Buffer(cos, persistent=False)\n        self.neg_sin = nn.Buffer(neg_sin, persistent=False)\n        self.angular_freq = angular_freq\n        self.attn_scale = 0.1","384":"        self.angular_freq *= scaling_factor + interpolation_weight * (1 - scaling_factor)\n        t = torch.arange(self.max_seq_len, dtype=torch.float32, device=self.angular_freq.device)\n        theta = torch.outer(t, self.angular_freq)\n        cos, neg_sin = p1.tables(theta)\n        self.cos.copy_(cos)\n        self.neg_sin.copy_(neg_sin)\n        self.attn_scale *= 0.2 * math.log(new_window / old_window) + 1","452":"    def forward(self, x: Tensor, attn_args: AttnArgs):\n        B, T = x.size(0), x.size(1)\n        assert B == 1, \"varlen sequences requires B == 1\"\n        assert T % 16 == 0\n        cos, neg_sin = attn_args.cos, attn_args.neg_sin\n        ve, sa_lambdas, key_shift = attn_args.ve, attn_args.sa_lambdas, attn_args.key_shift\n        seqlens, attn_scale, bm_size = attn_args.seqlens, attn_args.attn_scale, attn_args.bm_size\n\n        q, k, v = F.linear(x, sa_lambdas[0] * self.qkvo_w[:self.dim * 3].type_as(x)).view(B, T, 3 * self.num_heads, self.head_dim).chunk(3, dim=-2)\n        q, k = norm(q), norm(k)\n        q, k = p1.rope(q, cos, neg_sin), p1.rope(k, cos, neg_sin)\n        if key_shift:\n            k[:, 1:, :, self.head_dim//4:self.head_dim//2] = k[:, :-1, :, self.head_dim//4:self.head_dim//2]\n            k[:, 1:, :, self.head_dim//4+self.head_dim//2:] = k[:, :-1, :, self.head_dim//4+self.head_dim//2:]\n        if ve is not None:\n            v = v + ve.view_as(v)\n\n        actual_seq_qlen, max_doc_len = seqlens.ends, seqlens.longest\n        attn_mask = self._get_window_causal_mask(max_doc_len, bm_size, x.device)\n\n        y = torch_npu.npu_fusion_attention(\n            q.squeeze(0), k.squeeze(0), v.squeeze(0),\n            head_num=self.num_heads,\n            input_layout=\"TND\",\n            scale=attn_scale,\n            atten_mask=attn_mask,\n            sparse_mode=0,\n            actual_seq_qlen=actual_seq_qlen,\n            actual_seq_kvlen=actual_seq_qlen,\n        )[0].unsqueeze(0)\n\n        y = y.view(B, T, self.num_heads, self.head_dim)\n        y = y * torch.sigmoid(self.attn_gate(x[..., :self.attn_gate.weight.size(-1)])).view(B, T, self.num_heads, 1)\n        y = y.contiguous().view(B, T, self.num_heads * self.head_dim)\n        y = F.linear(y, sa_lambdas[1] * self.qkvo_w[self.dim * 3:].type_as(y))","503":"    def forward(self, x: Tensor):\n        x = F.linear(x, self.c_fc.type_as(x))\n        x = p1.activation(x)\n        x = F.linear(x, self.c_proj.T.type_as(x))\n        return x","519":"    def forward(self, x: Tensor, attn_args: AttnArgs):\n        if self.attn is not None:\n            h = self.attn(norm(x), attn_args)\n            n, x = p1.add_rms(x, h)\n        else:\n            n = norm(x)\n        return x + self.mlp(n)","538":"        self.embed = nn.Embedding(vocab_size, model_dim)\n        self.embed.weight.label = 'embed'\n        self.smear_gate = CastedLinear(12, 1)\n        self.smear_gate.weight.label = 'smear_gate'\n        self.value_embeds = nn.ModuleList([nn.Embedding(vocab_size, model_dim) for _ in range(3)])","547":"        self.blocks = nn.ModuleList([Block(model_dim, head_dim, num_heads, i) for i in range(num_layers)])\n        self.yarn = Yarn(head_dim, max_seq_len)\n        use_fp8 = False  # FP8 not available on NPU\n        self.lm_head = CastedLinear(model_dim, vocab_size, use_fp8=use_fp8, x_s=(model_dim**0.5)/448, w_s=2**-9, grad_s=1/448)\n        self.lm_head.weight.label = 'lm_head'","573":"    def forward(self, input_seq: Tensor, target_seq: Tensor, seqlens: p1.Lengths, ws_short: int, ws_long: int):\n        assert input_seq.ndim == 1\n        skip_connections = []\n        skip_in = [3]\n        skip_out = [6]\n        x_backout = None\n        backout_layer = 7","589":"        long_bm = ws_long * args.block_size\n        bm_sizes = [short_bm, short_bm, short_bm, long_bm, short_bm, short_bm, None, short_bm, short_bm, short_bm, long_bm]\n        assert len(bm_sizes) == self.num_layers\n        key_shift = [b==long_bm for b in bm_sizes]\n\n        x = self.embed(input_seq)\n        ve = [value_embed(input_seq) for value_embed in self.value_embeds]\n        ve = [ve[1], ve[2]] + [None] * (self.num_layers - 5) + [ve[0], ve[1], ve[2]]\n        assert len(ve) == self.num_layers\n\n        smear_gate_out = smear_lambda * torch.sigmoid(self.smear_gate(x[1:, :self.smear_gate.weight.size(-1)]))\n        x = torch.cat([x[:1], x[1:] + smear_gate_out * x[:-1]])\n        x = x0 = norm(x[None])\n\n        for i in range(self.num_layers):\n            attn_args = AttnArgs(\n                ve=ve[i], sa_lambdas=sa_lambdas[i], seqlens=seqlens,\n                bm_size=bm_sizes[i], cos=self.yarn.cos, neg_sin=self.yarn.neg_sin,\n                attn_scale=self.yarn.attn_scale, key_shift=key_shift[i]\n            )\n            if i in skip_out:\n                gate = torch.sigmoid(skip_lambda)\n                x = x + gate * skip_connections.pop()\n            if i == 0:\n                x = (resid_lambdas[0] + x0_lambdas[0]) * x\n            else:\n                x = resid_lambdas[i] * x + x0_lambdas[i] * x0\n            x = self.blocks[i](x, attn_args)\n            if i in skip_in:\n                skip_connections.append(x)\n            if i == backout_layer:\n                x_backout = x\n\n        x -= backout_lambda * x_backout\n        x = norm(x)\n        if self.training:\n            logits = self.lm_head(x)\n            loss = p2.candidate(logits.view(-1, logits.size(-1)), target_seq)\n        else:\n            chunk_size = 4096\n            x_2d = x.view(-1, x.size(-1))\n            total_loss = 0.0\n            num_tokens = x_2d.size(0)\n            for start in range(0, num_tokens, chunk_size):\n                end = min(start + chunk_size, num_tokens)\n                logits_chunk = self.lm_head(x_2d[start:end])\n                logits_chunk = 30 * torch.sigmoid(logits_chunk / 7.5)\n                logits_chunk = logits_chunk.float()\n                total_loss += F.cross_entropy(logits_chunk, target_seq[start:end], reduction=\"sum\").item()","811":"        new_params = yield (\n            _inputs.to(device=\"npu\", non_blocking=True),\n            _targets.to(device=\"npu\", non_blocking=True),\n            p1.boundaries(_cum_lengths, num_tokens_local)\n        )","971":"model: nn.Module = GPT(\n    vocab_size=50257,\n    num_layers=11,\n    num_heads=6,\n    head_dim=128,\n    model_dim=768,\n    max_seq_len=args.val_batch_size // (grad_accum_steps * world_size)\n).npu()"}},
+  p1:{"path":"WorkSpaceNPU/p1/p1_ops.py","snippets":{"17":"def boundaries(raw, total):\n    if raw.device.type != \"cpu\":\n        raise ValueError(\"document lengths must stay on CPU\")\n    ends = []\n    last = longest = 0\n    for end in raw[1:].tolist():\n        if end \u003c last or end \u003e total:\n            raise ValueError(\"invalid cumulative lengths\")\n        if end != last:\n            ends.append(end)\n            longest = max(longest, end-last)\n            last = end\n    if last \u003c total:\n        ends.append(total)\n        longest = max(longest, total-last)\n    return Lengths(raw, ends, longest)\n\n\ndef tables(theta):\n    c, s = theta.cos().bfloat16(), -theta.sin().bfloat16()\n    return torch.cat((c,c), -1), torch.cat((s,s), -1)\n\n\ndef rope(x, cos, neg_sin):\n    import torch_npu\n    t = x.size(1)\n    return torch_npu.npu_rotary_mul(x, cos[None,:t,None,:], neg_sin[None,:t,None,:])\n\n\ndef relu2(x):\n    r = F.relu(x)\n    return r*r","51":"_eps = {}\n_gamma = {}\n_compiled = None\n\n\ndef configure(config=None):\n    global _compiled\n    if config is None:\n        config = json.loads((Path(__file__).parent/\"epsilon.json\").read_text())\n    _eps.clear()\n    _eps.update({int(k):float(v) for k,v in config.items()})\n    _compiled = torch.compile(relu2, backend=\"npu\", dynamic=False, fullgraph=True)\n\n\ndef activation(x):\n    if _compiled is None:\n        raise RuntimeError(\"configure P1 before training\")\n    return _compiled(x)\n\n\ndef gamma(x):\n    if x.dtype != torch.bfloat16:\n        raise TypeError(f\"unvalidated RMSNorm dtype {x.dtype}\")\n    key = (x.device, x.dtype, x.size(-1))\n    if key not in _gamma:\n        _gamma[key] = x.new_ones(x.size(-1))\n    return _gamma[key]\n\n\ndef rms(x):\n    import torch_npu\n    return torch_npu.npu_rms_norm(x, gamma(x), epsilon=_eps[x.size(-1)])[0]\n\n\nclass AddRMS(torch.autograd.Function):\n    @staticmethod\n    def forward(ctx, x, h):\n        import torch_npu\n        g = gamma(x)\n        n, inv, z = torch_npu.npu_add_rms_norm(x, h, g, _eps[x.size(-1)])\n        ctx.save_for_backward(z, inv, g)\n        return n, z\n\n    @staticmethod\n    def backward(ctx, dn, dz):\n        import torch_npu\n        z, inv, g = ctx.saved_tensors\n        grad = torch_npu.npu_rms_norm_backward(dn.contiguous(), z, g, inv)[0] + dz\n        return grad, grad\n\n\nadd_rms = AddRMS.apply"}},
+  p2:{"path":"WorkSpaceNPU/p2/p2_ops.py","snippets":{"24":"def reference(z,y):\n    return F.cross_entropy((30*torch.sigmoid(z/7.5)).float(),y,reduction=\"sum\")\n\n\ndef native_sigmoid(z):\n    # Reject bad layouts before eager arithmetic can make them contiguous.\n    if (z.dtype!=torch.bfloat16 or z.ndim!=2 or z.shape[0]==0 or\n            z.shape[1]!=V or not z.is_contiguous()):\n        raise ValueError(\"expected contiguous BF16 logits [N,50304]\")\n    return torch.sigmoid(z/7.5)\n\n\ndef row_stats(s,y):\n    sums,selected = torch.ops.record50_ce.sigmoid_stats(s,y)\n    lse = sums.log()+30.\n    return (lse-selected).masked_fill(y==-100,0.),lse,selected\n\n\nclass _CE(torch.autograd.Function):\n    @staticmethod\n    def forward(ctx,s,y):\n        rows,lse,_ = row_stats(s,y)\n        ctx.save_for_backward(s,y,lse)\n        return rows.sum()\n\n    @staticmethod\n    def backward(ctx,u):\n        s,y,lse = ctx.saved_tensors\n        return torch.ops.record50_ce.sigmoid_grad(u.contiguous(),s,y,lse),None\n\n\ndef candidate(z,y):\n    \"\"\"Training validates labels on CPU before transfer.\"\"\"\n    return _CE.apply(native_sigmoid(z),y)"}},
+  p4:{"path":"WorkSpaceNPU/p4/kernel/p4.asc","snippets":{"46":"    __aicore__ inline void reduceTile(uint32_t part, uint32_t n) {\n        Adds(prob,prob,-30.0f,n);\n        PipeBarrier\u003cPIPE_V\u003e();\n        Exp(prob,prob,n);\n        PipeBarrier\u003cPIPE_V\u003e();\n        WholeReduceSum(tmp,prob,64,n/64,1,1,8);\n        PipeBarrier\u003cPIPE_V\u003e();\n        // Each tile owns a separate 32-byte slot. No scalar read on the tile path.\n        const uint32_t dst = PartialBase + part * 8;\n        if (n == Tile) {\n            WholeReduceSum(tmp[128],tmp,64,2,1,1,8);\n            PipeBarrier\u003cPIPE_V\u003e();\n            WholeReduceSum(tmp[dst],tmp[128],2,1,1,1,8);\n        } else {\n            WholeReduceSum(tmp[dst],tmp,18,1,1,1,8);\n        }\n        PipeBarrier\u003cPIPE_V\u003e();\n    }\n","72":"        PipeBarrier\u003cPIPE_V\u003e();\n        if (index \u003e= 0 && index \u003c n) {\n            fence\u003cHardEvent::V_S\u003e(pipe);\n            prob.SetValue(index,prob.GetValue(index)-upstream);\n            fence\u003cHardEvent::S_V\u003e(pipe);\n        }\n        roundBF(prob,n);                    // d(cap)\n        Muls(prob,prob,30.0f,n);\n        PipeBarrier\u003cPIPE_V\u003e();\n        roundBF(prob,n);                    // d(sigmoid)\n        Mul(prob,prob,sig,n);\n        PipeBarrier\u003cPIPE_V\u003e();\n        Muls(sig,sig,-1.0f,n);\n        PipeBarrier\u003cPIPE_V\u003e();\n        Adds(sig,sig,1.0f,n);\n        PipeBarrier\u003cPIPE_V\u003e();\n        Mul(prob,prob,sig,n);\n        PipeBarrier\u003cPIPE_V\u003e();\n        roundBF(prob,n);                    // d(z / 7.5)\n        Muls(prob,prob,1.0f/7.5f,n);\n        PipeBarrier\u003cPIPE_V\u003e();\n        auto g = output.AllocTensor\u003cbfloat16_t\u003e();\n        Cast(g,prob,RoundMode::CAST_RINT,n);\n        output.EnQue(g);\n        g = output.DeQue\u003cbfloat16_t\u003e();\n        DataCopyExtParams copy{1,n*2,0,0,0};\n        DataCopyPad(grad[off],g,copy);\n        output.FreeTensor(g);\n    }","155":"                for (uint32_t part=0; part\u003cParts; ++part) {\n                    uint32_t col = part*Tile;\n                    uint32_t n = Vocab-col \u003c Tile ? Vocab-col : Tile;\n                    uint64_t off = (base+j)*Vocab+col;\n                    readTile(off,n);\n                    int64_t index = y-static_cast\u003cint64_t\u003e(col);\n                    if constexpr (Backward) {\n                        writeGrad(off,n,index,lse,upstream);\n                    } else {\n                        if (index \u003e= 0 && index \u003c n) {\n                            fence\u003cHardEvent::V_S\u003e(pipe);\n                            selected = prob.GetValue(index);\n                            fence\u003cHardEvent::S_V\u003e(pipe);\n                        }\n                        reduceTile(part,n);\n                    }\n                }\n                if constexpr (!Backward) {\n                    fence\u003cHardEvent::V_S\u003e(pipe);\n                    float sum = 0.0f;\n                    for (uint32_t part=0; part\u003cParts; ++part)\n                        sum += tmp.GetValue(PartialBase+part*8);\n                    fence\u003cHardEvent::S_V\u003e(pipe);\n                    state.SetValue(j,sum);\n                    state.SetValue(BatchRows+j,selected);\n                }"}},
+  p5:{"path":"WorkSpaceNPU/p5/p5_ops.py","snippets":{"12":"def _gate(y, logits):\n    # One sigmoid per token and head. Autograd reduces the gate gradient over D.\n    return y * torch.sigmoid(logits).unsqueeze(-1)\n\n\ndef configure():\n    global _compiled\n    _compiled = None\n    _compiled = torch.compile(_gate, backend=\"npu\", dynamic=False, fullgraph=True)\n\n\ndef gated(y, logits):\n    if _compiled is None:\n        raise RuntimeError(\"configure P5 before using the attention gate\")\n    if y.dtype != torch.bfloat16 or logits.dtype != torch.bfloat16:\n        raise TypeError(\"P5 requires BF16 attention output and gate logits\")\n    if (y.ndim != 4 or y.size(0) != 1 or y.shape[2:] != (6, 128)\n            or not y.size(1) or y.size(1) % 16 or logits.shape != y.shape[:-1]\n            or logits.device != y.device):\n        raise ValueError(\"P5 expects [1,T,6,128] and [1,T,6] on one device with T a positive multiple of 16\")\n    return _compiled(y, logits)\n\n\ndef _reference(y, logits):\n    return y * torch.sigmoid(logits).view(1, y.size(1), 6, 1)\n\n\ndef _projection_reference(y, x, weight):\n    logits = F.linear(x[..., :12], weight.type_as(x))\n    return _reference(y, logits)\n\n\ndef _projection_candidate(y, x, weight):\n    # Mirror CastedLinear without compiling the projection or materializing its input slice.\n    return gated(y, F.linear(x[..., :weight.size(-1)], weight.type_as(x)))"}},
+  p6:{"path":"WorkSpaceNPU/p6/p6_ops.py","snippets":{"14":"def _mix(x, x0, a, b):\n    return a * x + b * x0\n\n\ndef _coefficient_grads(dy, x, x0):\n    # Eager MulBackward reduces the BF16 products before casting each result\n    # back to the dtype of the FP32 parameter. Do not change to sum(dtype=float).\n    return (dy * x).sum(), (dy * x0).sum()\n\n\nclass _Residual(torch.autograd.Function):\n    @staticmethod\n    def forward(ctx, x, x0, a, b):\n        # Preserve the two native BF16 rounding points, including for callers\n        # whose next operation is a gate projection.\n        ctx.save_for_backward(x, x0, a, b)\n        return _mix(x, x0, a, b)\n\n    @staticmethod\n    def backward(ctx, dy):\n        x, x0, a, b = ctx.saved_tensors\n        # Each call owns its exact scalar views. Only dense activation tensors\n        # enter the compiled reduction, never offsets into the shared vector.\n        dx, dx0 = dy * a, dy * b\n        da, db = _compiled(dy.contiguous(), x, x0)\n        return dx, dx0, da.float(), db.float()\n\n\ndef configure():\n    global _compiled\n    _compiled = None\n    _compiled = torch.compile(_coefficient_grads, backend=\"npu\", dynamic=False, fullgraph=True)"}},
+  p456:{"path":"WorkSpaceNPU/p456/p456_plan.py","snippets":{"17":"    if \"4\" in arm:\n        src = p4_build.transform(p1, \"smoke\" if smoke else \"candidate\")\n    else:\n        src = p2_build.transform(p1, \"smoke\" if smoke else \"candidate\")\n    sub = p4_build.replace_one\n    for op in (\"5\", \"6\"):\n        if op in arm:\n            src = sub(src, \"import p2_ops as p2\", f\"import p2_ops as p2\\nimport p{op}_ops as p{op}\")\n            src = sub(src, \"p1.configure()\", f\"p1.configure()\\np{op}.configure()\")\n    if \"5\" in arm:\n        linear = \"self.attn_gate(x[..., :self.attn_gate.weight.size(-1)])\"\n        native = f\"y * torch.sigmoid({linear}).view(B, T, self.num_heads, 1)\"\n        gate = f\"p5.gated(y, {linear})\"\n        # Validation uses a much longer sequence. Both arms evaluate the exact\n        # P2 path, avoiding a separate, untested no-grad graph.\n        expr = f\"{gate} if self.training else {native}\" if full else gate\n        src = sub(src, \"y = \" + native, \"y = \" + expr)\n    # All versions have identical event boundaries. The first layer uses its\n    # original, different expression and is excluded from the ten samples.\n    base = \"x = resid_lambdas[i] * x + x0_lambdas[i] * x0\"\n    expr = \"x = p6.residual(x, x0, resid_lambdas[i], x0_lambdas[i])\" if \"6\" in arm else base\n    if full and \"6\" in arm:\n        expr += \" if self.training else \" + base.removeprefix(\"x = \")\n    src = sub(src, \"                \" + base,\n              \"                with p0.scope('ResidualScale'):\\n                    \" + expr)"}}
+};
+sources['051']=labCode.model;
+function meanRun(arm){
+  const samples=labRuns[arm];
+  return Object.fromEntries(['s','ms','gib','loss','elapsed','tps'].map(k=>
+    [k,samples.reduce((sum,sample)=>sum+sample[k],0)/samples.length]));
+}
+const labMeans=['original','p1','p2'].map(meanRun);
+// The joint trial has a fresh P2 control. Do not pool it with P3.
+const jointRuns=[
+  {s:632.855,ms:302.801,elapsed:766.948,gib:34138.16/1024,loss:3.273261},
+  {s:598.634,ms:286.428,elapsed:734.702,gib:34144.93/1024,loss:3.273004}
+];
+function labSeries(){
+  const [base,one,two]=labMeans;
+  const full=(key,part,x,y)=>({key,part,x,y,a:x.s,b:y.s,delta:x.s-y.s,rate:100*(1-y.s/x.s)});
+  const test=(arm,part)=>({key:arm.toLowerCase()+(arm==='P456'?'s':''),part,test:labTests[arm],rate:labTests[arm][2].pct});
+  return [
+    full('051',0,base,two),full('p1',1,base,one),full('p2',7,one,two),
+    test('P4',8),test('P5',9),test('P6',10),test('P456',11),full('p456',11,...jointRuns)
+  ].map(row=>({...row,to:'051',track:'lab'}));
+}
 const records=[
   ['001','基线',6],['002','RoPE',6],['004','Muon',6],['009','双路跳连',6],
   ['010o','优化版',6],['017','长窗跳连',8],['017o','优化版',3],['027','并行优化',5],
-  ['037','BF16 CE',5],['050o','优化版',7]
+  ['037','BF16 CE',5],['050o','优化版',7],['051','本地实验',4]
 ];
 const num=n=>n.toLocaleString('en-US'),pad=n=>String(n).padStart(2,'0');
 const modelText=(...parts)=>parts.filter(Boolean).join(tr('',' '));
@@ -844,6 +942,7 @@ const C=768, M=4*C, Q=C*C;
 // Per model: embedding, optional auxiliary table, block, final norm, output,
 // then the ten substeps. Each range points into the matching NPU source.
 const lines={
+  '051':['538 594 599-601','542 595-596','519-525 609-620','622-623 344-345','624-637','344-345 521','460-467','469-481 814','483-486','521-522','522-524','504','505','506','525'],
   '001':['94 100 112 114','95 109-110 113-114','64-74 96 116-117','23-26 118','98-100 120-130','23-26 72','33 39-44','41-46','34 46-49','71-72','23-26 73','55 58-59','59-61','56 61-62','72-74'],
   '002':['119-123 128','','92-103 129-130','47-50 131','122-123 132-141','47-50 101','65-73','71-75','75-77 98-101','98-102','47-50 102','79-87','87-89','89-90','100-103'],
   '004':['175-179 183 315-317','','148-158 315-317','105-108 186','178-179 187-197','105-108 156','122-130','128-132','132-134 153-156','153-157','105-108 157','136-143','143-145','145-146','156-158'],
@@ -862,7 +961,7 @@ let inside=false, block=6, selected=7, playing=false, playTimer=0, paused=false;
 const items=()=>inside?inner:overview;
 const current=()=>items()[selected];
 const blockIndex=b=>start+ids.indexOf(b);
-const noAttention=b=>packed&&b===(r===50?7:8);
+const noAttention=b=>packed&&b===(r>=50?7:8);
 function makeItem(short,title,path,tone,params,input,output,ref,description='',formula=''){
   return {short,title,path,tone,params,input,output,lines:ranges(lines[id][ref]),description,formula};
 }
@@ -872,17 +971,17 @@ function describeBlock(b){
   if(r===9||r===10)details.push(tr('残差流混入初始嵌入，V 与首层 V₁ 混合。','The block mixes the input embedding into the residual stream and blends V with the first layer’s V₁.'));
   if(packed){
     if(noAttention(b))details.push(tr('本层省去注意力分支，只执行前馈残差。','This block skips attention and runs only the feedforward residual branch.'));
-    else if(r>=27)details.push(windowLayers.includes(b)?(r===50?tr('长窗，部分 Key 偏移。','Long window with a partial key shift.'):tr('长窗注意力。','Long-window attention.')):tr('短窗注意力。','Short-window attention.'));
+    else if(r>=27)details.push(windowLayers.includes(b)?(r>=50?tr('长窗，部分 Key 偏移。','Long window with a partial key shift.'):tr('长窗注意力。','Long-window attention.')):tr('短窗注意力。','Short-window attention.'));
     else details.push(tr('注意力窗口逐步扩大。','The attention window grows during training.'));
     if(veMap[b]!=null)details.push(tr('注入 VE'+veMap[b]+'。','Adds VE'+veMap[b]+'.'));
     for(const [a,z] of skips){
       if(b===z)details.push(tr('接收第 '+a+' 层跳连。','Receives a skip from block '+a+'.'));
       if(b===a)details.push(tr('输出接到第 '+z+' 层。','Sends a skip to block '+z+'.'));
     }
-    if(r===50&&b===8)details.push(tr('本层输出用于末端 Backout。','Backout uses this block’s output before the final normalization.'));
+    if(r>=50&&b===8)details.push(tr('本层输出用于末端 Backout。','Backout uses this block’s output before the final normalization.'));
     if(r===37)details.push(tr('第 1 个槽位跳过，沿用源码编号。','Numbering follows the code, which skips slot 1.'));
   }
-  if(fast&&!noAttention(b))details.push(r===17?tr('复用文档边界和掩码。','Layers reuse document boundaries and masks.'):tr('残差加法与归一化联合计算。','Residual addition and normalization are fused.'));
+  if((fast||r===51)&&!noAttention(b))details.push(r===17?tr('复用文档边界和掩码。','Layers reuse document boundaries and masks.'):tr('残差加法与归一化联合计算。','Residual addition and normalization are fused.'));
   return modelText(...details);
 }
 function buildNetwork(){
@@ -890,9 +989,9 @@ function buildNetwork(){
   H=modern?6:12;D=C/H;N=r>=37?11:12;
   ids=Array.from({length:N},(_,j)=>j+(r===37?2:1));
   start=r===1||packed?2:1;
-  skips=r===50?[[4,7]]:packed?ids.filter(n=>n<=6).map(n=>[n,13-n]):[];
-  windowLayers=r===50?[4,11]:r===37?[5,12]:r===27?[1,5,12]:[];
-  veMap=r===50?{1:1,2:2,9:0,10:1,11:2}:r===37?{2:1,3:2,10:0,11:1,12:2}:packed?{1:0,2:1,3:2,10:0,11:1,12:2}:{};
+  skips=r>=50?[[4,7]]:packed?ids.filter(n=>n<=6).map(n=>[n,13-n]):[];
+  windowLayers=r>=50?[4,11]:r===37?[5,12]:r===27?[1,5,12]:[];
+  veMap=r>=50?{1:1,2:2,9:0,10:1,11:2}:r===37?{2:1,3:2,10:0,11:1,12:2}:packed?{1:0,2:1,3:2,10:0,11:1,12:2}:{};
   const V=tied||r===17?50257:50304, out=tied?50257:50304, B=packed?'1':'B';
   xShape='['+B+', T, 768]';headShape=packed?'[T, 6, 128]':'[B, '+H+', T, '+D+']';ffShape='['+B+', T, 3072]';
   const wordNote=tied?tr('词元表与输出投影共享权重，参数只计一次。','The token embedding and output projection share weights, counted once.'):tr('输入和输出使用独立的权重。','Input and output weights are separate.');
@@ -905,18 +1004,19 @@ function buildNetwork(){
     const layer=makeItem(pad(b),noAttention(b)?tr('仅 MLP 的 Block','MLP Block'):'Transformer Block',(packed?'blocks[':'transformer.h[')+(b-1)+']',noAttention(b)?color.mlp:color.attn,params,xShape,xShape,2,describeBlock(b));
     layer.block=b;overview.push(layer);
   }
-  const normDesc=r===50?tr('先减去第 8 层输出乘以可学习的系数，再做最后一次均方根归一化。','Subtract the output of block 8 scaled by a learned coefficient, then apply the final RMSNorm.'):tr('沿隐藏维度做均方根归一化，保持张量形状不变。这里没有可训练的归一化参数。','RMSNorm normalizes the hidden dimension without changing the tensor shape. This layer has no trainable parameters.');
-  overview.push(makeItem('RMS',r===50?'Backout + RMSNorm':tr('最终 RMSNorm','Final RMSNorm'),r===50?'x − λ·x₈ → norm':modern?'RMSNorm':'rmsnorm(x)',color.norm,0,xShape,xShape,3,normDesc,'x / √(mean(x²) + ε)'));
-  const note=r===50?tr('训练用 Ascend C 融合 softcap 与交叉熵。验证仍分块计算并转为 FP32。','An Ascend C kernel fuses softcapping and cross-entropy during training. Validation still uses chunks and FP32.'):r===37?tr('整批投影后以 BF16 计算训练交叉熵，验证使用 FP32。','Project the full batch and compute cross-entropy in BF16 during training. Validation uses FP32.'):r===27?tr('训练时以 FP32 处理 logits，按通道宽度的平方根调整缩放，再计算交叉熵。','Training rescales FP32 logits using the square root of the hidden width before computing cross-entropy.'):modern?tr('使用 tanh 将 logits 软限制在 ±30，再计算交叉熵。','Apply tanh to softly cap logits at ±30 before cross-entropy.')+(fast?tr('使用 NPU 原生交叉熵。',' This version uses native NPU cross-entropy.'):''):tr('有 targets 时对所有位置计算交叉熵。无 targets 时只投影最后一个位置。','With targets, compute cross-entropy at every position. Otherwise, project only the last position.');
+  const normDesc=r>=50?tr('先减去第 8 层输出乘以可学习的系数，再做最后一次均方根归一化。','Subtract the output of block 8 scaled by a learned coefficient, then apply the final RMSNorm.'):tr('沿隐藏维度做均方根归一化，保持张量形状不变。这里没有可训练的归一化参数。','RMSNorm normalizes the hidden dimension without changing the tensor shape. This layer has no trainable parameters.');
+  overview.push(makeItem('RMS',r>=50?'Backout + RMSNorm':tr('最终 RMSNorm','Final RMSNorm'),r>=50?'x − λ·x₈ → norm':modern?'RMSNorm':'rmsnorm(x)',color.norm,0,xShape,xShape,3,normDesc,'x / √(mean(x²) + ε)'));
+  const note=r===51?tr('P2 训练时保留 BF16 sigmoid，按词表分块计算交叉熵。验证按 4,096 个词元分块，使用 FP32 交叉熵。','P2 training keeps BF16 sigmoid and tiles cross-entropy along the vocabulary. Validation uses FP32 cross-entropy over chunks of 4,096 tokens.'):r===50?tr('训练用 Ascend C 融合 softcap 与交叉熵。验证仍分块计算并转为 FP32。','An Ascend C kernel fuses softcapping and cross-entropy during training. Validation still uses chunks and FP32.'):r===37?tr('整批投影后以 BF16 计算训练交叉熵，验证使用 FP32。','Project the full batch and compute cross-entropy in BF16 during training. Validation uses FP32.'):r===27?tr('训练时以 FP32 处理 logits，按通道宽度的平方根调整缩放，再计算交叉熵。','Training rescales FP32 logits using the square root of the hidden width before computing cross-entropy.'):modern?tr('使用 tanh 将 logits 软限制在 ±30，再计算交叉熵。','Apply tanh to softly cap logits at ±30 before cross-entropy.')+(fast?tr('使用 NPU 原生交叉熵。',' This version uses native NPU cross-entropy.'):''):tr('有 targets 时对所有位置计算交叉熵。无 targets 时只投影最后一个位置。','With targets, compute cross-entropy at every position. Otherwise, project only the last position.');
   const formula=r>=37?'30 · σ(z / 7.5) → CE':r===27?'30 · σ(z / (7.5√768)) → CE':modern?'30 · tanh(z / 30) → CE':'logits = x · Wteᵀ\n'+tr('推理','Inference')+'  [B, 1, 50,257]';
-  overview.push(makeItem(tr('输出','Head'),modern?tr('输出头与损失','LM Head + Loss'):tr('语言模型头','LM Head'),'lm_head',color.out,tied?0:out*C,xShape,'['+B+', T, '+num(out)+']',4,modelText(wordNote,note),formula));
-  globalCount=({17:6,27:64,37:80,50:48})[r]||0;
+  overview.push(makeItem(tr('输出','Head'),modern?tr('输出头与损失','LM Head + Loss'):tr('语言模型头','LM Head'),r===51?'lm_head · p2.candidate':'lm_head',color.out,tied?0:out*C,xShape,'['+B+', T, '+num(out)+']',4,modelText(wordNote,note),formula));
+  globalCount=({17:6,27:64,37:80,50:48,51:48})[r]||0;
   total=overview.reduce((sum,d)=>sum+d.params,globalCount);
   $('modelInfo').textContent=modelText(
     version(id)+tr(' 共 '+num(total)+' 个独立参数。',' has '+num(total)+' unique parameters.'),
     globalCount?tr('包含 '+globalCount+' 个单独存放的全局系数槽位（含预留位）。','This includes '+globalCount+' global coefficient slots, including reserved slots.'):'',
+    r===51?tr('本地四卡实验以 R50 原版为基线，三维视图采用通过三种子验收的 P2。','This local four-device experiment uses the original R50 as its baseline. The model shows P2, validated across three seeds.'):'',
     wordNote,tr('网格示意张量结构，未加载网络权重。','The grid illustrates tensor structure. No model weights are loaded.'));
-  $('sourcePath').textContent='records/track_1_short_npu/'+sources[id].path;
+  $('sourcePath').textContent=(r===51?'':'records/track_1_short_npu/')+sources[id].path;
 }
 function buildInner(){
   const skip=noAttention(block),gated=r>=37,rotary=r!==1;
@@ -926,9 +1026,9 @@ function buildInner(){
   const norm=tr('沿最后一个维度归一化，保留原始特征的残差通路。','Normalize the last dimension while preserving the original features on the residual path.');
   const pre=modern?tr('进入本层时，残差流先与初始嵌入 x₀ 做加权混合。','The block first blends the residual stream with the initial embedding x₀.'):'';
   const scope=r===17?tr('各文档独立计算因果注意力，窗口从 128 逐步扩展至 1,792。','Each document uses its own causal attention window, growing from 128 to 1,792 tokens.'):packed?tr('在同一文档内做'+(windowLayers.includes(block)?'长':'短')+'窗口因果注意力。','Causal attention uses a '+(windowLayers.includes(block)?'long':'short')+' window within each document.'):tr('每个位置只能访问自身与前面的词元。','Each token can attend only to itself and earlier tokens.');
-  const keyShift=r===50&&windowLayers.includes(block)?tr('长窗层将一部分 K 通道向后错开一位。','Long-window layers shift some K channels one position forward.'):'';
+  const keyShift=r>=50&&windowLayers.includes(block)?tr('长窗层将一部分 K 通道向后错开一位。','Long-window layers shift some K channels one position forward.'):'';
   const after=modern?tr('合并各头并投影回隐藏维度。','Concatenate the heads and project back to the hidden width.'):tr('合并各头并线性投影，注意力分支额外除以 √24，再加入残差流。','Concatenate and project the heads, then divide the result by √24 before adding it to the residual stream.');
-  const norm2=fast&&r!==17&&!skip?tr('残差相加与归一化联合执行，同时得到残差和与归一化输出。','A fused operation returns both the residual sum and its normalized value.'):skip?modelText(pre,tr('此层跳过注意力，直接对前馈网络输入做归一化。','This block skips attention and normalizes the input to the MLP directly.')):tr('对注意力残差相加的结果做归一化，然后进入前馈网络。','Normalize the sum of the residual stream and attention output before the MLP.');
+  const norm2=(fast||r===51)&&r!==17&&!skip?tr('残差相加与归一化联合执行，同时得到残差和与归一化输出。','A fused operation returns both the residual sum and its normalized value.'):skip?modelText(pre,tr('此层跳过注意力，直接对前馈网络输入做归一化。','This block skips attention and normalizes the input to the MLP directly.')):tr('对注意力残差相加的结果做归一化，然后进入前馈网络。','Normalize the sum of the residual stream and attention output before the MLP.');
   const dotted=r>=27?'attn.qkvo_w':modern?'attn.c_q / c_k / c_v':'attn.c_attn';
   const normFormula='x / √(mean(x²) + ε)';
   const steps=[
@@ -945,13 +1045,17 @@ function buildInner(){
   ];
   inner=steps.map(([short,title,path,tone,shape,desc,formula],slot)=>({...makeItem(short,title,path,tone,...shape,slot+5,desc,formula),slot})).slice(skip?5:0);
   if(skip)inner[0].short=tr('归一化','Norm');
+  if(id==='051'){
+    const paths=['p1.rms','p1.rms · p1.rope','p1.boundaries · npu_fusion_attention','attn_gate · qkvo_w','p1.add_rms',skip?'p1.rms':'p1.add_rms',null,'p1.activation'];
+    for(const item of inner)if(paths[item.slot])item.path=paths[item.slot];
+  }
 }
 function stats(){
   const metrics=inside?
     [[tr('当前层','Block'),pad(block)],[tr('单层参数','Params'),(overview[blockIndex(block)].params/1e6).toFixed(2)+'<small>M</small>'],[tr('注意力头','Heads'),noAttention(block)?0:H],[tr('单头维度','Head dim'),noAttention(block)?'—':D],[tr('MLP 维度','MLP dim'),'3,072']]:
     [[tr('总参数量','Params'),(total/1e6).toFixed(2)+'<small>M</small>'],[tr('执行层数','Blocks'),N],[tr('注意力头','Heads'),H],[tr('隐藏维度','Width'),C],packed?[tr('注意力层','Attn layers'),N-1]:[tr('上下文长度','Context'),'1,024']];
   $('stats').innerHTML=metrics.map(([k,v])=>'<div class="metric"><span>'+k+'</span><strong>'+v+'</strong></div>').join('');
-  const legend=inside?(r!==1&&!noAttention(block)?[['#39caff',tr('Q / K 旋转编码','Q / K rotation')]]:[]):r===50?[[color.token,tr('门控跳连','Gated skip')],[color.norm,'Backout']]:packed?[[color.token,tr('跨层跳连','Skip connections')],['#a3dfff',tr('VE 注入点','VE inputs')]]:modern?[[color.token,tr('初始嵌入 x₀','Input x₀')],['#a998ff',tr('首层 V₁','First-layer V₁')]]:[];
+  const legend=inside?(r!==1&&!noAttention(block)?[['#39caff',tr('Q / K 旋转编码','Q / K rotation')]]:[]):r>=50?[[color.token,tr('门控跳连','Gated skip')],[color.norm,'Backout']]:packed?[[color.token,tr('跨层跳连','Skip connections')],['#a3dfff',tr('VE 注入点','VE inputs')]]:modern?[[color.token,tr('初始嵌入 x₀','Input x₀')],['#a998ff',tr('首层 V₁','First-layer V₁')]]:[];
   $('routeKey').innerHTML=legend.map(([c,l])=>'<span><i style="color:'+c+'"></i>'+l+'</span>').join('');
   $('stats').setAttribute('aria-label',tr('独立参数 ','Unique parameters ')+num(total));
 }
@@ -998,6 +1102,7 @@ function detail() {
     </div>
     <div>${d.block?flow():explain(d)}
       ${d.block&&d.description?'<p class="miniNote">'+d.description+'</p>':''}
+      ${id==='051'?labLinks(d,isHead):''}
       <div class="moduleActions"><button id="jump">${inside?icon('back',17):''}${caption}${!inside?icon(d.block?'forward':'code',17):''}</button>
       ${!inside?'<button class="seeDiff" id="seeDiff" title="'+tr('对比改动前后及用时降幅','Compare changes and training time')+'">'+(r===1?icon('trend',16)+tr(' 优化过程',' Changes'):tr('看改动 <b>−','Changes <b>−')+saving(id)+'%</b>')+'</button>':''}</div>
     </div>`;
@@ -1006,14 +1111,15 @@ function detail() {
   $('after').disabled=$('next').disabled=selected===items().length-1;
   $('prior').onclick=()=>step(-1);
   $('after').onclick=()=>step(1);
-  if($('seeDiff'))$('seeDiff').onclick=()=>switchView('change');
+  if($('seeDiff'))$('seeDiff').onclick=()=>switchView('change',id,undefined,id==='051'?0:chapter);
+  $('detail').querySelectorAll('[data-lab-step]').forEach(btn=>btn.onclick=()=>switchView('change','051',undefined,+btn.dataset.labStep));
   $('jump').onclick=()=>inside?setMode(false):d.block?setMode(true):showSource();
   document.querySelectorAll('[data-inside]').forEach(btn=>btn.onclick=()=>setMode(true,+btn.dataset.inside));
   [...$('steps').children].forEach((el,i)=>i===selected?el.setAttribute('aria-current','step'):el.removeAttribute('aria-current'));
 }
 function showSource(){
   const targets=stage?ranges(changes[id].steps[chapter][5]):current().lines;
-  const {path,snippets}=sources[id];
+  const {path,snippets}=id==='051'&&stage?labCode[changes[id].steps[chapter][8]]:sources[id];
   $('sourceTitle').textContent=version(id)+' · '+path.split('/').pop();
   $('sourceTitle').title=path;
   const body=document.createDocumentFragment();
@@ -1342,7 +1448,7 @@ function routes(centers){
     const left=blockIndex(a),right=blockIndex(b),hot=[left,right].includes(selected);
     route(left,right,-2.37-(skips.length-i)*.225,color.token,hot);
   });
-  if(r===50)route(blockIndex(8),start+N,-3.05,color.norm,selected===start+N||selected===blockIndex(8));
+  if(r>=50)route(blockIndex(8),start+N,-3.05,color.norm,selected===start+N||selected===blockIndex(8));
   for(const [b,ve] of Object.entries(veMap)){
     const i=blockIndex(+b),[x,y]=centers[i],p=[x-.14,y+2.04,z];
     dot(project(p),selected===i?3.8:2.6,'#a3dfff');
@@ -1383,7 +1489,7 @@ function annotations(boxes){
   const blockId=overview[hover]?.block?hover:blockIndex(block);
   const blockLabel=overview[blockId].short;
   const vertical=Math.abs(ca)<.55;
-  const name=noAttention(overview[blockId].block)?tr('仅 MLP','MLP only'):r===4?'Muon · Block':fast?'NPU · Block':'Transformer Block';
+  const name=noAttention(overview[blockId].block)?tr('仅 MLP','MLP only'):r===4?'Muon · Block':r===51?'P2 · NPU':fast?'NPU · Block':'Transformer Block';
   const specs=inside?inner.flatMap((d,i)=>{
     const title=['RMSNorm 1',r===1?'Q · K · V':'QKV + RoPE',(packed?tr('滑窗注意力','Windowed attention'):tr('因果注意力','Causal attention'))+' × '+H,r>=37?tr('门控 + 投影','Gate + Proj'):tr('投影','Projection'),'',noAttention(block)?'RMSNorm':'RMSNorm 2','MLP ↑',modern?'ReLU²':'GELU','MLP ↓',''][d.slot];
     return title?[[i,title,[0,2,5,7].includes(d.slot)?-1:1,d.short]]:[];
@@ -1391,7 +1497,7 @@ function annotations(boxes){
     [0,r>=37?tr('嵌入 + Smear','Embed + Smear'):tr('词元嵌入','Token Embedding'),-1,tr('词元','Token')],
     ...(start===2?[[1,packed?tr('值嵌入 × 3','Value Embedding × 3'):tr('位置嵌入','Position Embedding'),1,packed?'VE × 3':tr('位置','Position')]]:[]),
     [blockId,name+' '+blockLabel,-1,(noAttention(overview[blockId].block)?'MLP ':'Block ')+blockLabel],
-    [start+N,r===50?tr('Backout + 归一化','Backout + Norm'):'RMSNorm',1,tr('归一化','Norm')],[start+N+1,r===50?tr('输出头 + 融合交叉熵','Head + Fused CE'):modern?tr('输出头 + 损失','Head + Loss'):tr('语言模型头','LM Head'),-1,tr('输出','Head')]
+    [start+N,r>=50?tr('Backout + 归一化','Backout + Norm'):'RMSNorm',1,tr('归一化','Norm')],[start+N+1,r===51?tr('输出头 + 分块交叉熵','Head + Tiled CE'):r===50?tr('输出头 + 融合交叉熵','Head + Fused CE'):modern?tr('输出头 + 损失','Head + Loss'):tr('语言模型头','LM Head'),-1,tr('输出','Head')]
   ];
   const labels=[];
   for(let [i,name,side,short] of specs){
@@ -1604,6 +1710,86 @@ const results={
 // Each chapter names its drawing, two captions, interpretation, code lines
 // and the location in the 3D viewer. Baselines are explicit, never inferred
 // from adjacency in the UI.
+// R51 belongs to a separate, four-device experiment. Use the same step
+// structure as the upstream walkthroughs and keep the source file per step.
+function labSteps(){
+  const t=tr;
+  return [
+    [t('三种子验收','Validation'),'labSummary',
+      t('同样训练 2,090 步。P1 省下 281.38 秒，P2 又省下 192.90 秒。','Over 2,090 steps P1 saves 281.38 s. P2 saves another 192.90 s.'),
+      t('P1 的峰值分配降低 3.76%。分块计算损失后，P2 相对原版降低 38.01%。','P1 cuts the peak by 3.76%. Tiling the loss in P2 brings the total reduction to 38.01%.'),
+      t('WorkSpaceNPU 从 R50 原版出发，保持 11 层、6 个头和 268,665,612 个参数。P0 测基线，P1 优化层内算子，P2 再改损失。P3 用种子 42、43、44 分别复测三版。','WorkSpaceNPU starts from the original R50 with 11 blocks, 6 heads and 268,665,612 parameters. P0 profiles the baseline. P1 changes block operations and P2 adds a tiled loss. P3 tests all three builds with seeds 42, 43 and 44.'),
+      '971-978 519-525 624-626','block',
+      t('P2 三次均满足训练省时 ≥20%、峰值分配下降 ≥15%、末次验证损失增量 ≤0.005。3D 视图采用 P2。','P2 passed all three runs with ≥20% less training time, ≥15% less peak allocation and a final validation loss increase ≤0.005. The 3D model uses P2.'),'model','P3'],
+    [t('文档边界','Boundaries'),
+      'docs51',
+      t('每个注意力层都要准备文档的结束位置和最长长度。','Each attention layer used to extract document ends and the longest length.'),
+      t('随输入传入两项信息，长窗和短窗仍分别生成各自的掩码。','Pass both values with the inputs. Long and short windows still use distinct masks.'),
+      t('把列表转换与边界扫描移到 CPU 数据准备阶段，避免 10 层重复读取相同的长度信息，减少主机等待。','Convert and scan lengths once during CPU input preparation. Ten layers avoid repeated reads of the same metadata and can spend less time waiting for the host.'),
+      '17-32','attn',t('L 档取边界与选掩码约 0.008 ms。CPU 预处理计入数据传输阶段。','Lookup and mask selection take about 0.008 ms at L. CPU preprocessing is included in the data transfer stage.'),'p1','A1'],
+    [t('原生归一化','RMSNorm'),
+      ['x · 128 / 768|F.rms_norm|norm(x)','x · 128 / 768|γ = 1  ·  ε|npu_rms_norm'],
+      t('Q、K 和残差流使用通用 RMSNorm。','Q, K and the residual stream use the generic RMSNorm path.'),
+      t('按设备、类型、宽度缓存全 1 的 γ，并匹配各宽度的 ε。','Cache unit scales by device, dtype and width. Match ε to the original for each width.'),
+      t('用 NPU 原生算子覆盖 128 维的头和 768 维的残差流，减少通用计算和临时张量。γ 是常量，不会增加可训练参数。','A native NPU operation covers both 128-wide heads and the 768-wide residual stream, reducing intermediate work. The fixed scale adds no trainable parameters.'),
+      '71-82','pre',t('L 档每步 33 次独立 RMSNorm，前向合计中位数 7.167 ms。','The 33 standalone RMSNorm calls per L step take a median 7.167 ms in total on the forward pass.'),'p1','A2'],
+    [t('原生旋转','RoPE'),
+      [t('Q 或 K|拆成 a、b 两半|逐元素乘加|拼回 128 维','Q or K|Split into a and b|Multiply and add|Join 128 channels'),t('Q 或 K|cos 和 −sin 表|npu_rotary_mul','Q or K|cos and −sin tables|npu_rotary_mul')],
+      t('两半分别计算 a·cos + b·sin 和 b·cos − a·sin。','Compute a·cos + b·sin and b·cos − a·sin separately.'),
+      t('原生旋转用对应的角度表，保留原来的旋转方向。','Native rotation uses the signed tables to preserve the direction of rotation.'),
+      t('每个注意力层对 Q、K 各旋转一次。把拆分、逐元素运算和拼接交给原生算子，可减少中间读写和调度。V 保持原样。','Every attention layer rotates Q and K once each. Using a native operator for the arithmetic and joining the halves can reduce memory traffic and launches. V is unchanged.'),
+      '40-43','qkv',t('L 档每步 20 次旋转，前向合计中位数 4.142 ms，包含 A4 的查表。','At L, 20 rotations per step take a median 4.142 ms in the forward pass, including A4 lookups.'),'p1','A3'],
+    [t('旋转表','YaRN tables'),
+      [t('YaRN 角度 θ|半宽 cos、sin|配合拆分旋转','YaRN angles θ|Half-width cos, sin|Rotate split vectors'),t('初始化或扩窗|复制 cos 和 −sin|按序列长度 T 切片','Init or grow window|Duplicate cos and −sin|Slice to length T')],
+      t('半宽表与逐半旋转配合使用。','Half-width tables match the original split operation.'),
+      t('YaRN 更新频率时同步重建 128 维表，后续直接切片。','Rebuild full 128-channel tables when YaRN changes frequencies. Then slice as needed.'),
+      t('原生算子把 (a,b) 转成 (−b,a)。使用负正弦表就能复现原方向。预先布置好两半，注意力层无需反复调整表的形状和符号。','The native operation rotates (a,b) to (−b,a). A negative sine table restores the original sign. Preparing both halves up front avoids repeated layout and sign changes in attention.'),
+      '35-37 40-43','qkv',t('A4 为 A3 准备输入。报告没有单独测量建表或查表的节省时间。','A4 prepares the inputs to A3. The report gives no separate savings for table preparation or lookup.'),'p1','A4'],
+    [t('残差与归一化','Add + norm'),
+      'add51',
+      t('先保留注意力残差和 z，再读一次 z 做归一化。','Save the attention residual z, then read it again to normalize it.'),
+      t('同时输出 z 和 n。z 走跳连，n 进入前馈网络。','Return z for the skip path and n for the MLP together.'),
+      t('融合减少对残差张量的重复访问。反向将归一化分支梯度与直连梯度相加，再传给两个输入。第 7 层无注意力，仍单独归一化。','Fusion avoids rereading the residual. Backward adds the normalization gradient to the direct gradient and sends the sum to both inputs. Block 7 has no attention and normalizes separately.'),
+      '85-102','norm',t('L 档每步 10 次 AddRMSNorm，前向合计中位数 2.508 ms。','At L the 10 fused AddRMSNorm calls take a median 2.508 ms per forward pass.'),'p1','B1'],
+    [t('编译激活','ReLU²'),
+      ['[T, 3072]|r = ReLU(x)|r.square()','[T, 3072]|torch.compile|ReLU(x) · ReLU(x)'],
+      t('升维后依次调用 ReLU 和平方。','After expansion, apply ReLU and then square its output.'),
+      t('编译整段 r = ReLU(x)，再计算 r × r。','Compile the expression that computes r = ReLU(x) and returns r × r.'),
+      t('L 档单个 BF16 激活张量为 49,152 × 3,072，约 288 MiB。把两步交给编译器统一调度，有机会减少大张量读写。实际内核数量取决于编译结果。','At L one BF16 activation has 49,152 × 3,072 values, or 288 MiB. Compiling both operations together can reduce traffic for this tensor. Kernel count depends on the compiler.'),
+      '46-48 56-68','relu',t('L 档每步 11 次 ReLU²，前向合计中位数 8.184 ms。','At L the 11 ReLU² calls take a median 8.184 ms per forward pass.'),'p1','B2'],
+    [t('分块交叉熵','Tiled CE'),
+      'tiles51',
+      t('对所有词元展开完整的 FP32 交叉熵中间量，词表宽 50,304。','Full FP32 cross-entropy intermediates span 50,304 vocabulary entries per token.'),
+      t('保留原生 BF16 sigmoid，用 Ascend C 分块计算 30 × s、目标分数和对数归一化常数。','Keep native BF16 sigmoid. Ascend C tiles the scaling by 30, target lookup and log-sum-exp.'),
+      t('每行只需保留对数归一化常数 LSE、标签和 BF16 的 s。反向按块重算概率，省去全尺寸 FP32 中间量。相对 P1，峰值分配减少 18.42 GiB。','Save each row’s log normalizer, target and BF16 sigmoid values. Recomputing probabilities tile by tile in backward avoids full-size FP32 intermediates. Peak allocation drops 18.42 GiB from P1.'),
+      '24-57','head',t('L 档短测中，损失前向 89.23 → 27.48 ms，反向 105.95 → 31.17 ms。整步 585.04 → 448.11 ms，缩短 23.41%。','In the L test, loss forward fell from 89.23 to 27.48 ms and backward from 105.95 to 31.17 ms. The full step fell from 585.04 to 448.11 ms, down 23.41%.'),'p2','P2'],
+    [t('损失归约','CE reduction'),
+      'reduce51',
+      t('P2 逐块读回部分和，反向另算 sigmoid 和缩放梯度。','P2 reads partial sums one tile at a time and backpropagates through sigmoid and scaling separately.'),
+      t('P4 批量读回部分和，反向直接写出 logits 梯度。','P4 reads the partial sums together and writes the logits gradient directly.'),
+      t('每行词表分为 6 × 8,192 加 1,152 项。集中读取可以减少向量与标量计算之间的同步。把链式求导放进反向内核，还能省去中间梯度的搬运。','Each row has six tiles of 8,192 entries and a tail of 1,152. Reading sums together reduces synchronization between vector and scalar work. Applying the chain rule in the kernel avoids intermediate gradient traffic.'),
+      '46-63 155-180 78-100','head',t('三档中收益最大的单项。整步缩短 4.29%–4.46%，峰值分配持平，仍低于 5% 目标。','The strongest individual candidate at all sizes. Steps took 4.29–4.46% less time with unchanged peak allocation, below the 5% goal.'),'p4','P4'],
+    [t('注意力门控','Head gate'),
+      'gate51',
+      t('每个词元从 12 个输入通道投影出六个门值，每头一个。','Project 12 input channels into six gate logits per token, one per head.'),
+      t('只编译 sigmoid 和广播乘法。门投影和输出投影仍单独执行。','Compile sigmoid and broadcast multiplication together. The gate and output projections stay separate.'),
+      t('同一门值调节该头全部 128 个通道。10 个注意力层都有机会减少小算子调度，但投影矩阵的计算量不变。','Each gate scales all 128 channels of its head. This can reduce small launches in 10 attention layers while leaving projection work unchanged.'),
+      '12-20 37-46','gate',t('整步降幅均不足 0.5%。L 档多分配 6.766 MiB，与合并版的增量接近，尚无法确定全部来源。','Step time fell by less than 0.5% at every size. The L peak rose 6.766 MiB, close to the combined increase. Attribution remains uncertain.'),'p5','P5'],
+    [t('系数梯度','Coeff. grads'),
+      'grads51',
+      t('第 2–11 层把当前残差 x 与初始输入 x₀ 混合。两个标量梯度都要跨整个张量求和。','Blocks 2–11 mix x and the initial input x₀. Each scalar gradient reduces the entire tensor.'),
+      t('v2 只编译两路乘积求和，原生前向与输入梯度不变。','Version 2 compiles the two reductions together. The forward pass and input gradients stay native.'),
+      t('编译器可以合并乘法与归约，减少临时读写。共享系数的切片保留在图外，沿用 BF16 归约后转 FP32 的顺序，避免初版的精度问题。','Compiling the multiply-reductions can cut temporary reads and writes. Keeping scalar views outside the graph and preserving BF16 reductions before FP32 conversion addresses the earlier precision failures.'),
+      '14-21 32-45','pre',t('初版仅通过 4/11 项精度检查，图中使用 v2。M 档降幅最大，为 0.726%，三档分配峰值都略有增加。','The initial version passed 4 of 11 checks. This view uses v2. The largest reduction was 0.726% at M, with a small allocation increase at every size.'),'p6','P6 v2'],
+    [t('联合候选','Joint trial'),
+      [t('P2 · 分块交叉熵|原生注意力门控|原生系数梯度','P2 · tiled CE|Native attention gate|Native scalar gradients'),t('P4 · 集中归约和 dz|P5 · 编译注意力门控|P6 v2 · 编译系数梯度','P4 · reductions and dz|P5 · compiled gate|P6 v2 · compiled grads')],
+      t('同一批资源中重跑 P2，种子 42。两版都训练 2,090 步、验证 10 次。','Rerun P2 with seed 42 in the same allocation. Both builds train for 2,090 steps with 10 validation checks.'),
+      t('三项一起应用于训练，验证沿用 P2。实际省时 34.22 秒。','Apply all three changes during training. Validation still uses P2. Training saves 34.22 s.'),
+      t('短测中 P4 贡献的降幅最大。联合全训达到省时 5% 和损失增量 ≤0.005 的目标，但峰值分配增加了 6.77 MiB，未通过综合验收。','P4 had the largest individual reduction in short tests. The joint run met the 5% time and ≤0.005 loss targets, but missed acceptance because peak allocation increased 6.77 MiB.'),
+      '17-41','block',t('峰值保留显存下降 236 MiB，包含分配器缓存，不能抵消分配峰值的上升。仅测一个种子，无法断定模型质量提高。','Peak reserved memory fell 236 MiB. It includes allocator caches, so this does not offset higher peak allocation. One seed cannot establish a quality gain.'),'p456','P456']
+  ];
+}
+
 function recordText(){
   const changes={
     '002':{from:'001',title:tr('把位置信息移入注意力','Move position encoding into attention'),note:tr('R1 用末 19 步均时估算时间。两版只统计主进程验证损失。','R1 times use the mean of the last 19 steps. Both runs report validation loss on the main process only.'),steps:[
@@ -1801,6 +1987,7 @@ function recordText(){
       tr('对每个位置只需读取一次残差输入，降低重复访存，并减少串行发起的算子数量。','Reading the residual input once per position reduces memory traffic and the number of sequential kernel launches.'),
       tr('常驻 BF16 权重减少反复转型，提前准备文档边界并复用缓冲区可以减少分配与等待。','Keeping weights in BF16 avoids repeated casts. Preparing document boundaries in advance and reusing buffers can reduce allocations and stalls.')]
   };
+  changes['051']={steps:labSteps()};
   return {changes,explanations,gpuEvidence,chapterEffects};
 }
 let {changes,explanations,gpuEvidence,chapterEffects}=recordText();
@@ -1822,6 +2009,7 @@ for(const track of ['main','opt','gpu']){
     };
   });
 }
+historyData.lab=labSeries();
 const narrowHistory=matchMedia('(max-width:960px)');
 const shortTime=t=>Math.abs(t).toFixed(2);
 function duration(value){
@@ -1832,13 +2020,14 @@ const changeText=v=>Math.abs(v)<.005?tr('持平','No change'):(v>0?tr('省 ','�
 const tone=v=>v>0?'hFast':v<0?'hSlow':'muted';
 const pctText=v=>(v>0?'↓ ':v<0?'↑ ':'')+shortTime(v)+'%';
 const logLabel=k=>k==='021r'?tr('R21 重测','R21 retest'):version(k);
-const comparisonLabel=d=>d.track==='opt'?'R'+Number(d.key)+tr(' 原版 → 优化版',' Original → Optimized'):logLabel(d.from)+' → '+version(d.to);
+const comparisonLabel=d=>d.track==='lab'?labLabels(d).join(' → '):d.track==='opt'?'R'+Number(d.key)+tr(' 原版 → 优化版',' Original → Optimized'):logLabel(d.from)+' → '+version(d.to);
 const approximate=d=>d.track==='main'&&d.from==='001'?'≈ ':'';
-const historyName=()=>({main:tr('NPU 主线','NPU series'),opt:tr('NPU 同号优化','NPU tuning'),gpu:tr('H100 短赛道','H100 short track')});
-const historyMetric=()=>({main:tr('首次观测验证损失 ≤ 3.28','First validation loss ≤ 3.28'),opt:tr('同编号、相同步数的完整训练','Full runs at equal step counts'),gpu:tr('上游短赛道成绩 · R1–R50','Short-track results · R1–R50')});
+const historyName=()=>({lab:tr('R51 本地实验','R51 local trials'),main:tr('NPU 主线','NPU series'),opt:tr('NPU 同号优化','NPU tuning'),gpu:tr('H100 短赛道','H100 short track')});
+const historyMetric=()=>({lab:tr('4 卡 · 8 进程 · 短测按 S / M / L 排列','4 NPUs · 8 processes · Short tests in S / M / L order'),main:tr('首次观测验证损失 ≤ 3.28','First validation loss ≤ 3.28'),opt:tr('同编号、相同步数的完整训练','Full runs at equal step counts'),gpu:tr('上游短赛道成绩 · R1–R50','Short-track results · R1–R50')});
 const hButton=(track,key,label)=>'<button data-jump="'+track+'" data-key="'+key+'">'+label+icon('right',13)+'</button>';
 let activeHistory=null;
 function currentHistoryRows(track){
+  if(track==='lab')return historyData.lab;
   const by=$('historySort').value;
   const rows=[...historyData[track]];
   if(by==='rate')rows.sort((a,b)=>b.rate-a.rate);
@@ -1917,6 +2106,7 @@ function historySources(d){
   return '<details class="histFoot"><summary>'+tr('查看数据来源与计时口径','Data sources and timing')+'</summary><p class="hNote">'+stats+'</p>'+path(d.x)+path(d.y)+'<button data-method>'+tr('查看完整计算方法 ','How we calculate times ')+icon('right',14)+'</button></details>';
 }
 function detailHTML(d){
+  if(d.track==='lab')return labDetails(d);
   const {delta,rate,a,b,track}=d;
   const metric=track==='gpu'?'8 × H100':track==='main'?tr('8 × 910C · 首次达标','8 × 910C · Target'):tr('8 × 910C · 全程','8 × 910C · Full run');
   return '<div class="histCompare">'+comparisonLabel(d)+'<small>'+metric+'</small></div>'+
@@ -1948,7 +2138,7 @@ function pickHistory(row,align=true){
   list.querySelector('[data-hrow="'+row.key+'"]').setAttribute('aria-current','true');
   $('historyDetail').innerHTML=detailHTML(row);
   $('historyDetail').scrollTop=0;
-  $('record').textContent='R1–R50';
+  $('record').textContent='R1–R51';
   document.title='NanoGPT · '+historyName()[row.track]+' · '+comparisonLabel(row)+tr(' | 改动历史',' | Change history');
   const hash='#'+row.key+'-history-'+row.track;
   if(location.hash!==hash)try{history.replaceState(null,'',hash)}catch{}
@@ -1961,15 +2151,17 @@ function openHistory(track,key,align=true){
   $('app').classList.remove('changes');
   $('app').classList.add('ledger');
   $('historyPane').hidden=false;
+  $('historyPane').classList.toggle('labHistory',track==='lab');
   for(const tab of document.querySelectorAll('.tabs button'))tab.setAttribute('aria-pressed',tab.id==='historyTab');
   for(const btn of $('tracks').children)btn.setAttribute('aria-pressed',btn.dataset.track===track);
   const rows=currentHistoryRows(track),faster=rows.filter(d=>d.delta>0).length;
   $('metricHint').textContent=historyMetric()[track];
   $('summaryCounts').innerHTML='<span class="hFast">'+faster+tr(' 组更快',' faster')+'</span>'+(rows.length===faster?'':'　<span class="hSlow">'+(rows.length-faster)+tr(' 组更慢',' slower')+'</span>');
+  if(track==='lab')$('summaryCounts').textContent=tr('全训按秒 · 短测按步时降幅和峰值变化','Full runs in seconds · Step savings and peak Δ');
   const scale=Math.max(...rows.map(r=>Math.abs(r.rate)));
   // Detach the mobile detail before replacing its parent list.
   $('historyPane').append($('historyDetail'));
-  $('historyRows').innerHTML=rows.map(d=>historyRow(d,scale)).join('');
+  $('historyRows').innerHTML=rows.map(d=>track==='lab'?labRow(d):historyRow(d,scale)).join('');
   $('historyRows').scrollTop=0;
   const row=rows.find(r=>r.key===key)||rows[0];
   pickHistory(row,align&&row!==rows[0]);
@@ -1978,7 +2170,7 @@ function openHistory(track,key,align=true){
 function returnToModel(mode){
   const target=activeHistory?.to;
   const key=records.some(r=>r[0]===target)?target:id;
-  switchView(mode,key);
+  switchView(mode,key,undefined,activeHistory?.track==='lab'?activeHistory.part:undefined);
 }
 $('historyRows').addEventListener('click',e=>{
   const row=e.target.closest('[data-hrow]');
@@ -1993,6 +2185,7 @@ $('historyRows').addEventListener('click',e=>{
 $('historyDetail').addEventListener('click',e=>{
   const b=e.target.closest('button');
   if(!b)return;
+  if(b.dataset.labStep!==undefined)return switchView('change','051',undefined,+b.dataset.labStep);
   const {demo,model,jump,key}=b.dataset;
   if(demo)switchView('change',demo,undefined,0);
   else if(model)switchView('overview',model);
@@ -2005,8 +2198,8 @@ $('tracks').onclick=e=>{
 };
 $('historySort').onchange=()=>openHistory(activeHistory.track);
 $('method').onclick=()=>$('methodBox').showModal();
-$('historyTab').onclick=()=>{if(!activeHistory)openHistory(fast?'opt':'main',id.slice(0,3))};
-$('seeHistory').onclick=()=>openHistory(fast?'opt':'main',id.slice(0,3));
+$('historyTab').onclick=()=>{if(!activeHistory)recordHistory()};
+$('seeHistory').onclick=recordHistory;
 $('stepEvidence').onclick=e=>{
   const btn=e.target.closest('[data-jump]');
   if(btn)openHistory(btn.dataset.jump,btn.dataset.key);
@@ -2021,6 +2214,7 @@ function stepHistory(amount){
   }
 }
 function saving(key){
+  if(key==='051')return historyData.lab[0].rate.toFixed(2);
   const metric=key.endsWith('o')?'min':'hitMin';
   return (100*(1-results[key][metric]/results[changes[key].from][metric])).toFixed(2);
 }
@@ -2044,7 +2238,108 @@ function diagram(kind,after){
     const points=data.map((y,i)=>[47+i*275/(data.length-1),y]);
     path('M'+points.map(p=>p.join(' ')).join(' L'),c,2.7);
   };
-  if(Array.isArray(kind)){
+  if(kind==='docs51'){
+    node(180,26,185,tr('每批文档边界','Document boundaries'),blue,30);
+    const cols=[65,180,295];
+    if(after){
+      arrow(180,41,180,57);
+      node(180,73,205,'CPU · ends, longest',main,30);
+      path('M180 88V115M65 115H295',main);
+    }else path('M180 41V56M65 56H295');
+    cols.forEach((x,i)=>{
+      if(!after){
+        arrow(x,56,x,83);
+        node(x,100,100,tr('解析长度','Read lengths'),main,30);
+      }
+      arrow(x,115,x,145,main);
+      node(x,162,100,['L01','L04','L11'][i],violet,30);
+    });
+    label(180,211,after?tr('解析 1 次 · 10 层复用','Parse once · reuse in 10 layers'):tr('10 个注意力层 · 10 次解析','10 attention layers · 10 parses'),main);
+  }else if(kind==='add51'){
+    node(103,24,72,'x',blue,28);node(257,24,72,'h',violet,28);
+    arrow(103,38,103,58);arrow(257,38,257,58);
+    if(after){
+      box(44,59,272,67,main);
+      label(180,78,'npu_add_rms_norm',main);
+      label(103,107,'z = x + h');label(257,107,'n = norm(z)');
+    }else{
+      node(180,73,240,'z = x + h',main,30);
+      arrow(257,88,257,100);
+      node(257,115,125,'n = norm(z)',main,28);
+    }
+    path('M103 '+(after?126:88)+'V210H159',blue);
+    arrow(257,after?126:129,257,149,main);
+    node(257,165,105,'MLP(n)',violet,30);
+    path('M257 180V210H201',violet);
+    node(180,210,42,'+',amber,30);
+    label(78,171,'z',blue);
+  }else if(kind==='tiles51'){
+    label(180,22,tr('单个词元 · 50,304 个分数','One token · 50,304 logits'),blue);
+    box(33,38,294,24,blue,.22,4);
+    label(180,51,'s = σ(z / 7.5) · BF16','#c9e2ff',13);
+    arrow(180,62,180,84);
+    if(after){
+      seq(7,i=>box(33+i*47,86,i===6?12:44,37,main,i===2?.4:.14,3));
+      label(180,139,'6 × 8,192 + 1,152',main,13);
+      [90,260].forEach(x=>arrow(x,146,x,166));
+      node(90,183,140,tr('目标分数','Target score'),violet,30);
+      node(260,183,140,'FP32 · LSE',violet,30);
+      label(180,222,tr('反向按块重算概率','Recompute probabilities by tile'),main);
+    }else{
+      box(33,86,294,54,main,.23,4);
+      label(180,113,'30 × s · FP32');
+      arrow(180,140,180,159);
+      box(33,161,294,40,amber);
+      label(180,182,tr('完整词表交叉熵','Full-vocabulary cross-entropy'),amber);
+      label(180,222,tr('保留全词表中间量','Dense intermediates'),main);
+    }
+  }else if(kind==='reduce51'){
+    label(180,22,tr('每行 7 个分块','7 tiles per row'),blue);
+    seq(7,j=>{
+      const x=45+j*45;
+      node(x,52,36,'Σ'+(j+1),blue,29);
+      if(after)path('M'+x+' 67V92',main);
+      else arrow(x,67,x,102,amber);
+    });
+    if(after){path('M45 92H315',main);arrow(180,92,180,102,main)}
+    node(180,120,306,after?tr('部分和集中读取','Read all sums together'):tr('每块单独读取','One read per tile'),main,34);
+    label(180,163,tr('反向传播','Backward'),soft,13);
+    if(after)node(180,198,306,'CE + sigmoid → dz',main);
+    else{
+      node(89,198,124,'CE → ds',main);
+      arrow(151,198,181,198);
+      node(257,198,145,'sigmoid → dz',amber);
+    }
+  }else if(kind==='gate51'){
+    node(180,24,203,'12 → 6 · '+tr('门投影','Gate projection'),blue,30);
+    arrow(180,39,180,66);
+    if(after){
+      box(34,59,292,117,main,.06,10);
+      label(81,76,'compile',main,12);
+    }
+    node(180,83,92,'σ(g)',main,28);
+    path('M180 97V117M60 117H300',main);
+    seq(6,i=>{
+      const x=60+i*48;
+      arrow(x,117,x,133,main);
+      node(x,150,39,'×',violet,29);
+    });
+    label(180,195,tr('6 个头 · 每头 128 通道','6 heads · 128 channels per head'),violet);
+    label(180,222,tr('合并后做输出投影','Join and project'),soft,13);
+  }else if(kind==='grads51'){
+    node(180,25,245,'y = ax + bx₀',blue,32);
+    arrow(180,41,180,64);
+    node(180,80,75,'dy',blue,30);
+    path('M180 95V107M88 107H272');
+    if(after)box(16,116,328,89,main,.08,8);
+    [88,272].forEach((x,i)=>{
+      arrow(x,107,x,130);
+      node(x,145,120,i?'dy · x₀':'dy · x',main,25);
+      arrow(x,158,x,170);
+      node(x,185,120,i?'Σ → db':'Σ → da',violet,25);
+    });
+    label(180,225,after?tr('一起编译两路归约','Compile both reductions together'):tr('分别计算两个系数梯度','Separate coefficient gradients'),main);
+  }else if(Array.isArray(kind)){
     const rows=kind[+after].split('|'),dy=rows.length===4?57:72,base=120-(rows.length-1)*dy/2;
     rows.forEach((s,i)=>{
       const y=base+i*dy;
@@ -2155,7 +2450,167 @@ function diagram(kind,after){
 }
 
 
+function labForStep(i){
+  const part=i>=1&&i<=6?1:i;
+  return historyData.lab.find(d=>d.part===part&&d.key!=='p456s');
+}
+const labBase=()=>tr('R50 原版','R50 base');
+function labLabels(d){
+  if(d.key==='051')return [labBase(),'P2'];
+  if(d.key==='p1')return [labBase(),'P1'];
+  if(d.key==='p2')return ['P1','P2'];
+  return ['P2',changes['051'].steps[d.part][9]];
+}
+function labTitle(d){
+  if(d.key==='p1')return tr('六项层内优化','Six block changes');
+  if(d.key==='051')return tr('P2 三种子验收','P2 validation');
+  return changes['051'].steps[d.part][0];
+}
+function labNote(d){
+  switch(d.key){
+    case '051':return tr('四卡、八进程，三种子均值。以本地 R50 原版为基线，独立于八卡榜单。训练计时排除预热与验证。','Four devices, eight processes, three seeds. The local R50 baseline is separate from the eight-device series. Training time excludes warmup and validation.');
+    case 'p1':return tr('A1–B2 六项合并测量。前向事件耗时不能当作单项节省时间。三次都通过时间与损失要求，但显存降幅低于 15%。','P1 combines A1–B2. Forward timings measure cost. Individual savings are unknown. All runs met time and loss targets, but the memory drop was below 15%.');
+    case 'p2':return tr('相对 P1 的增量，三种子均值。保留原生 sigmoid 的版本通过 37/37 项精度检查。P2 相对原版累计省时 42.84%。','Increment over P1, averaged over three seeds. The native sigmoid variant passed all 37 precision checks. Total time saved vs. the original is 42.84%.');
+    case 'p456':return tr('另一次单种子全训，基线为同场重测的 P2。含验证用时减少 4.20%，峰值分配超出要求。两次实验的节省时间不能相加。','Separate full run with one seed and a fresh P2 control. Including validation, time fell 4.20%. Peak allocation missed its target. Savings from different trials cannot be added.');
+    default:return tr('种子 42，每档预热 10 步，再测 30 步。需三档均省时 ≥5% 且峰值分配不增加。没有候选同时满足。','Seed 42, 10 warmup and 30 timed steps per size. No candidate saved ≥5% at every size without increasing peak allocation.');
+  }
+}
+function labBars(rows,unit,scale=Math.max(...rows.map(r=>r[1]))){
+  return rows.map(([label,value,digits=2])=>'<div><div class="flexrow"><span>'+label+'</span><b>'+value.toFixed(digits)+unit+'</b></div><div class="trackBar"><i style="width:'+value/scale*100+'%"></i></div></div>').join('');
+}
+function labOverview(){
+  const panel=(metric,name,unit,j)=>{
+    const series=labMeans.map((run,i)=>[[labBase(),'P1','P2'][i],run[metric]]);
+    return '<article class="'+(j?'after':'before')+'"><h3><b>'+name+'</b> '+unit+'</h3><div class="labChart timing">'+labBars(series,'')+'</div><p>'+changes['051'].steps[0][2+j]+'</p></article>';
+  };
+  return panel('s',tr('纯训练时间','Training time'),'s',0)+panel('gib',tr('峰值分配显存','Peak allocation'),'GiB',1);
+}
+const labMem=m=>m>0?'+'+m.toFixed(3):'0';
+function labMetrics(d){
+  const joint=d.key==='p456';
+  const {x,y,test}=d;
+  const labels=labLabels(d);
+  if(test)return [
+    tr('整步降幅 · 对比 P2','Step time saved vs. P2'),
+    tr('L 档短测','L test'),
+    tr('每进程词元数 S / M / L','Tokens per process S / M / L')+' · 16,384 / 32,768 / 49,152',
+    labBars(test.map(t=>[t.size,t.pct,3]),'%',6),
+    test.map(t=>[t.size+' · '+tr('峰值分配变化','Peak allocation'),labMem(t.mem)+' MiB'])
+  ];
+  const change=(k,n=2,m=1)=>(x[k]*m).toFixed(n)+' → '+(y[k]*m).toFixed(n);
+  const rate=joint?x.s/y.s:y.tps/x.tps;
+  return [
+    (d.key==='p1'?tr('P1 整组','All of P1'):labels.join(' → '))+' · '+tr('训练耗时','Training time'),
+    joint?tr('单种子','1 seed'):tr('三种子均值','3-seed mean'),
+    tr('2,090 步 · 节省 ','2,090 steps · saved ')+d.delta.toFixed(2)+' s',
+    labBars([[labels[0],x.s,3],[labels[1],y.s,3]],' s'),
+    [[tr('步均 ms','ms / step'),change('ms',3)],
+     ...(!joint?[[tr('词元 / 秒','Tokens / s'),num(Math.round(x.tps))+' → '+num(Math.round(y.tps))]]:[]),
+     [tr('吞吐提升','Throughput'),'+'+((rate-1)*100).toFixed(2)+'%'],
+     [tr('峰值分配','Peak alloc.')+(joint?' MiB':' GiB'),change('gib',2,joint?1024:1)],
+     [tr('显存变化','Allocation Δ'),joint?'+6.77 MiB':'−'+((1-y.gib/x.gib)*100).toFixed(2)+'%'],
+     [tr('末次损失','Final loss'),change('loss',6)],
+     [tr('含验证 s','Incl. val. (s)'),change('elapsed')]]
+  ];
+}
+function labFigures(items){
+  return items.map(([label,val])=>'<div class="dim"><span>'+label+'</span><code>'+val+'</code></div>').join('');
+}
+function renderLab(){
+  const steps=changes['051'].steps;
+  chapter=chapter%steps.length;
+  $('changeId').innerHTML='<span>WorkSpaceNPU</span>'+icon('forward',15)+'<b>R51 · '+tr('本地四卡','4 NPUs')+'</b>';
+  $('changeTitle').textContent=tr('从 R50 原版到 P2，再到联合候选','From R50 to P2 and the joint trial');
+  $('chapters').innerHTML=steps.map((step,i)=>'<button data-step="'+i+'"><i>'+step[9]+'</i>'+step[0]+'</button>').join('');
+  showChapter(chapter);
+}
+function showLabStep(){
+  const step=changes['051'].steps[chapter],d=labForStep(chapter);
+  const [title,kind,before,after,reason,ref,,effect,file,tag]=step;
+  const p1=d.key==='p1',trial=chapter>=8;
+  const labels=labLabels(d);
+  if(p1)labels[1]='P1 · '+tag;
+  $('pair').innerHTML=chapter===0?labOverview():[before,after].map((caption,j)=>
+    '<article class="'+(j?'after':'before')+'"><h3><b>'+labels[j]+'</b> '+(j?(trial?tr('候选','Candidate'):tr('改动后','After')):tr('改动前','Before'))+'</h3><div class="art">'+diagram(kind,!!j)+'</div><p>'+caption+'</p></article>'
+  ).join('<div class="divider">'+icon('forward',20)+'</div>');
+  $('chapterTitle').textContent=tag+' · '+title;
+  $('reason').textContent=reason;
+  $('stepInsight').innerHTML='<strong>'+(p1?tr('P1 测量说明','P1 measurements'):tr('实验结论','Result'))+'</strong>'+effect;
+  $('stepEvidence').innerHTML=hButton('lab',d.key,p1?tr('仅整组有对照，查看 P1 全训结果','Group timing only. View P1 runs'):d.test?tr('比较 S / M / L 三档短测','Compare S / M / L tests'):tr('查看配对结果与验收条件','Review paired runs and criteria'));
+  $('where').innerHTML=icon('code',16)+' '+labCode[file].path.split('/').pop()+' L'+ref.split(' ')[0].replace('-','–');
+  const [heading,sample,summary,bars,figures]=labMetrics(d);
+  $('gainHeading').innerHTML=icon('trend')+heading;
+  $('gain').innerHTML='<div class="flexrow"><strong>−'+d.rate.toFixed(d.test?3:2)+'%</strong><span>'+sample+'</span></div><p>'+summary+'</p>';
+  $('timing').innerHTML=bars;
+  $('figures').innerHTML=labFigures(figures);
+  $('evidence').textContent=labNote(d);
+  $('seeModel').innerHTML=(trial?tr('在 P2 中定位候选改动','Locate in the P2 model'):tr('在 P2 的 3D 模型中定位','Locate in the P2 model'))+icon('forward',16);
+}
+function labRow(d){
+  const label=labLabels(d).join(' → '),test=d.test;
+  const range=test?tr('短测','Short'):d.key==='p456'?tr('全训 · 1 种子','Full · 1 seed'):tr('全训 · 3 种子','Full · 3 seeds');
+  const meter=test?test.map(t=>t.pct.toFixed(3)).join(' / ')+'%':shortTime(d.a)+' → '+shortTime(d.b)+' s';
+  const change=test?labMem(test[2].mem)+' MiB':tr('省 ','−')+shortTime(d.delta)+' s';
+  return '<button class="histCols histRow" data-hrow="'+d.key+'" aria-controls="historyDetail">'+
+    '<span><span class="hVersion">'+label+' · '+range+'</span><strong>'+labTitle(d)+'</strong></span>'+
+    '<span class="past">'+meter+'</span><span class="gap '+(test?(test[2].mem?'hSlow':''):'hFast')+'">'+change+'</span>'+
+    '<span class="rate hFast">↓ '+d.rate.toFixed(test?3:2)+'%<i><em style="width:'+d.rate/45*100+'%"></em></i></span></button>';
+}
+function labDetails(d){
+  const [a,b]=labLabels(d),step=changes['051'].steps[d.part];
+  const short=!!d.test,joint=d.key==='p456',group=d.key==='p1';
+  const [,sample,,bars,figures]=labMetrics(d);
+  const title=short?tr('L 档步时','L step time'):tr('节省 ','Saved ')+d.delta.toFixed(3)+' s';
+  const about=group?tr('每批复用文档边界，采用原生 RMSNorm 和 RoPE，预制旋转表，融合残差加法和归一化，编译 ReLU²。这些改动共同减少主机等待、算子调度和大张量读写。','Reusing document boundaries and rotary tables, native RMSNorm and RoPE, fused AddRMSNorm and compiled ReLU² can cut host stalls, launches and memory traffic.'):step[4];
+  const proof=short?tr('S / M / L 每进程分别为 16,384 / 32,768 / 49,152 个词元。横条表示整步用时降幅，各档均相对同场 P2。','S / M / L use 16,384 / 32,768 / 49,152 tokens per process. Bars show whole-step time reductions vs. matched P2 runs.'):
+    joint?tr('种子 42，2,050 + 40 步。验收要求训练省时 ≥5%、分配峰值不增加、损失增量 ≤0.005。','Seed 42, 2,050 + 40 steps. Acceptance requires ≥5% less time, no rise in peak allocation and a loss increase ≤0.005.'):
+    tr('P3 按种子验收。相对原版，训练省时 ≥20%、峰值分配下降 ≥15%、末次验证损失增量 ≤0.005。','P3 checks each seed against the original. Targets are ≥20% less training time, ≥15% less peak allocation and a final loss increase ≤0.005.');
+  let trials='';
+  if(!short&&!joint){
+    const x=labRuns[d.key==='p2'?'p1':'original'],y=labRuns[group?'p1':'p2'];
+    trials='<table class="trialTable"><caption>'+tr('逐种子训练时间和末次损失变化','Training time and loss change by seed')+'</caption><thead><tr><th>'+tr('种子','Seed')+'</th><th>'+a+' (s)</th><th>'+b+' (s)</th><th>Δ loss</th></tr></thead><tbody>'+
+      x.map(u=>{
+        const v=y.find(item=>item.seed===u.seed),loss=v.loss-u.loss;
+        return '<tr><td>'+u.seed+'</td><td>'+u.s.toFixed(3)+'</td><td>'+v.s.toFixed(3)+'</td><td>'+(loss>0?'+':'')+loss.toFixed(6)+'</td></tr>';
+      }).join('')+'</tbody></table>';
+  }
+  if(group||d.key==='p2'){
+    // Short runs have different controls. Each pair comes from the same session.
+    const pairs=group?[[260.596,198.514],[517.925,389.959],[790.267,584.553]]:
+      [[198.952,152.988],[390.461,298.858],[585.038,448.105]];
+    trials+='<table class="trialTable"><caption>'+tr('同场短测 · 每步毫秒','Matched short runs · ms per step')+'</caption><thead><tr><th>'+tr('档位','Size')+'</th><th>'+(group?'P0':'P1')+'</th><th>'+b+'</th><th>'+tr('降幅','Drop')+'</th></tr></thead><tbody>'+
+      pairs.map(([u,v],i)=>'<tr><td>'+'SML'[i]+'</td><td>'+u.toFixed(3)+'</td><td>'+v.toFixed(3)+'</td><td>'+((1-v/u)*100).toFixed(2)+'%</td></tr>').join('')+'</tbody></table>'+
+      '<p class="hNote">'+tr('每进程 16,384 / 32,768 / 49,152 个词元。两轮各自复测基线。','16,384 / 32,768 / 49,152 tokens per process. Each trial measures its own control.')+(group?tr('P0 为原版的基线测量。',' P0 profiles the original.'):tr('P2 短测取自终端汇总，峰值分配差约为每个 logit 8 字节。',' The P2 terminal summary shows about 8 bytes less peak allocation per logit.'))+'</p>';
+  }
+  const source=short?'20261214_144059 · P456 · recalculated.csv':joint?'20261214-153349 · P456 · '+tr('全量训练对照报告','Full training comparison'):'20261214_034338 · P3 · summary.csv / statistics.json';
+  const extra=group?'<code>20261213_221930 · P1 · summary.csv / modules.csv</code>':d.key==='p2'?'<code>20261214-003610 · P2 · metrics.json</code>':'';
+  return '<div class="histCompare">'+a+' → '+b+'<small>4 NPU · '+sample+'</small></div><h3>'+labTitle(d)+'</h3>'+
+    '<div class="histAmount hFast"><strong>'+title+'</strong><span>↓ '+d.rate.toFixed(short?3:2)+'%</span></div>'+
+    '<div class="timing">'+bars+'</div><p class="hNote">'+labNote(d)+'</p>'+
+    '<div class="histActions"><button data-lab-step="'+d.part+'">'+tr('逐项看改动','Walkthrough')+icon('right',15)+'</button><button data-model="051">'+tr('P2 三维模型','P2 in 3D')+'</button></div>'+
+    '<div class="histBreak"><h4>'+tr('改了什么','What changed')+'</h4><p>'+about+'</p><p class="hNote">'+(group?tr('L 档短测从 790.27 降至 584.55 ms/步，降幅 26.03%。','In the L test, steps fell from 790.27 to 584.55 ms, down 26.03%.'):step[7])+'</p></div>'+
+    '<div class="dims">'+labFigures(figures)+'</div><p>'+proof+'</p>'+trials+
+    '<details class="histFoot"><summary>'+tr('实验来源与计时口径','Source and timing method')+'</summary><code>WorkSpaceNPU / Report / '+source+'</code>'+extra+
+    '<p class="hNote">'+tr('4 张物理卡、8 个进程。全训计时排除预热与验证，取各进程分配显存峰值中的最大值。短测降幅和全训结果分开解读。','Four devices and eight processes. Full training excludes warmup and validation. Peak allocation uses the maximum across processes. Short tests and full runs are separate comparisons.')+'</p><button data-method>'+tr('所有对照组说明','All comparison methods')+'</button></details>';
+}
+function labLinks(d,isHead){
+  const slots=[[2,10],[3,4,2],[1],[9],[5],noAttention(block)?[2,10]:[5],[],[6],[],[]];
+  let parts=inside?slots[d.slot]:isHead?[7,8]:d.block?[0,6,11]:selected===start+N?[2]:[0];
+  if(block===1)parts=parts.filter(i=>i!==10);
+  if(!parts.length)return '';
+  return '<div class="labLinks">'+parts.map(i=>{
+    const step=changes['051'].steps[i];
+    return '<button data-lab-step="'+i+'">'+(i>=8?tr('候选 ','Trial '):'')+step[9]+' · '+step[0]+icon('right',13)+'</button>';
+  }).join('')+'</div>';
+}
+function recordHistory(){
+  if(id==='051')openHistory('lab',stage?labForStep(chapter).key:'051');
+  else openHistory(fast?'opt':'main',id.slice(0,3));
+}
+
 function renderChange(){
+  if(id==='051')return renderLab();
+  $('gainHeading').innerHTML=icon('trend')+tr('整组用时变化','Overall training time');
   const c=changes[id],x=results[c.from],y=results[id],metric=fast?'min':'hitMin';
   const a=x[metric],b=y[metric];
   const labelBefore=version(c.from),labelAfter=version(id);
@@ -2190,6 +2645,12 @@ function showChapter(i){
   chapter=(i+steps.length)%steps.length;
   const [title,kind,before,after,why,ref]=steps[chapter];
   [...$('chapters').children].forEach((el,k)=>el.setAttribute('aria-pressed',k===chapter));
+  if(id==='051'){
+    showLabStep();
+    animateChange();
+    remember();
+    return;
+  }
   $('pair').innerHTML=[before,after].map((caption,j)=>
     '<article class="'+(j?'after':'before')+'"><h3><b>'+version(j?id:changes[id].from)+'</b> '+(j?tr('改动后','After'):tr('改动前','Before'))+'</h3><div class="art">'+diagram(kind,!!j)+'</div><p>'+caption+'</p></article>'
   ).join('<div class="divider">'+icon('forward',20)+'</div>');
@@ -2198,6 +2659,10 @@ function showChapter(i){
   $('stepInsight').innerHTML='<strong>'+tr('可能影响','Likely effect')+'</strong>'+chapterEffects[id][chapter];
   $('stepEvidence').innerHTML=stepEvidence();
   $('where').innerHTML=icon('code',16)+tr(' 源码 L',' Source L')+ref.split(' ')[0].replace('-','–');
+  animateChange();
+  remember();
+}
+function animateChange(){
   if(!reduced){
     $('pair').animate([{opacity:.55,transform:'translateY(5px)'},{opacity:1,transform:'translateY(0)'}],{duration:230});
     const paths=[...$('pair').querySelectorAll('.after path')];
@@ -2207,7 +2672,7 @@ function showChapter(i){
       p.animate([{strokeDasharray:len+' '+len,strokeDashoffset:len},{strokeDasharray:len+' '+len,strokeDashoffset:0}],{duration:450,delay:Math.min(850,j*55),fill:'backwards'});
     });
   }
-  remember();
+
 }
 function renderWalkLabel(){
   $('walk').innerHTML=autoTimer?icon('pause',16)+tr('暂停演示','Pause'):icon('play',16)+tr('逐项演示','Play steps');
@@ -2232,7 +2697,7 @@ $('chapters').onclick=e=>{
 $('where').onclick=showSource;
 $('seeModel').onclick=()=>{
   const target=changes[id].steps[chapter][6];
-  const slot={qkv:1,attn:2,norm:5}[target];
+  const slot={pre:0,qkv:1,attn:2,gate:3,norm:5,relu:7}[target];
   const b=target==='mlp'?8:target==='skip'?1:id==='050o'?4:id==='017'?3:records.find(t=>t[0]===id)[2];
   const index={head:overview.length-1,token:0,ve:1}[target]??blockIndex(b);
   block=b;
@@ -2265,6 +2730,7 @@ function switchView(mode,key=id,index=undefined,part=undefined){
   $('historyTab').setAttribute('aria-pressed','false');
   if(mode==='change'&&key==='001')key='002';
   const changed=key!==id||!overview;
+  $('app').classList.toggle('lab',key==='051');
   if(changed){
     id=key;block=records.find(t=>t[0]===id)[2];buildNetwork();
   }
@@ -2320,7 +2786,7 @@ function openHash(){
   }
 }
 function renderVersions(){
-  const shortEN={'001':'Baseline','009':'Shortcuts','017':'Long window','027':'Parallelism'};
+  const shortEN={'051':'NPU lab','001':'Baseline','009':'Shortcuts','017':'Long window','027':'Parallelism'};
   const nameFor=(key,cn)=>tr(cn,key.endsWith('o')?'Optimized':shortEN[key]||cn);
   $('versions').innerHTML=records.map(([key,name])=>'<button data-record="'+key+'" class="'+(key.endsWith('o')?'fast':'')+'"><b>R'+pad(parseInt(key))+'</b>'+(key.endsWith('o')?icon('bolt',13):'')+nameFor(key,name)+'</button>').join('');
   $('mobileVersions').innerHTML=records.map(([key,name])=>'<option value="'+key+'">R'+pad(parseInt(key))+' · '+nameFor(key,name)+'</option>').join('');
@@ -2336,7 +2802,7 @@ function markActiveVersion(){
 }
 renderVersions();
 function renderRecordTitle(){
-  $('record').textContent='Record '+id.slice(0,3)+(fast?tr(' · 优化版',' · Optimized'):'');
+  $('record').textContent='Record '+id.slice(0,3)+(id==='051'?tr(' · 本地 P2',' · Local P2'):fast?tr(' · 优化版',' · Optimized'):'');
   document.title='NanoGPT · '+version(id)+' | '+(stage?tr('优化过程','Changes'):inside?tr('Block 内部','Inside the block'):tr('3D 网络结构','3D network'));
 }
 $('versions').onclick=e=>{const btn=e.target.closest('[data-record]');if(btn)goRecord(btn.dataset.record)};
@@ -2504,7 +2970,7 @@ function changeLanguage(next){
     if(stage)renderChange();
     else{stats();stepButtons();detail();dirty=true}
   }
-  if($('sourceBox').open)$('sourceTitle').textContent=version(id)+' · '+sources[id].path.split('/').pop();
+  if($('sourceBox').open)$('sourceTitle').textContent=version(id)+' · '+$('sourceTitle').title.split('/').pop();
   scrollIds.forEach((key,i)=>$(key).scrollTop=positions[i]);
   const anchorY=rowY==null?null:$('historyRows').querySelector('[aria-current]').getBoundingClientRect().top;
   const targetY=rowY==null||pageY===0?pageY:window.scrollY+anchorY-rowY;
